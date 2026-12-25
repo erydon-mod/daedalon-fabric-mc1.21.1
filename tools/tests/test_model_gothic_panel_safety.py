@@ -32,7 +32,7 @@ class GothicPanelSafetyTests(unittest.TestCase):
                 self.assertTrue((DAEDALON_DATA/f'loot_table/blocks/{block_id}.json').exists())
                 for lang in ('en_us','de_de','es_es'):
                     self.assertIn(f'block.daedalon.{block_id}',load_json(DAEDALON_ASSETS/f'lang/{lang}.json'))
-            for kind in ('blocks','items'):
+            for kind in ('block', 'item'):
                 for term in ('panel','gothic','tracery','ceiling','coffer','coffered_ceiling'):
                     self.assertIn('#daedalon:'+family,load_json(DAEDALON_DATA/f'tags/{kind}/{term}.json')['values'])
         self.assertEqual(58,len(set(all_ids)))

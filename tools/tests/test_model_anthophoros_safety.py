@@ -50,7 +50,7 @@ class AnthophorosSafetyTests(unittest.TestCase):
             self.assertEqual('daedalon:block/mesh/anthophoros_display', load_json(DAEDALON_ASSETS/f'models/item/{block_id}.json')['parent'])
             for language in languages:
                 self.assertIn('Anthophoros', language[f'block.daedalon.{block_id}'])
-        for kind in ('blocks','items'):
+        for kind in ('block', 'item'):
             self.assertEqual({f'daedalon:{i}' for i in ids}, set(load_json(DAEDALON_DATA/f'tags/{kind}/anthophoros_planter.json')['values']))
             for synonym in ('anthophoros','planter','flower_box','garden_planter'):
                 self.assertEqual(['#daedalon:anthophoros_planter'], load_json(DAEDALON_DATA/f'tags/{kind}/{synonym}.json')['values'])

@@ -57,7 +57,7 @@ class HedraSafetyTests(unittest.TestCase):
             self.assertEqual(f'daedalon:{block_id}', load_json(DAEDALON_DATA / f'loot_table/blocks/{block_id}.json')['pools'][0]['entries'][0]['name'])
             for language in languages:
                 self.assertIn('Hedra', language[f'block.daedalon.{block_id}'])
-        for kind in ('blocks', 'items'):
+        for kind in ('block', 'item'):
             self.assertEqual({f'daedalon:{block_id}' for block_id in ids}, set(load_json(DAEDALON_DATA / f'tags/{kind}/hedra.json')['values']))
             for synonym in ('bench','seat','seating'):
                 self.assertEqual(['#daedalon:exedra', '#daedalon:hedra'], load_json(DAEDALON_DATA / f'tags/{kind}/{synonym}.json')['values'])

@@ -66,7 +66,7 @@ class ExedraSafetyTests(unittest.TestCase):
             self.assertEqual(f'daedalon:{block_id}', loot['pools'][0]['entries'][0]['name'])
             for language in languages:
                 self.assertIn('Exedra', language[f'block.daedalon.{block_id}'])
-        for kind in ('blocks','items'):
+        for kind in ('block', 'item'):
             self.assertEqual({f'daedalon:{block_id}' for block_id in ids}, set(load_json(DAEDALON_DATA / f'tags/{kind}/exedra.json')['values']))
             for synonym in ('curved_bench',):
                 self.assertEqual(['#daedalon:exedra'], load_json(DAEDALON_DATA / f'tags/{kind}/{synonym}.json')['values'])
