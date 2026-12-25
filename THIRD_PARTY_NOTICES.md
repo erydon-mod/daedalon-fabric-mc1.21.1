@@ -60,7 +60,7 @@ licences of Daedalon's own code or assets.
 - Source: <https://github.com/NDISCOVER/Cinzel>.
 - Runtime path: `src/main/resources/assets/daedalon/font/cinzel.ttf`.
 - Licence: SIL Open Font License 1.1, including the full copyright notice in
-  [src/main/resources/assets/daedalon/font/OFL-1.1.txt](src/main/resources/assets/daedalon/font/OFL-1.1.txt).
+  [src/main/resources/assets/daedalon/font/ofl-1.1.txt](src/main/resources/assets/daedalon/font/ofl-1.1.txt).
 
 This runtime font is separate from the rendered Cinzel lettering already present
 in Daedalon's approved branding images. The original shared GUI textures retain
@@ -70,4 +70,4 @@ Oliver's restricted licence; their provenance is recorded in
 ## Glaux local model
 
 - Component: the Glaux local language model derives from [Potion Base 2M](https://huggingface.co/minishlab/potion-base-2M/tree/389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da).
-- Licence: MIT. See the [bundled notice](src/main/resources/assets/daedalon/glaux/brain/MODEL-LICENSE.txt) and [model provenance](src/main/resources/assets/daedalon/glaux/brain/provenance.json).
+- Licence: MIT. See the [bundled notice](src/main/resources/assets/daedalon/glaux/brain/model-license.txt) and [model provenance](src/main/resources/assets/daedalon/glaux/brain/provenance.json).

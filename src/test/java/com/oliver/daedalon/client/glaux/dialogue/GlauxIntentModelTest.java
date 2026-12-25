@@ -42,7 +42,7 @@ class GlauxIntentModelTest {
 
     @Test void packagedBrainFitsTheExplicitResourceBudget() throws IOException {
         long total = 0;
-        for (String file : new String[]{"model.json.gz", "answers.json", "collection.json", "erydon-commands.json", "MODEL-LICENSE.txt", "provenance.json"}) {
+        for (String file : new String[]{"model.json.gz", "answers.json", "collection.json", "erydon-commands.json", "model-license.txt", "provenance.json"}) {
             try (var input = GlauxIntentModel.class.getResourceAsStream("/assets/daedalon/glaux/brain/" + file)) {
                 assertNotNull(input, file);
                 if (file.endsWith(".gz")) { try (var gzip = new java.util.zip.GZIPInputStream(input)) { total += gzip.readAllBytes().length; } }

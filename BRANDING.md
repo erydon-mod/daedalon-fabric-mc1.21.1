@@ -76,4 +76,4 @@ see [docs/SETTINGS_STYLE.md](docs/SETTINGS_STYLE.md). The settings header uses t
 approved animated plaque listed in `config/branding-assets.json`.
 An unmodified Cinzel Regular runtime font is
 bundled separately under SIL OFL 1.1 for titles and controls, with its complete
-notice in `src/main/resources/assets/daedalon/font/OFL-1.1.txt`. Body text uses Minecraft's default font.
+notice in `src/main/resources/assets/daedalon/font/ofl-1.1.txt`. Body text uses Minecraft's default font.

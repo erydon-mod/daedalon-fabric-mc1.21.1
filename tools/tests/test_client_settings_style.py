@@ -39,7 +39,7 @@ class ClientSettingsStyleTest(unittest.TestCase):
         notice = data.decode("utf-8")
         self.assertIn("SIL OPEN FONT LICENSE", notice.upper())
         self.assertIn("Cinzel", notice)
-        self.assertIn("src/main/resources/assets/daedalon/font/OFL-1.1.txt", (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8"))
+        self.assertIn("src/main/resources/assets/daedalon/font/ofl-1.1.txt", (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

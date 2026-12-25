@@ -15,7 +15,7 @@ design; it does not copy the complete ERYDON settings framework.
 
 Titles and controls use the unmodified Cinzel Regular font under SIL OFL 1.1.
 Its full copyright and licence notice is retained under
-[src/main/resources/assets/daedalon/font/OFL-1.1.txt](../src/main/resources/assets/daedalon/font/OFL-1.1.txt). Body copy uses
+[src/main/resources/assets/daedalon/font/ofl-1.1.txt](../src/main/resources/assets/daedalon/font/ofl-1.1.txt). Body copy uses
 Minecraft's default font at its normal scale with additional line spacing.
 Long paragraphs and controls scroll within the panel; footer actions stay fixed.
 The slim scrollbar handle uses the shared family artwork and the same minimum
