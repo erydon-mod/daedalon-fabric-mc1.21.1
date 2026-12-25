@@ -1,0 +1,62 @@
+{
+  "horse_standing": {
+    "display_name": "Hippos Hestos",
+    "ancient_greek": "ἵππος ἑστώς",
+    "source_file": "horse standing.blend",
+    "source_sha256": "ef750daf89099690f74e3ae8453f03c0ba1eb958b26187bf470139f5f3099e58",
+    "provenance": "Oliver supplied this Meshy creation and authorizes public Daedalon distribution.",
+    "runtime_obj": "horse_standing.obj",
+    "runtime_obj_sha256": "94ef8ea0acc70170181842b8e7c8559d27bfb165f31faf37a06d7499b88d6ebd",
+    "positions": 1992,
+    "triangles": 4000,
+    "bounds": [
+      [
+        -0.330547184,
+        0.0,
+        -0.761184633
+      ],
+      [
+        0.428079516,
+        1.691175461,
+        0.695099652
+      ]
+    ],
+    "source_front": "south",
+    "support_center_large": [
+      0.299160844156686,
+      0,
+      0.656552750312125
+    ],
+    "mesh_material": "Shared variant texture; native axis-stabilized box projection and 80-degree smoothing."
+  },
+  "horse_rearing": {
+    "display_name": "Hippos Orthos",
+    "ancient_greek": "ἵππος ὀρθός",
+    "source_file": "horse rearing.blend",
+    "source_sha256": "c5493507548be2c4bf882bcbb9de96e3be0f72445562f9e80315dc46469cb83e",
+    "provenance": "Oliver supplied this Meshy creation and authorizes public Daedalon distribution.",
+    "runtime_obj": "horse_rearing.obj",
+    "runtime_obj_sha256": "cbe26baa38ca8ae1e1cdbdff2a9c3a39dacd3a5c74cbf3921f6b105f4fdcfc4b",
+    "positions": 1724,
+    "triangles": 3500,
+    "bounds": [
+      [
+        -0.2608938515,
+        0.0,
+        -0.7592808008
+      ],
+      [
+        0.2284808606,
+        1.638213038,
+        0.7506331205
+      ]
+    ],
+    "source_front": "south",
+    "support_center_large": [
+      0.5,
+      0,
+      0.10590166516
+    ],
+    "mesh_material": "Shared variant texture; native axis-stabilized box projection and 80-degree smoothing."
+  }
+}

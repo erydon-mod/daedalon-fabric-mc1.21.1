@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "daedalon_gpu_details",
+  "version": "1.0.1",
+  "name": "Daedalon benchmark GPU details",
+  "environment": "client",
+  "mixins": ["daedalon-gpu-details.mixins.json"],
+  "depends": {
+    "minecraft": "1.20.1", "erydon_frame_recorder": ["1.1.1", "1.1.2"],
+    "sodium": "0.5.13+mc1.20.1", "iris": "1.7.6+mc1.20.1"
+  }
+}

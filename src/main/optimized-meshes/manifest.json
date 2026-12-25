@@ -1,0 +1,501 @@
+{
+  "anthophoros_2m.obj": {
+    "optimized_sha256": "01df037baa7ce866fe58393798ed63100479916953f8d2b9a89e0507971739d7",
+    "source_sha256": "c73712cab451b094645becd17af07468b941c01e1035f24d7e29887b6ccd1f6a"
+  },
+  "anthophoros_3m.obj": {
+    "optimized_sha256": "78a0941dfccbf3ea1e3e2907bf484276f4fe98eb643c43138fc8f270ae327ee5",
+    "source_sha256": "9c9ae9ae075db638d860d19965152d8bef0cb5a27085086c416beddf8fcc795c"
+  },
+  "anthophoros_4m.obj": {
+    "optimized_sha256": "14cf8cbc7252391538aab335c7a91fd41e88cfb71c339e4da359bebb0f176363",
+    "source_sha256": "2679d4de3f05f09fa53c91028d3adaf37a6cd318ac9fd112cff50e898a4972f4"
+  },
+  "anthophoros_item.obj": {
+    "optimized_sha256": "2035d2089e2a5648fe197746f34ea254727f391b1b8bfb05cecc011318d965f0",
+    "source_sha256": "846dcac3f2e6333f4b77f3e0133acebc41dcfa3927dbbbd8209ab3d87260da96"
+  },
+  "aphrodite.obj": {
+    "optimized_sha256": "5343a0c231af056a89274bb43241f82a33768f894941f5dc0c74ee8da068241d",
+    "plinth_removed": true,
+    "sculpture": "aphrodite_statue",
+    "source_sha256": "3a464219fa5d2b5972df0d4f5d40c54e9c938c9cb52e6cd07f0b6f9feb794b2f"
+  },
+  "apollo.obj": {
+    "optimized_sha256": "54d6845465632a6113a046a22de4ba33d8110ad4e130de7d395784ea97a95091",
+    "plinth_removed": true,
+    "sculpture": "apollo_statue",
+    "source_sha256": "c3bd3c0ef29c25a5870f898fbf5351bc4c35d3a75006c44ca009b25e8d4e97e2"
+  },
+  "ares.obj": {
+    "optimized_sha256": "14a6afd42a80b2964a990c2917347484b2b68f07d7dd38e39f398c0d1e00cd1c",
+    "plinth_removed": true,
+    "sculpture": "ares_statue",
+    "source_sha256": "e6bb7f514f35e4a3085868dbbb6ae8b56399b188943514567beb2834f6b2b1fa"
+  },
+  "artemis.obj": {
+    "optimized_sha256": "7a0b0b3b253b273b78a63447fb2e989410266ceb7cd4c715c3e6ecad3f48c476",
+    "plinth_removed": true,
+    "sculpture": "artemis_statue",
+    "source_sha256": "77e02ff29ee593853c6c66587692fc3304b1d4448c830e74101bec4f18f88e84"
+  },
+  "athena.obj": {
+    "optimized_sha256": "b1a7fb65a0634338a4e12426d15a51b4276a836a66d8a6dfa7efbc0b0e34f7a5",
+    "plinth_removed": true,
+    "sculpture": "athena_statue",
+    "source_sha256": "d8604dc7237b5ae50c86b903c73e65d7508d12d680e7bd49c2a512e14b3eecb3"
+  },
+  "basin_louterion.obj": {
+    "optimized_sha256": "c4d5ba943f987fbf69b4925b313f27739af35f48d55d0725b0f0b4d4dd6543ed",
+    "source_sha256": "5aeb049ff2827a053cb4e9491da60d5c6d7b60e496d609a5eab64f626a37d0d9"
+  },
+  "bellerophon.obj": {
+    "optimized_sha256": "4fab187a4c4d0afe1ae0606c1cae2c7eef58fec7c2d98daf5fe8cdc7167f83f1",
+    "sculpture": "bellerophon_statue",
+    "source_sha256": "e1e3f7b4bccf18b988f2373d51b7186360fdb3024af2e829229a2471a678aa02"
+  },
+  "bust_aphrodite.obj": {
+    "optimized_sha256": "3e02364d1ffebb2112e8c4d9a93c71f73197681fce201c4febc9b18aefa426bd",
+    "sculpture": "bust_aphrodite",
+    "source_sha256": "1e7fe0f624aa3c6899611c941f5594d803076d7275042c5d368e296bb8d0cd29"
+  },
+  "bust_apollo.obj": {
+    "optimized_sha256": "a4873242a60e4dfe8a520723701044128f0a8db23ea0aa2ee69c04e2dc5ff309",
+    "sculpture": "bust_apollo",
+    "source_sha256": "2a34f269622f259b3492a2be089a54338ae704904abbb2cc3caf6ca0d0af64e7"
+  },
+  "bust_ares.obj": {
+    "optimized_sha256": "739363af303410d07ec7d1a5d3c230eb37c5cd81e7aa3ffec3d45b9b6dae317d",
+    "sculpture": "bust_ares",
+    "source_sha256": "6e36a1a6086e7795bc1928be2a967826a227e788e53803419ccee688edcb75d7"
+  },
+  "bust_artemis.obj": {
+    "optimized_sha256": "97e2359dec0e89f8287d09c8c6396cf1763bb444b14000c99f29b01b2e1c84ee",
+    "sculpture": "bust_artemis",
+    "source_sha256": "0dd97fde0d76e09cd5d2f78ae7532b6e730fc1fa1b18388335f5ac546fb4a115"
+  },
+  "bust_athena.obj": {
+    "optimized_sha256": "704f636c8c5cfd2cf7917c36a5bb7c92cdf3b40c915e25208b60f3cb0e59c194",
+    "sculpture": "bust_athena",
+    "source_sha256": "7d0c52ade1219c93c2d907c41cccccaf2b8fb4891cce6583fd7fb2ecbbd86767"
+  },
+  "bust_demeter.obj": {
+    "optimized_sha256": "a77ff93fe5b96efd121518d30e9875f3a0240e17c78e57ddd57235c6b576747f",
+    "sculpture": "bust_demeter",
+    "source_sha256": "59e3f35e518c392a0ba791c8313e63bb747355e8e5a125012cc396e490dff826"
+  },
+  "bust_dionysus.obj": {
+    "optimized_sha256": "6744b1652fdf7691fcad43a508d49c5be680add4255a09047d265e010eb99395",
+    "sculpture": "bust_dionysus",
+    "source_sha256": "c011890a5d09dec6cd097fa4f07d5f346ad8248b683fe5dd16e3bb129ae36bbc"
+  },
+  "bust_hephaestus.obj": {
+    "optimized_sha256": "14f7b83e0e7896de3228127e49e2f64d32df164660a2807d47cbc9ece21d1ff9",
+    "sculpture": "bust_hephaestus",
+    "source_sha256": "a6bec87214262238b69cf17cdba981eb9e2555a6c4c0ddfeab96ddd638935fa1"
+  },
+  "bust_hera.obj": {
+    "optimized_sha256": "400bc3784106a69c3b4f29c556291ed926e21d250a367392a9262df78d127314",
+    "sculpture": "bust_hera",
+    "source_sha256": "ab81048c96367f5c3e18a1fd267f7934d05d20bc91a1e419d8a4a0219f4d24cf"
+  },
+  "bust_hermes.obj": {
+    "optimized_sha256": "5d530daa6d10797560641f4b29c88aa32950332844b9e34990031cf02939d0bf",
+    "sculpture": "bust_hermes",
+    "source_sha256": "1b7ebf5011e169c3973d32ba4a00bbbe76a91e4dbe4269ad76ef99422e6d2c42"
+  },
+  "bust_hestia.obj": {
+    "optimized_sha256": "32f7d292bd65c95257cf6fa069774cc51fe452319b2ef01dda24a65451613747",
+    "sculpture": "bust_hestia",
+    "source_sha256": "2bca499b4e20a66452c5577d5c8c5d6c5832d3c9d196f9b3b714c116706051bb"
+  },
+  "bust_poseidon.obj": {
+    "optimized_sha256": "5a302a06e622ad35016b4c5bfdc7b17738bc251d4a6cbf93cf5337d30b31bb11",
+    "sculpture": "bust_poseidon",
+    "source_sha256": "f279c7e4b138706b361b184408a7baf7cac3446c38adf5a9b5f2ae3b70fe14b9"
+  },
+  "bust_zeus.obj": {
+    "optimized_sha256": "2d91d1caa9e67e6d53685c5eaaeeebe78569212525fd31dfdbfed337ac28c02a",
+    "sculpture": "bust_zeus",
+    "source_sha256": "83f3c3b5cf6f2ab248277477523f9f964fce70b51cd38363af7f0c890899e508"
+  },
+  "byzantine_frieze.obj": {
+    "optimized_sha256": "2a40a6fe396fc1d2e19a20c7e659461b4ff425ebbbe9e5393a0bb534d4c85c5c",
+    "source_sha256": "ba23e075f6db3e17dcdd001959ea9c4d6d82b6f690a231a932e79e67862d1db8"
+  },
+  "byzantine_panel.obj": {
+    "optimized_sha256": "45ca8da2c3c80ee18086eefd2c6af9947a6b2ba74fac46821c2cec3f5005903f",
+    "source_sha256": "acdf79a87b6ee73e64c504a9f32a1de4fff5ff3031d77bb26b174fb509299229"
+  },
+  "capital_corinthian.obj": {
+    "optimized_sha256": "60bbfaaf60de408a877c742f6bcfbfc7b30c6be05491e18d9e7486049bc8cf6f",
+    "source_sha256": "a654a67e3589a393afd67f67bd4a4f7a0d8a67fc6fb493595d2f075382759386"
+  },
+  "capital_gothic.obj": {
+    "optimized_sha256": "c40dc411cc35fdd42ec9468f4f18960d4a19242ae0c608dc9bb6cab2c1b83f18",
+    "source_sha256": "0d19a83fe836db5993efe5ee4c903ad0a1e4d7c181fa1680a5a232339f971f9f"
+  },
+  "capital_greek_ionic.obj": {
+    "optimized_sha256": "727ae931e02f6f49f19b0f86a030f15d07a7851f3d15ad511da1087304ce235e",
+    "source_sha256": "aeb6a3385165b57adacc2de6a494746e6b51ac7e2aaa332e8bde0d532ccdf9a7"
+  },
+  "capital_roman_composite.obj": {
+    "optimized_sha256": "8c4e5629b46a9424b32f46d320ea3a385e2eb298bb582895c2684a06ecfeeb81",
+    "source_sha256": "39e7b39528fdd3d2373ce7bf4006d212fd2bd6ee51316fbe534419e540a4716f"
+  },
+  "capital_tuscan.obj": {
+    "optimized_sha256": "61bdd5cc21ace50d4e360849f653928c8b4acca755cbd6690cfc2d3cd3230098",
+    "source_sha256": "29e9ace4c2b6391a32350d638710c63baee33187426138d5cf8868d0ccdb0fa0"
+  },
+  "corbel_baroque.obj": {
+    "optimized_sha256": "ddd0ff43c8c429179156686454b0319c2d6e77d4889524d05c95a75d2bc2a1f5",
+    "source_sha256": "4abe249a782b62cf324edf4d4e048a70f50e8f71804eaddd576ce406d39907de"
+  },
+  "corbel_corinthian.obj": {
+    "optimized_sha256": "c898f8b3286d8de66b9c249ef7c60df87a3887178df180e839f28c919cefe5ed",
+    "source_sha256": "215d986a2d1ee9eda1553a1800a5164d17eb9fe683371dd4594730757e2177ea"
+  },
+  "corbel_georgian.obj": {
+    "optimized_sha256": "44c8f82c42834985a00d1ebf016702933d9eec15cd6d0c1644a644b9c5cc7507",
+    "source_sha256": "0d2462f882bf6955e202d9ebf50ad9c01cc9b292b82104cfac1ce4132dc894f0"
+  },
+  "corbel_ionic.obj": {
+    "optimized_sha256": "487cc285ea5435b4c6265d00e164c520f821e0ff070d45181ef41ef80ec850db",
+    "source_sha256": "77d3e65bfa8c9aa223e7988edb868e4de712cdb58c6fc42011b7c800f33a8bc5"
+  },
+  "corbel_renaissance.obj": {
+    "optimized_sha256": "e7a010fa2e86b6b0fad7ff62551696e3ed9419702e27858d93490c4cf68eacaa",
+    "source_sha256": "f9b2126ee3f46f94b02504cb4737c363cc9194c7474ef9ea230f87956f4d34f1"
+  },
+  "corinthian_frieze.obj": {
+    "optimized_sha256": "7f82ab16d4691ab6be460e2522cda1e3ec11f616dbcc348d6790bd27c61c3db4",
+    "source_sha256": "5f58fb7aa73bff5277154c699995214c4bf2da49cb81bc6a88fd4e278cb81800"
+  },
+  "corinthian_panel.obj": {
+    "optimized_sha256": "270ef22f3d84241ecc8439112c74ac8280c3dd9e94470efdd1f1ae38f9588d5e",
+    "source_sha256": "fb57a7e8a0e725b1bacaa4fad290c2b0949e120c0bb8300a3fa8874e0b23c2d2"
+  },
+  "demeter.obj": {
+    "optimized_sha256": "a4a0ffb189e6a0796ed5e4dff606b5329cbb9f534d31db1467bc7a4cc67a2fd2",
+    "plinth_removed": true,
+    "sculpture": "demeter_statue",
+    "source_sha256": "d4e025c1c380e7e45e7f43e03a22ffec75411b73ace20fb3e58342d2a7256dda"
+  },
+  "dionysus.obj": {
+    "optimized_sha256": "5c473ed62e94e2a21f765fbf50c504f38b01117040cc544c0ddf40a56e621d1d",
+    "plinth_removed": true,
+    "sculpture": "dionysus_statue",
+    "source_sha256": "5e23445fca7cf66ecc4e090a45cf171686a001d34bfe5af23ed55edb24ac8825"
+  },
+  "exedra_2m.obj": {
+    "optimized_sha256": "2d677486abb7765cda508850e809ca005c5f6de1d4ca869f5240506ef519a3ca",
+    "source_sha256": "40d1da3bea3391f80ff771af9936b6ff68f02440dec4331ec0d0f48ca319ca74"
+  },
+  "exedra_3m.obj": {
+    "optimized_sha256": "18a7d7bd92f4109343f790f4496e83dcb84e62ae2a8cad77ed1cbcc997d20e29",
+    "source_sha256": "2e9e21227eb1d785d9ff499ae1cb368337fdec0da8a929cd3cba6e59aa5b8354"
+  },
+  "exedra_4m.obj": {
+    "optimized_sha256": "1fbaa8eccd1e22b70ff2a0a817e2d7f74dc2f0d2c04577596775fa6ba6f30501",
+    "source_sha256": "1bd7c5cc4fc6822784341e63569bb8e54f6de3615486a4e5bc1a0f1edcc860fa"
+  },
+  "exedra_item.obj": {
+    "optimized_sha256": "d2348c28775d94af28948ee9d331570e11091e93a094d4e39de72c00691561fc",
+    "source_sha256": "ff0a4914294ca6fc7107c34d70241e82a7f5f4ca6c11d7ea95e5af30c4f37b95"
+  },
+  "finial_balanos.obj": {
+    "optimized_sha256": "31d1481dee1ab090f0e1d3885594dfec4edd1bd69ed8cbf8196ccc0ee82889df",
+    "source_sha256": "4dd62f48fc7a614e7d6c6bacac3a8d72df20b97f19530e1d08f9cf5ac094b326"
+  },
+  "finial_kynara.obj": {
+    "optimized_sha256": "b8013f0e5b7d14871ed6b9c825b246a82bb2ec067d4dc64c23b6012659419af1",
+    "source_sha256": "2df5eba5e08beaa855dd29ca623b5a5d82b85746815c764f381a9d505aa9a593"
+  },
+  "finial_phlox.obj": {
+    "optimized_sha256": "04029cd0e5544c025f0276f6ec874f781b971ac63c3479a4cf163b9d3eaedbb3",
+    "source_sha256": "b1e298f4bb31cb89212ec8d5902ba5ac57375f43d9f8077e314fe92b81daca5b"
+  },
+  "finial_sphaira.obj": {
+    "optimized_sha256": "41871373dd7190bb4e325e4618b13d0706080b69635f537f607de722b6859f05",
+    "source_sha256": "bf763cac032e0c8df8939838d964ccff084405ca83ac3fa5b06ff7b9b2f08e5b"
+  },
+  "finial_strobilos.obj": {
+    "optimized_sha256": "63f9d639ab1e3072e8f9d6364de76b9feae679c4e730330709078ce995124bca",
+    "source_sha256": "b21a61b0080a466a50964df2d5486564349ad17ff0ae37a62bcc957b748e9c09"
+  },
+  "fountain_georgian_basin.obj": {
+    "optimized_sha256": "59d57fa0c87064298dc18b23f4837c85bd1de5b0c3642c41c53c96e5de324c3e",
+    "source_sha256": "7274ec15a6fff258f98a234e718b297911e24b8869886a0f6e1d49519cbb2680"
+  },
+  "fountain_georgian_bowl.obj": {
+    "optimized_sha256": "ce49f3cadd8da93e9d0e95fde755e04ee3338ce48f66af2e93487b99e817943f",
+    "source_sha256": "eddccd1cf5a00459b3b4d7a02a4da80516bca2e2a56545de4913ae7dd55d45d7"
+  },
+  "fountain_gothic_basin.obj": {
+    "optimized_sha256": "b5171dc99f4050aee253ab91d772ff3754e50e25d6041efe3d9e808e2b7be220",
+    "source_sha256": "2a1db6419e34f01e67d1d888b51737873c9809b2ab16d18e157d6ed91cbdb538"
+  },
+  "fountain_gothic_bowl.obj": {
+    "optimized_sha256": "5cb5fac6b5cc7de26110f9042688602b28fff7ad0942eeae3a39f0c1cf4b6b83",
+    "source_sha256": "15c2b0875f90d8a7d036b1b9c4eba67f7f41c93e46f0de17d1bcd99c615a70e1"
+  },
+  "fountain_greek_basin.obj": {
+    "optimized_sha256": "51fd7c47fe4fc33bda0bba1a70777565db7bbad323179181f3ab9b4c0fc07c43",
+    "source_sha256": "5510fb52cc2d073f1c697daa5326f7b70ee2af9b404ab7dbbc5e23e5543e7ac0"
+  },
+  "fountain_greek_bowl.obj": {
+    "optimized_sha256": "53a0ad46d8b99d727c3534dd125f785e5bbaa255de30e2cafc80bd55f7723aaf",
+    "source_sha256": "f91b66b74ebbf62968f245300139616f790d251a893fe0e5793705f70312e903"
+  },
+  "fountain_krene.obj": {
+    "optimized_sha256": "af73fd790d53a3f1cf4dc9a7a1fe833316bedd6a5741a2fe745f2002b977f462",
+    "source_sha256": "746624bd8a541b56d0594b1dbce883d0bc5a89f8d2d372a60ee8d798b0bc2016"
+  },
+  "fountain_pege.obj": {
+    "collision": "fountain_pege",
+    "optimized_sha256": "ce933ec072e8d910dd992a37ddf9e14849aef77064c5700120daf5218010e2b3",
+    "source_sha256": "c77bd3bb0fd4ae31e02dee40ba61386224209a4f1e013b69a8aa893ea6bdc1b1"
+  },
+  "glaux_body_lower.obj": {
+    "optimized_sha256": "e59dab1b8d0ec52081dd4f920132fa2d1c2199c2ef22f112dedb79c481ae2b09",
+    "source_sha256": "78dbe740123be0516f80dd9bdb91ddfae8d079ffd77d7cbdc20a988fba2c0de8"
+  },
+  "glaux_body_upper.obj": {
+    "optimized_sha256": "312c245869ae68af629a7794acea1a1c1230b8e950958043b398a68699ae2d49",
+    "source_sha256": "28ee03ad5209a062e7505af89a1b5547d78245f87d769a0b0a52fa42f878b258"
+  },
+  "glaux_head_far.obj": {
+    "optimized_sha256": "0791f212c8c4edc0e8a584a69af46fdb48010689b8058d181890c94c26cb7f6c",
+    "source_sha256": "076563bda601a03cb2cf36d6e15616b1d3a9bea926ccd229a96ff04ec12c9573"
+  },
+  "glaux_head_mid.obj": {
+    "optimized_sha256": "91775bbdd3b9f068833e1891a9798001b2a9ee51b872e7c8a796920cf43912b5",
+    "source_sha256": "7383a6075a024aa853064591263632d3efdf94931c0f8553908edafd5782d6de"
+  },
+  "glaux_head_near.obj": {
+    "optimized_sha256": "0ab28efa18a70e4304df66f6a9b97f455d59af568941c9d4cec040b70b35c69d",
+    "source_sha256": "75a2e1d561d4879f447c1f8e2aace6695bf43c2c8b582238679121d8357f5aa5"
+  },
+  "glaux_item.obj": {
+    "optimized_sha256": "24119f9a60b48da89e6b2624a75467ffd2473d49e9dedd1079f35993030d9a57",
+    "source_sha256": "3529fa7c13b7aecab38a87bc6d907df6cbc4004aea240e1e65fb668b7e52779f"
+  },
+  "gothic_frieze.obj": {
+    "optimized_sha256": "8cee04079748e1eb42aac99a568b54a6f8fd1c904f1073969984347391fa74da",
+    "source_sha256": "3b392a6491d9856d952f86694eddf25db2974eab8ea6705599caffd0ba8478c8"
+  },
+  "gothic_panel.obj": {
+    "optimized_sha256": "962cad30bd346f949a53863758d91dc3f60db04c309489dd4808efc31ab19846",
+    "source_sha256": "a4ffa391c5db984aa44c3f163c8fb25c3c423768b26f4ea55722cb8279c7b11a"
+  },
+  "hedra_2m.obj": {
+    "optimized_sha256": "ca013e0546dbaf25ab864320ace3efc7f1c0cf7def6153691b6e3bcf4ecbca0b",
+    "source_sha256": "a8bf7b0f9a284510f7f8533367798e4fb063a05802d70f6574c7b613ea7d10dd"
+  },
+  "hedra_3m.obj": {
+    "optimized_sha256": "014b6429df85bda2a625fd57f221c2af09b0bef3deff7718a9ae6cdd3022d954",
+    "source_sha256": "b3dd98fc47b5311ed932922e0d359441c05ab0bb4f7503206198e5d7a9bea8b3"
+  },
+  "hedra_4m.obj": {
+    "optimized_sha256": "149d9e06e34e344b98957558a92afc853a50e214c02f1fe6995b54df5aaeecc2",
+    "source_sha256": "9032b9283d023b61890a8ebc1d6309d7d5292cfeefacc2982e4bfd89a2c19ba7"
+  },
+  "hedra_item.obj": {
+    "optimized_sha256": "a7ade397f040e8d6a83773dcf25bf295215c30a7a10cb5eeb29ede77cd033a19",
+    "source_sha256": "3d6ce5b562a6a5d5bd0a52aa3623e3432e8690021948e8048f3cf3e9e1a612c9"
+  },
+  "helios.obj": {
+    "optimized_sha256": "651228e20fb066eb026292ed12df4b491b3433eb6b69552e345ecbf080dd40ee",
+    "plinth_removed": true,
+    "sculpture": "helios_statue",
+    "source_sha256": "bdfcfab9b25a10da36be6208e4a3f8f7715b5dcac9eb8e17455b0ff61a08d000"
+  },
+  "hephaestus.obj": {
+    "optimized_sha256": "b743cb8d3bcba79f3e5410b4f4062e447a329436d7de0fbb0325aa6b9d131b90",
+    "plinth_removed": true,
+    "sculpture": "hephaestus_statue",
+    "source_sha256": "8e62ea0222b9cf74645648cc8fc873ad6da8e72d3974e79fc1bd386aba619d71"
+  },
+  "hera.obj": {
+    "optimized_sha256": "88e810573bf7ba5cf8c338f505d2f4b39ea9e01272ace9eb5b8fa04e8b906edf",
+    "plinth_removed": true,
+    "sculpture": "hera_statue",
+    "source_sha256": "2062e2c46bd205460a6b7508de418c93797fcd5b09d57d57d48850e34acdbcf0"
+  },
+  "heracles.obj": {
+    "optimized_sha256": "d71a29e30c5299814e583d62185bad79f1231d2a2b2e459c1d25470ae91f7d1c",
+    "sculpture": "heracles_statue",
+    "source_sha256": "06d91d387367586c02c46a424c5f5afb92176083d5a38f6b7f299c8feab27436"
+  },
+  "hermes.obj": {
+    "optimized_sha256": "5fc72d450ae85abb8971c7975ab3e0c6a02457fb75980f7d5675b813f4d1562a",
+    "plinth_removed": true,
+    "sculpture": "hermes_statue",
+    "source_sha256": "e1f86dff34997f29f3cbc90e54c9c5931877835d07b6577a428ceaff13650dd1"
+  },
+  "hestia.obj": {
+    "optimized_sha256": "7bb9adf5f5ff52b538fc2c9776a853f41fec914c00033771ced24c60ea01a75e",
+    "plinth_removed": true,
+    "sculpture": "hestia_statue",
+    "source_sha256": "ec43452c1f05dbb9144a9d6554a43a71a1377e692bef0535baf4dade4298ac43"
+  },
+  "ionic_frieze.obj": {
+    "optimized_sha256": "f5defa7fa52b719c2c10a774f53365829e728411a69d2e53365fa5d26b2790b1",
+    "source_sha256": "9b5a3f14127ce077e906a0dd5cf7486d17534d3e22d4a1ee5ac65eccb7f82e63"
+  },
+  "lantern_byzantine.obj": {
+    "optimized_sha256": "379d4d75979ea4fc6d4f743a1bc5607161de1aff49cac7a52f5536ffdf4230f6",
+    "source_sha256": "906d79994e0fa2730aa4ef72ad864af08a6128dbddb6a6df246559f3364e1d4a"
+  },
+  "lantern_georgian.obj": {
+    "optimized_sha256": "521eb1a5aa2e624ec15c58f8751792b89e7479484d52bc99b77ab94081158019",
+    "source_sha256": "c5545e6d86f1fa2f96ca30696d1b5040c7ba9b71e1259e6f427e78aec2f5fdef"
+  },
+  "lantern_gothic.obj": {
+    "optimized_sha256": "e3e3c509416c3a9a1c1dc9f279ce95f17bbfd20a7b78c0d7c8ff9031e4928fa7",
+    "source_sha256": "e127a7893d4823326107b20933c9f9ef2444332c89dc38823b87efefb5c61772"
+  },
+  "lantern_suspension.obj": {
+    "optimized_sha256": "a8aa124d16c9bfbbc3b008b7f773a77e4fc8054f1eb6bc353750f6094d407ab2",
+    "source_sha256": "e22306a47b622b51adc92aad6e77361c98c9fe400e6020bf96ccc1c2bbcf4006"
+  },
+  "lion_couchant.obj": {
+    "optimized_sha256": "d737ba4d5aeb1db4363cecd4df31a72e609c3620bd2d9d1e02aa431e78d0fe32",
+    "sculpture": "lion_couchant_statue",
+    "source_sha256": "f906dc612fef7ae056d3a3a6604e3369320ec8ecc31460c36ce78e6e1dd89a92"
+  },
+  "lion_statant.obj": {
+    "optimized_sha256": "6105cd15453becdbbf3c73d178c7aaeb7611b22fbde70108106a4d688c3c9bb5",
+    "sculpture": "lion_statant_statue",
+    "source_sha256": "840ffa27010fa40d727ddc0010fd366d5e90754d53063625487f89e130694a25"
+  },
+  "monopteros_4m.obj": {
+    "optimized_sha256": "1357b270df68df550dd7ee934055b42795efe93c20a4acff7b599da0d12e5a3d",
+    "source_sha256": "a5cb26d0d7e860578fa4d9ebb676103b8dc152c637e726fd5d916870e7a46f75"
+  },
+  "monopteros_6m.obj": {
+    "optimized_sha256": "dc50ffff5701027f3668f11239b2904040f10867d784e61c18bc49b01f905d29",
+    "source_sha256": "4c5ea04bea5e71078e527a52a08e5ea4f22875a0c5113ba4eba7823561ef86a4"
+  },
+  "monopteros_8m.obj": {
+    "optimized_sha256": "3f959094fb2bc931acd9f93136f96fc6315641169d508499f8ba0485d6f4a072",
+    "source_sha256": "cfa7131c5813a48e6b0eb50a9db8f53ea114401c687a7c976adc574c217758fe"
+  },
+  "monument_obeliskos.obj": {
+    "optimized_sha256": "8bda28852109fd62b5a2c66d30e617272442981008f94e10df722aea38346263",
+    "source_sha256": "1c28aefbd5f9aea30981c6ed185baf50d572f85c8e42ba4c749754c711f18da2"
+  },
+  "olympian_god_medallion.obj": {
+    "optimized_sha256": "5d2364435a63dffe6d470c7334c870f6128d60980e43bc2b7428d0996bf153be",
+    "source_sha256": "09ca7e114c9fe5a9eb491fbb44e7be8929b7aeb13b2660b51f5c072d142ec117"
+  },
+  "orpheus.obj": {
+    "optimized_sha256": "bfee864150324d8b953d8983b23e912b926911908b5e3ab40ce59fda82f1ed74",
+    "sculpture": "orpheus_statue",
+    "source_sha256": "08f84e990bb343dc3ac4ff8e3f35e3e0a5771334d1f2b957f687ec5623f2823d"
+  },
+  "perseus.obj": {
+    "optimized_sha256": "45ff4ddbe52f6575155bae16c866cb4795afd1618dfd1e04259fc7bc8e72aa25",
+    "sculpture": "perseus_statue",
+    "source_sha256": "9f1053c4eecda2d2133728c25b65e08d5c9a0118cdc60a46c1e6bc667ebf24a1"
+  },
+  "phaeton.obj": {
+    "optimized_sha256": "1b0e32e0d8e6bdddaf8b1137d124775df4d22ccaada462b947b321a2431d0b56",
+    "plinth_removed": true,
+    "sculpture": "phaeton_statue",
+    "source_sha256": "503f782384e579171344298c6e60d820ef0c9c633453556ee09808547c4eb73f"
+  },
+  "plinth_astragalos.obj": {
+    "optimized_sha256": "bd89f7f30338e183c1ce1b4699e29f51e2f2218c5289d1450b69011464befeae",
+    "source_sha256": "0a9e29e05d932bcc58937d701f422376a5a8e5c33807403e72ca6e716c5c0408"
+  },
+  "plinth_bathron.obj": {
+    "optimized_sha256": "60b41c2f8036a5a52ec9e90963dd5e5ccd502fe5483e40c2ed463e16f23c28ab",
+    "source_sha256": "f1d03fd8dd489da678b11c0c41ab5434fef862ea09c5c28453f38b38bb9899ae"
+  },
+  "plinth_kion.obj": {
+    "optimized_sha256": "638b9c60ff4706a1e1b65d8ce1035a359e2ccc2da15d2d29658893a22183044f",
+    "source_sha256": "674f26a9cb06dd994f5654c9ed51f499f7d420ed517de23b6037e82e8488c225"
+  },
+  "plinth_stephanos.obj": {
+    "optimized_sha256": "4bd109ed2dd647c1d2d6bc066ce057abc88fcf7bdc2d100008aead69b6aecd8c",
+    "source_sha256": "c772ccba681b1e1b8d11dec46e78d2c972b978f77de2ff26bf58590795254995"
+  },
+  "plinth_triphyllon.obj": {
+    "optimized_sha256": "ad56798d72a8ad56a0b67f1e9feb88f018ff3325bf4160febfa917e98c036acc",
+    "source_sha256": "07dd6c76a3a350a21071d934e8f48307574d9a9db781ce76239200f96c1d3eed"
+  },
+  "poseidon.obj": {
+    "optimized_sha256": "65a112f86882a6fc3b7a463c96c258f900b3211f6d979fc3b1521fb93f69f928",
+    "plinth_removed": true,
+    "sculpture": "poseidon_statue",
+    "source_sha256": "4480a09093eedacb1db8d058b89daa4675779012867dd2d8f796abcc0e3a5361"
+  },
+  "renaissance_panel.obj": {
+    "optimized_sha256": "bcecfc2f409b140cdc22d540b2ae95db7c0dc8105c5c1b3027d759f0eb76585c",
+    "source_sha256": "cc011b9127b395e72aece117c5a5f97418f85182041605faf2d1ee7ced48404e"
+  },
+  "spartan_siplified.obj": {
+    "optimized_sha256": "59de4068ef880981ba3944d4a7e6ce303991d734d351aeb3bf500e8f253678e2",
+    "sculpture": "statue_spartan_promachos",
+    "source_sha256": "e2f4a7486a8a9f438cd3607b172ed27afd7bf1c54c50efd054f4ae935cd189d9"
+  },
+  "theseus.obj": {
+    "optimized_sha256": "840270c334ad48e46f8ac8235ab141475a4d03cbe7cfc638eb69ec60073e87da",
+    "sculpture": "theseus_statue",
+    "source_sha256": "f89d1bb990c41c0a4cecfcb88e1cf844ad6f76c56aec92ad4570578574242a6f"
+  },
+  "urn_amphora.obj": {
+    "optimized_sha256": "9828729b97c6ae877a6955e01a9c789e6499844b92416837f5729b6f77582d96",
+    "source_sha256": "bcddf999f98c153eb62592ea27dff23391f34244e5d3cc417d225b41dca8819a"
+  },
+  "urn_diota.obj": {
+    "optimized_sha256": "ae7ff090f1a393b153599645ad59d5523b5502a6f75eec27b80b4406944dfc25",
+    "source_sha256": "9420e4067593175b80c761e9aeb03a46a4648b8d17481e2ce6a615d9bb15722e"
+  },
+  "urn_kalyx.obj": {
+    "optimized_sha256": "8f2d61138fdbce8dfc68fd3d64b5c0c5217e7fd84a9590e9d2f7b918b0b75835",
+    "source_sha256": "4de2bcf636bb142dd03907085b7558cc8f50811553170af1b477fab2148dff1f"
+  },
+  "urn_konche.obj": {
+    "optimized_sha256": "ddb2c313987b5b4bdab088427e38fe52d133a0068214e764db59166fa98bf696",
+    "source_sha256": "7b8188c31c160981f251898e43e56a22a5747191ecbe714b429517e99e298de7"
+  },
+  "urn_kylix.obj": {
+    "optimized_sha256": "3f6a9b37a0c0ec7b223563ce9a648116a53b95ad1febd24d90604d2cbad70bca",
+    "source_sha256": "27c94f8102022124bd629847f286973f4c43565494b38b914287b18625c4ec92"
+  },
+  "urn_lekythos.obj": {
+    "optimized_sha256": "3bcde4cd86d51b51383934d716a109753f9241b4f52bad9d97fb6b74aa4c958a",
+    "source_sha256": "f2144cd41250da57f76fab036b2219de30c79b45ff2f2454c4db9cbaa2a2dab9"
+  },
+  "urn_pelike.obj": {
+    "collision": "urn_pelike",
+    "optimized_sha256": "279139fb9fe89fd9560e2bcce1b205ab110106927382ad6bf7f0ef5831dd2f8b",
+    "source_sha256": "db65061de3ae1729c2b308197bcd2894f93fe3c66f1af071ce7eee762b9d8743"
+  },
+  "urn_pithos.obj": {
+    "collision": "urn_pithos",
+    "optimized_sha256": "ab16c6228cae898e81b5b180910b2424f44dfc898549fb0f6b3b969abf3984dd",
+    "source_sha256": "6cbd8067609ae1a7ed93498d810e7072aa647db46638028e0f4eed427a98e627"
+  },
+  "urn_rhabdos.obj": {
+    "optimized_sha256": "2a29c7f9d73c09019d7a857ec8cce34187975ce226ba599f80437fb9f8a1b522",
+    "source_sha256": "f8261a5e36cded729609b3fa500c995e9f1d5f35a1983e4c4e9b89beb95797bc"
+  },
+  "urn_salpinx.obj": {
+    "optimized_sha256": "3d925baf204364b1844ea6c3625c992f5fb492b84c38ff2540e509dc203d70d2",
+    "source_sha256": "ed83f60d7b1a8c99fd3de3e4f1f6e2f66fcb77a531f5fb80bd27d19d0845d559"
+  },
+  "urn_stamnos.obj": {
+    "collision": "urn_stamnos",
+    "optimized_sha256": "22c8eaf1c18557b5b95b086d8379079f1e2bef74bcd72e9ab09f6863d9f0a1cd",
+    "source_sha256": "59653359311e684c11c378defedcf9194e240e7cbb0f896202b83c56822c6d80"
+  },
+  "zeus.obj": {
+    "optimized_sha256": "77d38083db3e65663bd3d308af7a2c896f28b36131b82ded9a6a4ad1cdc7eda4",
+    "plinth_removed": true,
+    "sculpture": "zeus_statue",
+    "source_sha256": "65c89a0567c73d38641965b9b1b17bf1f5387ed27e9f1f2e9dfa0bfed1571064"
+  }
+}

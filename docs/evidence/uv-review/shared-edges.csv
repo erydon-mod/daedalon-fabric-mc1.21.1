@@ -1,0 +1,111 @@
+model,material,scope,flat_shared_edges,flat_shared_length_m,substantial_edges,length_substantial_m,baseline_over_native_pixel_all,candidate_over_native_pixel_all,baseline_strong,candidate_strong,baseline_strong_m,candidate_strong_m,candidate_strong_upward,candidate_strong_upward_m,candidate_strong_under_one_degree,removed,added
+anthophoros_2m,none,"placed and item, source at full size",7401,750.44358,4705,673.81066,24,24,10,10,0.7807,0.7807,0,0.0,1,0,0
+anthophoros_3m,none,"placed and item, source at full size",6369,692.49148,4321,629.895,36,36,15,15,1.4198,1.4198,0,0.0,1,0,0
+anthophoros_4m,none,"placed and item, source at full size",4863,707.03702,3545,666.90967,38,38,22,22,2.85726,2.85726,0,0.0,1,0,0
+anthophoros_item,none,item only,686,213.66168,651,212.34286,4,4,4,4,2.12597,2.12597,0,0.0,1,0,0
+aphrodite_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4366,168.10389,991,82.12145,81,81,20,20,1.78896,1.78896,3,0.42842,3,0,0
+apollo_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",3977,185.47706,1273,107.43619,149,149,41,41,3.96667,3.96667,4,0.64942,6,0,0
+ares_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4832,272.4367,1943,186.89605,190,190,89,89,8.89009,8.89009,7,0.92167,26,0,0
+artemis_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",3879,189.38982,1219,113.68053,161,161,56,56,5.85423,5.85423,3,0.475,17,0,0
+athena_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4404,208.87865,1414,129.29509,158,158,48,48,5.3416,5.3416,0,0.0,10,0,0
+basin_louterion,none,"placed and item, source at full size",1014,64.47768,459,49.04558,59,59,15,15,1.14229,1.14229,0,0.0,1,0,0
+bellerophon_statue,(unnamed),"placed and item, source at full size",4392,296.00831,2522,234.0866,146,146,73,73,6.10147,6.10147,0,0.0,5,0,0
+bust_aphrodite,none,"placed and item, source at full size",979,109.8565,818,103.64155,46,46,38,38,4.75812,4.75812,0,0.0,2,0,0
+bust_apollo,none,"placed and item, source at full size",798,96.73324,664,91.70869,43,43,34,34,4.61627,4.61627,0,0.0,3,0,0
+bust_ares,none,"placed and item, source at full size",1476,166.00929,1204,156.33887,78,78,64,64,7.62861,7.62861,0,0.0,3,0,0
+bust_artemis,none,"placed and item, source at full size",1093,139.40022,906,132.43587,49,49,42,42,5.04339,5.04339,0,0.0,5,0,0
+bust_athena,none,"placed and item, source at full size",1428,153.01129,1207,144.47127,66,66,53,53,6.29021,6.29021,0,0.0,4,0,0
+bust_demeter,none,"placed and item, source at full size",976,111.21318,747,102.55522,50,50,38,38,4.68138,4.68138,0,0.0,3,0,0
+bust_dionysus,none,"placed and item, source at full size",671,107.76979,625,106.0369,36,36,34,34,7.99745,7.99745,0,0.0,11,0,0
+bust_hephaestus,none,"placed and item, source at full size",1028,122.2911,822,114.39919,45,45,34,34,3.87635,3.87635,0,0.0,2,0,0
+bust_hera,none,"placed and item, source at full size",1211,129.2662,935,118.66515,68,68,57,57,5.61346,5.61346,0,0.0,9,0,0
+bust_hermes,none,"placed and item, source at full size",1388,166.15526,1209,159.28546,63,63,55,55,7.75251,7.75251,0,0.0,4,0,0
+bust_hestia,(unnamed),"placed and item, source at full size",4352,337.69932,2435,277.43542,140,140,91,91,10.21733,10.21733,0,0.0,9,0,0
+bust_poseidon,none,"placed and item, source at full size",843,106.8702,701,101.39854,37,37,28,28,2.70659,2.70659,0,0.0,5,0,0
+bust_zeus,none,"placed and item, source at full size",785,97.24268,691,93.86015,42,42,32,32,4.47438,4.47438,0,0.0,5,0,0
+byzantine_frieze,none,pre-placement bake; placed frieze reprojects,30404,1769.08596,12373,1438.50554,164,164,44,44,4.36938,4.36938,0,0.0,21,0,0
+byzantine_panel,none,"placed and item, source at full size",2166,130.06283,246,83.88482,14,14,0,0,0.0,0.0,0,0.0,0,0,0
+capital_byzantine,none,standalone and item; fitted carving reprojects,1628,85.08552,530,55.42688,29,29,13,13,1.40204,1.40204,0,0.0,0,0,0
+capital_corinthian,none,standalone and item; fitted carving reprojects,1057,57.85535,383,39.27526,38,38,18,18,1.33028,1.33028,0,0.0,3,0,0
+capital_gothic,none,standalone and item; fitted carving reprojects,739,59.16773,428,49.01672,16,16,7,7,0.56822,0.56822,0,0.0,1,0,0
+capital_greek_ionic,none,standalone and item; fitted carving reprojects,1177,99.1858,647,82.19655,24,24,12,12,0.97963,0.97963,0,0.0,1,0,0
+capital_roman_composite,none,standalone and item; fitted carving reprojects,1160,60.45013,345,38.78591,39,39,11,11,1.61069,1.61069,0,0.0,1,0,0
+capital_tuscan,none,standalone and item; fitted carving reprojects,2960,145.24714,868,91.20494,78,78,22,22,1.44562,1.44562,0,0.0,7,0,0
+corbel_baroque,none,"placed and item, source at full size",1122,215.14765,979,210.20162,22,22,18,18,2.25013,2.25013,0,0.0,2,0,0
+corbel_corinthian,none,"placed and item, source at full size",907,172.11635,775,167.38151,26,26,21,21,3.3552,3.3552,0,0.0,4,0,0
+corbel_georgian,none,"placed and item, source at full size",1559,222.20842,1174,211.04957,27,27,22,22,3.56903,3.56903,0,0.0,5,0,0
+corbel_ionic,none,"placed and item, source at full size",1653,224.86308,1208,209.59027,34,34,26,26,6.07898,6.07898,0,0.0,4,0,0
+corbel_renaissance,none,"placed and item, source at full size",1257,194.49921,1089,188.41305,35,35,29,29,4.05254,4.05254,0,0.0,6,0,0
+corinthian_frieze,none,pre-placement bake; placed frieze reprojects,30914,1792.18098,10475,1303.50655,179,179,68,68,6.13691,6.13691,0,0.0,16,0,0
+corinthian_panel,none,"placed and item, source at full size",1772,104.28965,126,72.58697,30,30,0,0,0.0,0.0,0,0.0,0,0,0
+demeter_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",3354,168.82663,1173,106.49877,131,131,63,63,5.61206,5.61206,2,0.19992,18,0,0
+dionysus_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",2987,159.21302,1091,104.66455,154,154,63,63,6.48452,6.48452,4,0.49329,11,0,0
+exedra_2m,none,"placed and item, source at full size",4992,287.276,1918,209.86458,195,64,52,28,5.01907,2.97782,0,0.0,2,49,25
+exedra_3m,none,"placed and item, source at full size",5062,377.40766,2529,309.70456,177,50,74,17,7.19182,2.08214,0,0.0,0,72,15
+exedra_4m,none,"placed and item, source at full size",5175,488.15327,3090,430.48439,196,45,104,22,13.99007,2.80704,0,0.0,1,104,22
+exedra_item,none,item only,404,101.36143,383,100.54535,12,7,11,6,2.71195,1.52125,0,0.0,0,11,6
+fountain_georgian_basin,(unnamed),"placed and item, source at full size",4052,659.12618,3230,629.75663,99,99,69,69,10.22885,10.22885,0,0.0,5,0,0
+fountain_georgian_bowl,(unnamed),"placed and item, source at full size",4226,231.60729,1905,161.82081,116,116,55,55,4.63026,4.63026,0,0.0,3,0,0
+fountain_gothic_basin,(unnamed),"placed and item, source at full size",3931,938.21302,3512,922.90859,116,116,100,100,23.05594,23.05594,0,0.0,28,0,0
+fountain_gothic_bowl,(unnamed),"placed and item, source at full size",5708,459.48768,3524,389.31819,179,179,129,129,15.30939,15.30939,0,0.0,26,0,0
+fountain_greek_basin,(unnamed),"placed and item, source at full size",3560,731.04455,3038,713.15202,44,44,39,39,7.83027,7.83027,0,0.0,4,0,0
+fountain_greek_bowl,(unnamed),"placed and item, source at full size",6048,336.65023,2610,245.63222,213,213,99,99,8.17319,8.17319,0,0.0,16,0,0
+fountain_krene,none,"placed and item, source at full size",1247,58.33795,321,36.84246,35,35,6,6,0.57147,0.57147,0,0.0,0,0,0
+georgian_panel,none,"placed and item, source at full size",2534,116.66308,334,65.69835,34,34,0,0,0.0,0.0,0,0.0,0,0,0
+glaux_body_lower,bronze,bronze body/head or item; uniform sheet can hide discontinuities,8428,214.38646,839,56.00734,792,792,25,25,1.62908,1.62908,0,0.0,6,0,0
+glaux_body_upper,bronze,bronze body/head or item; uniform sheet can hide discontinuities,4583,182.23425,496,81.56103,371,371,4,4,0.23507,0.23507,0,0.0,2,0,0
+glaux_head_far,bronze,bronze body/head or item; uniform sheet can hide discontinuities,37,8.78608,36,8.74301,5,5,4,4,0.61359,0.61359,0,0.0,1,0,0
+glaux_head_mid,bronze,bronze body/head or item; uniform sheet can hide discontinuities,689,42.63122,446,32.63421,94,94,35,35,2.17437,2.17437,0,0.0,5,0,0
+glaux_head_near,bronze,bronze body/head or item; uniform sheet can hide discontinuities,4154,119.64952,317,34.74441,321,321,8,8,0.44598,0.44598,0,0.0,0,0,0
+glaux_item,bronze,item only,1177,100.15736,1049,94.86471,201,201,93,93,6.94393,6.94393,0,0.0,21,0,0
+gothic_frieze,none,pre-placement bake; placed frieze reprojects,15538,566.40674,2955,318.9751,125,125,23,23,1.98978,1.98978,0,0.0,5,0,0
+gothic_panel,none,"placed and item, source at full size",3339,180.43067,1060,132.29546,108,108,18,18,1.49835,1.49835,0,0.0,5,0,0
+hedra_2m,none,"placed and item, source at full size",5659,211.31354,1264,122.84366,83,53,16,9,1.27751,0.68642,0,0.0,0,11,4
+hedra_3m,none,"placed and item, source at full size",5659,244.06003,1400,158.38695,86,53,20,11,1.83074,0.82575,0,0.0,0,14,5
+hedra_4m,none,"placed and item, source at full size",5878,283.04254,1477,194.55249,88,61,20,13,2.19415,1.09314,0,0.0,0,13,6
+hedra_item,none,item only,889,128.12111,562,119.61888,24,0,17,0,6.54535,0.0,0,0.0,0,17,0
+helios_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4040,183.32841,1206,104.64552,143,143,34,34,3.01499,3.01499,1,0.09347,12,0,0
+hephaestus_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4091,205.61391,1378,126.83134,191,191,73,73,6.09596,6.09596,2,0.31725,11,0,0
+heracles_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4001,222.73177,1845,148.7276,146,146,72,72,7.11852,7.11852,1,0.07212,19,0,0
+hera_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4548,208.98996,1301,123.34965,160,160,66,66,6.02779,6.02779,1,0.1384,10,0,0
+hermes_statue,(unnamed),"placed and item, source at full size",3434,171.87463,1161,108.55495,134,134,39,39,2.86608,2.86608,0,0.0,2,0,0
+hestia_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4737,225.99887,1478,137.31134,197,197,62,62,4.97583,4.97583,2,0.25548,11,0,0
+horse_rearing_statue,(unnamed),"placed and item, source at full size",502,55.87729,420,53.55076,14,14,12,12,1.75052,1.75052,0,0.0,2,0,0
+horse_standing_statue,(unnamed),"placed and item, source at full size",426,49.40554,369,47.06891,7,7,7,7,1.11353,1.11353,0,0.0,1,0,0
+ionic_frieze,none,pre-placement bake; placed frieze reprojects,25515,2366.81456,12981,2086.35314,560,560,464,464,92.23002,92.23002,0,0.0,424,0,0
+lantern_byzantine,bronze,pre-placement bake; placed opaque lantern reprojects,1860,32.24732,144,14.52205,0,0,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_byzantine,glass,"authored sprite/FX, intentional distinct panes or cards",1424,70.06093,336,54.94113,32,32,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_byzantine,lead,pre-placement bake; placed opaque lantern reprojects,4496,71.76625,288,47.6177,20,20,6,6,0.77821,0.77821,0,0.0,6,0,0
+lantern_byzantine,stone,pre-placement bake; placed opaque lantern reprojects,27364,703.90036,3118,484.39824,625,625,153,153,27.06238,27.06238,0,0.0,106,0,0
+lantern_byzantine,flame,"authored sprite/FX, intentional distinct panes or cards",18,1.48976,18,1.48976,0,0,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_georgian,bronze,pre-placement bake; placed opaque lantern reprojects,1662,25.44346,72,8.86043,16,16,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_georgian,glass,"authored sprite/FX, intentional distinct panes or cards",1155,63.40274,285,49.07615,30,30,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_georgian,lead,pre-placement bake; placed opaque lantern reprojects,4545,97.7167,360,65.71101,42,42,8,8,1.06768,1.06768,0,0.0,8,0,0
+lantern_georgian,stone,pre-placement bake; placed opaque lantern reprojects,7047,688.67944,3849,639.8141,733,733,342,342,62.66353,62.66353,0,0.0,296,0,0
+lantern_georgian,flame,"authored sprite/FX, intentional distinct panes or cards",18,1.48977,18,1.48977,0,0,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_gothic,bronze,pre-placement bake; placed opaque lantern reprojects,1662,25.44346,72,8.86043,0,0,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_gothic,glass,"authored sprite/FX, intentional distinct panes or cards",2352,86.73896,368,66.33833,576,576,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_gothic,lead,pre-placement bake; placed opaque lantern reprojects,30227,295.8391,736,152.47364,307,307,22,22,2.89172,2.89172,0,0.0,22,0,0
+lantern_gothic,stone,pre-placement bake; placed opaque lantern reprojects,19576,776.42058,4686,586.02089,604,604,161,161,23.8897,23.8897,0,0.0,125,0,0
+lantern_gothic,flame,"authored sprite/FX, intentional distinct panes or cards",18,1.48976,18,1.48976,0,0,0,0,0.0,0.0,0,0.0,0,0,0
+lantern_suspension,lead,pre-placement bake; placed opaque lantern reprojects,40867,165.15476,556,33.90859,709,709,0,0,0.0,0.0,0,0.0,0,0,0
+lion_couchant_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",3736,194.41604,1517,126.21856,119,119,58,58,5.23097,5.23097,0,0.0,12,0,0
+lion_statant_statue,(unnamed),"placed and item, source at full size",3328,186.24103,1353,121.8836,95,95,36,36,3.01059,3.01059,0,0.0,4,0,0
+monopteros_4m,none,"placed and item, source at full size",11707,1522.70312,10261,1474.34913,391,281,354,247,39.34346,27.09776,0,0.0,59,107,0
+monopteros_6m,none,"placed and item, source at full size",11691,2193.82407,10950,2167.53463,396,287,376,271,61.52463,44.31465,0,0.0,73,105,0
+monopteros_8m,none,"placed and item, source at full size",11686,2864.83258,11235,2847.44914,374,259,364,252,77.637,53.53771,0,0.0,59,112,0
+monument_obeliskos,none,"placed and item, source at full size",2369,196.69694,1281,168.40089,55,55,13,13,1.71399,1.71399,0,0.0,1,0,0
+olympian_god_medallion,(unnamed),item only,2303,78.86163,315,32.39609,28,28,1,1,0.06083,0.06083,0,0.0,0,0,0
+orpheus_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4388,204.56105,1486,118.36528,147,147,57,57,5.50263,5.50263,0,0.0,13,0,0
+perseus_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",3508,174.09912,1253,104.54015,103,103,47,47,4.07133,4.07133,0,0.0,7,0,0
+phaeton_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4669,207.55583,1359,114.6371,193,193,67,67,5.94347,5.94347,6,1.02676,21,0,0
+plinth_astragalos,none,"placed and item, source at full size",2832,390.64219,380,318.63054,4,4,4,4,4.32319,4.32319,0,0.0,0,0,0
+plinth_bathron,none,"placed and item, source at full size",766,292.91343,234,282.05395,116,0,10,0,5.97534,0.0,0,0.0,0,10,0
+plinth_kion,none,"placed and item, source at full size",2934,469.34204,2454,449.89178,20,20,12,12,0.71238,0.71238,0,0.0,0,0,0
+plinth_stephanos,none,"placed and item, source at full size",3231,652.66801,954,596.98284,191,23,13,1,6.40375,0.06132,0,0.0,0,13,1
+plinth_triphyllon,none,"placed and item, source at full size",11464,1261.49693,3696,1051.34162,330,104,247,6,101.08281,0.4044,0,0.0,0,245,4
+poseidon_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4695,215.86888,1445,126.85922,119,119,46,46,3.60429,3.60429,2,0.21336,14,0,0
+renaissance_panel,none,"placed and item, source at full size",1736,232.01501,527,206.19722,28,28,1,1,0.05505,0.05505,0,0.0,1,0,0
+statue_spartan_promachos,none,"placed and item, source at full size",5565,315.9315,2445,241.80856,66,66,19,19,1.39975,1.39975,0,0.0,0,0,0
+theseus_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4032,269.5041,2194,210.26536,179,179,97,97,8.73865,8.73865,10,0.78372,19,0,0
+zeus_statue,(unnamed),"placed and item, source at full size; authored chart boundaries",4216,221.0534,1437,141.40809,183,183,66,66,6.82307,6.82307,0,0.0,12,0,0

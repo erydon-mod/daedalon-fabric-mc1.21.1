@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#daedalon:louterion_basin",
+    "#daedalon:gothic_fountain_basin",
+    "#daedalon:georgian_fountain_basin",
+    "#daedalon:greek_fountain_basin"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "daedalon:block/kelastrion_block"
+  }
+}

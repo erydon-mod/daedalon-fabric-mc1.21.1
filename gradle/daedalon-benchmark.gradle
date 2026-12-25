@@ -1,0 +1,48 @@
+// The packaged benchmark client loads this standalone test mod alongside production JARs.
+sourceSets {
+    benchmark {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += compileClasspath
+    }
+    benchmarkGpu {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+configurations.benchmarkAnnotationProcessor.extendsFrom(configurations.annotationProcessor)
+sourceSets.each { set ->
+    if (set.name == 'benchmark') {
+        loom.mixin.add(set, 'daedalon-benchmark.refmap.json')
+    } else if (set.name == 'main') {
+        loom.mixin.add(set)
+    } else {
+        loom.mixin.add(set, set.name + '-' + loom.mixin.defaultRefmapName.get())
+    }
+}
+def devJar = tasks.register('benchmarkDevJar', Jar) {
+    from sourceSets.benchmark.output
+    archiveBaseName = 'daedalon-benchmark-client'
+    archiveVersion = '1.0.1'
+    archiveClassifier = 'dev'
+    destinationDirectory = layout.buildDirectory.dir('benchmark-tools')
+}
+def remapType = tasks.named('remapJar').get().class.classLoader.loadClass('net.fabricmc.loom.task.RemapJarTask')
+tasks.register('benchmarkClientJar', remapType) {
+    group = 'verification'
+    dependsOn devJar
+    inputFile = devJar.flatMap { it.archiveFile }
+    classpath.from(sourceSets.benchmark.compileClasspath)
+    addNestedDependencies = false
+    archiveBaseName = 'daedalon-benchmark-client'
+    archiveVersion = '1.0.1'
+    archiveClassifier = ''
+    destinationDirectory = layout.buildDirectory.dir('benchmark-tools')
+}
+
+// All mixin targets in this separate observer are stable third-party names.
+// It references no Minecraft classes and needs no named-to-intermediary remapping.
+tasks.register('benchmarkGpuDetailsJar', Jar) {
+    group = 'verification'
+    from sourceSets.benchmarkGpu.output
+    archiveFileName = 'daedalon-gpu-details-1.0.1.jar'
+    destinationDirectory = layout.buildDirectory.dir('benchmark-tools')
+}

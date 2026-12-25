@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "daedalon_obj_lighting_probe",
+  "version": "1.0.0",
+  "environment": "client",
+  "depends": { "daedalon": "*" },
+  "entrypoints": {
+    "client": ["com.oliver.daedalon.client.model.obj.ObjTerrainLightingClientProbe"]
+  }
+}

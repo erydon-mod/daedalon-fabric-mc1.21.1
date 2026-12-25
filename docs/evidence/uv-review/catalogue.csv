@@ -1,0 +1,129 @@
+model,material,triangles,zero_geo,mapped_area_m2,render_scope,before_area_p95_ratio,after_area_p95_ratio,before_area_over4_pct,after_area_over4_pct,before_collapsed_tris,after_collapsed_tris,before_median_tiles_m,after_median_tiles_m
+anthophoros_2m,none,10667,0,17.41034,source bake,1.251,1.251,0.0,0.0,0,0,1.5,1.5
+anthophoros_3m,none,10582,0,24.31869,source bake,1.212,1.212,0.0,0.0,0,0,1.5,1.5
+anthophoros_4m,none,10572,0,31.30844,source bake,1.21,1.21,0.0,0.0,0,0,1.5,1.5
+anthophoros_item,none,1741,0,23.96926,item,1.177,1.177,0.0,0.0,0,0,1.5,1.5
+aphrodite_statue,(unnamed),15362,0,6.50995,source bake,2.062,2.062,0.057,0.057,0,0,1.978,1.978
+apollo_statue,(unnamed),15496,0,9.03656,source bake,2.592,2.592,3.747,3.747,0,0,1.982,1.982
+ares_statue,(unnamed),15194,0,12.03607,source bake,1.621,1.621,0.392,0.392,0,0,1.983,1.983
+artemis_statue,(unnamed),15764,0,9.92032,source bake,1.698,1.698,0.812,0.812,0,0,1.977,1.977
+athena_statue,(unnamed),14987,0,8.57279,source bake,1.914,1.914,1.369,1.369,0,0,1.982,1.982
+basin_louterion,none,2926,0,2.78365,source bake,2.403,2.403,0.0,0.0,0,0,0.973,0.973
+bellerophon_statue,(unnamed),16664,0,20.29218,source bake,2.397,2.397,0.0,0.0,0,0,1.846,1.846
+bust_aphrodite,none,6000,0,19.59343,source bake,2.411,2.411,0.0,0.0,0,0,1.815,1.815
+bust_apollo,none,6000,0,21.05704,source bake,2.356,2.356,0.0,0.0,0,0,1.83,1.83
+bust_ares,none,5999,0,17.64214,source bake,2.46,2.46,0.0,0.0,0,0,1.852,1.852
+bust_artemis,none,6000,0,21.32425,source bake,2.309,2.309,0.0,0.0,0,0,1.827,1.827
+bust_athena,none,6000,0,18.94616,source bake,2.359,2.359,0.0,0.0,0,0,1.877,1.877
+bust_demeter,none,6000,0,19.60986,source bake,2.336,2.336,0.0,0.0,0,0,1.838,1.838
+bust_dionysus,none,5999,0,34.8933,source bake,2.297,2.297,0.0,0.0,0,0,1.806,1.806
+bust_hephaestus,none,6000,0,16.72567,source bake,2.334,2.334,0.0,0.0,0,0,1.869,1.869
+bust_hera,none,5999,0,15.52846,source bake,2.233,2.233,0.0,0.0,0,0,1.851,1.851
+bust_hermes,none,6000,0,21.15041,source bake,2.448,2.448,0.0,0.0,0,0,1.803,1.803
+bust_hestia,(unnamed),16274,0,25.11744,source bake,2.319,2.319,0.0,0.0,0,0,1.853,1.853
+bust_poseidon,none,5999,0,20.5431,source bake,2.38,2.38,0.0,0.0,0,0,1.816,1.816
+bust_zeus,none,6000,0,22.26321,source bake,2.325,2.325,0.0,0.0,0,0,1.797,1.797
+byzantine_frieze,none,164664,66,47.69319,item reference; placed frieze reprojects,1.49,1.49,0.0,0.0,298,298,1.0,1.0
+byzantine_panel,none,5984,0,3.68605,source bake,1.709,1.709,0.0,0.0,0,0,1.0,1.0
+capital_byzantine,none,17999,0,11.66813,standalone; fitted carving reprojects,2.281,2.281,0.0,0.0,0,0,0.955,0.955
+capital_corinthian,none,11562,0,7.04217,standalone; fitted carving reprojects,2.236,2.236,0.0,0.0,0,0,0.946,0.946
+capital_gothic,none,5651,0,6.81927,standalone; fitted carving reprojects,2.142,2.142,0.0,0.0,0,0,0.957,0.957
+capital_greek_ionic,none,5849,0,7.01213,standalone; fitted carving reprojects,2.193,2.193,0.0,0.0,0,0,0.743,0.743
+capital_roman_composite,none,11689,0,6.90484,standalone; fitted carving reprojects,2.273,2.273,0.0,0.0,0,0,0.962,0.962
+capital_tuscan,none,5092,0,4.73543,standalone; fitted carving reprojects,1.575,1.575,0.0,0.0,0,0,1.0,1.0
+corbel_baroque,none,5204,0,23.67236,source bake,1.798,1.798,0.0,0.0,0,0,1.998,1.998
+corbel_corinthian,none,5564,0,25.88698,source bake,1.94,1.94,0.0,0.0,0,0,1.996,1.996
+corbel_georgian,none,3240,0,11.03197,source bake,1.412,1.412,0.0,0.0,0,0,2.0,2.0
+corbel_ionic,none,5616,0,16.47134,source bake,1.843,1.843,0.0,0.0,0,0,1.998,1.998
+corbel_renaissance,none,5036,0,21.85967,source bake,1.81,1.81,0.0,0.0,0,0,1.997,1.997
+corinthian_frieze,none,110386,36,44.75616,item reference; placed frieze reprojects,1.417,1.417,0.0,0.0,197,197,1.0,1.0
+corinthian_panel,none,5988,0,2.96673,source bake,1.93,1.93,0.0,0.0,0,0,1.0,1.0
+demeter_statue,(unnamed),14322,0,9.37767,source bake,1.707,1.707,0.539,0.539,0,0,1.989,1.989
+dionysus_statue,(unnamed),14346,0,9.50061,source bake,1.898,1.898,1.096,1.096,0,0,1.984,1.984
+exedra_2m,none,12940,0,8.78058,source bake,2.184,1.381,0.0,0.0,0,0,1.458,1.458
+exedra_3m,none,13246,0,15.4572,source bake,2.227,1.365,0.0,0.0,0,0,1.468,1.468
+exedra_4m,none,13366,0,23.75903,source bake,2.207,1.361,0.0,0.0,0,0,1.475,1.475
+exedra_item,none,1890,0,14.88401,item,2.214,1.372,0.0,0.0,0,0,1.463,1.463
+finial_balanos,none,6876,0,10.19628,source bake,8.634,6.218,10.93,6.715,0,0,1.726,2.313
+finial_kynara,none,9696,0,21.23065,source bake,2.9809455736993904e+16,2.651,18.03,0.259,1059,0,1.704,3.0
+finial_phlox,none,7720,0,8.91792,source bake,4.199,2.884,9.52,0.141,0,0,1.5,2.106
+finial_sphaira,none,3256,0,14.32403,source bake,4.836,3.224,22.138,0.017,0,0,1.494,1.846
+finial_strobilos,none,8626,0,16.13791,source bake,248.383,3.021,14.291,0.076,0,0,1.716,3.0
+fountain_georgian_basin,(unnamed),13898,0,70.28428,source bake,1.884,1.884,0.0,0.0,0,0,1.199,1.199
+fountain_georgian_bowl,(unnamed),12207,0,9.55306,source bake,2.445,2.445,0.0,0.0,0,0,2.731,2.731
+fountain_gothic_basin,(unnamed),8240,0,80.03388,source bake,1.837,1.837,0.0,0.0,0,0,1.2,1.2
+fountain_gothic_bowl,(unnamed),12948,0,15.77706,source bake,2.214,2.214,0.0,0.0,0,0,2.902,2.902
+fountain_greek_basin,(unnamed),11208,0,62.97789,source bake,1.942,1.942,0.0,0.0,0,0,1.2,1.2
+fountain_greek_bowl,(unnamed),14258,0,11.88334,source bake,2.388,2.388,0.0,0.0,0,0,2.853,2.853
+fountain_krene,none,5295,0,1.73346,source bake,1.937,1.937,0.0,0.0,0,0,6.0,6.0
+fountain_pege,none,5358,0,3.26632,source bake,6.981,3.979,43.946,4.932,0,0,2.931,5.587
+georgian_panel,none,5984,0,3.17775,source bake,1.992,1.992,0.0,0.0,0,0,1.0,1.0
+glaux_body_lower,bronze,25925,0,4.76846,static body / animated head; uniform bronze,2.652,2.652,1.63,1.63,0,0,0.427,0.427
+glaux_body_upper,bronze,12448,0,3.55082,static body / animated head; uniform bronze,1.849,1.849,0.452,0.452,0,0,0.463,0.463
+glaux_head_far,bronze,219,0,2.27032,static body / animated head; uniform bronze,4.083,4.083,5.388,5.388,0,0,0.413,0.413
+glaux_head_mid,bronze,2592,0,2.79168,static body / animated head; uniform bronze,3.498,3.498,3.776,3.776,0,0,0.428,0.428
+glaux_head_near,bronze,13207,0,3.00745,static body / animated head; uniform bronze,2.281,2.281,0.983,0.983,0,0,0.445,0.445
+glaux_item,bronze,5979,0,11.47168,item,4.912,4.912,7.059,7.059,0,0,0.402,0.402
+gothic_frieze,none,79448,6,18.36352,item reference; placed frieze reprojects,1.415,1.415,0.0,0.0,18,18,1.0,1.0
+gothic_panel,none,15416,0,5.38232,source bake,2.042,2.042,0.0,0.0,0,0,0.998,0.998
+hedra_2m,none,12430,0,3.82522,source bake,1.355,1.21,0.0,0.0,0,0,1.5,1.5
+hedra_3m,none,12408,0,5.04159,source bake,1.291,1.196,0.0,0.0,0,0,1.5,1.5
+hedra_4m,none,12700,0,6.25852,source bake,1.263,1.186,0.0,0.0,0,0,1.5,1.5
+hedra_item,none,1916,0,5.0163,item,1.26,1.141,0.0,0.0,0,0,1.5,1.5
+helios_statue,(unnamed),15974,0,9.08803,source bake,2.276,2.276,1.523,1.523,0,0,1.979,1.979
+hephaestus_statue,(unnamed),15350,0,9.799,source bake,2.004,2.004,0.975,0.975,0,0,1.976,1.976
+heracles_statue,(unnamed),15362,0,13.03427,source bake,1.755,1.755,0.644,0.644,0,0,1.978,1.978
+hera_statue,(unnamed),15556,0,8.13897,source bake,2.029,2.029,1.025,1.025,0,0,1.992,1.992
+hermes_statue,(unnamed),14748,0,8.67641,source bake,2.244,2.244,0.0,0.0,0,0,1.876,1.876
+hestia_statue,(unnamed),15094,0,8.87777,source bake,1.422,1.422,0.109,0.109,0,0,1.989,1.989
+horse_rearing_statue,(unnamed),3500,0,15.08088,source bake,2.456,2.456,0.0,0.0,0,0,1.819,1.819
+horse_standing_statue,(unnamed),4000,0,15.59247,source bake,2.448,2.448,0.0,0.0,0,0,1.828,1.828
+ionic_frieze,none,80210,43,52.4279,item reference; placed frieze reprojects,1.414,1.414,0.0,0.0,297,297,1.0,1.0
+lantern_byzantine,bronze,2964,0,0.09828,item reference; opaque placed lantern reprojects,2.613,2.613,0.0,0.0,0,0,0.961,0.961
+lantern_byzantine,glass,1920,0,1.00646,item reference; opaque placed lantern reprojects,1.907,1.907,1.778,1.778,0,0,5.51,5.51
+lantern_byzantine,lead,5952,0,0.14753,item reference; opaque placed lantern reprojects,2.003,2.003,0.0,0.0,0,0,0.931,0.931
+lantern_byzantine,stone,58590,0,5.6615,item reference; opaque placed lantern reprojects,2.07,2.07,0.0,0.0,0,0,0.937,0.937
+lantern_byzantine,flame,36,0,0.04725,item reference; opaque placed lantern reprojects,1.071,1.071,0.0,0.0,0,0,27.603,27.603
+lantern_georgian,bronze,2688,0,0.0799,item reference; opaque placed lantern reprojects,2.613,2.613,0.0,0.0,0,0,0.963,0.963
+lantern_georgian,glass,1560,0,1.05047,item reference; opaque placed lantern reprojects,1.993,1.993,1.588,1.588,0,0,5.491,5.491
+lantern_georgian,lead,6480,0,0.20942,item reference; opaque placed lantern reprojects,2.24,2.24,0.0,0.0,0,0,0.931,0.931
+lantern_georgian,stone,13256,0,7.79626,item reference; opaque placed lantern reprojects,2.309,2.309,0.0,0.0,0,0,1.0,1.0
+lantern_georgian,flame,36,0,0.04725,item reference; opaque placed lantern reprojects,1.071,1.071,0.0,0.0,0,0,27.603,27.603
+lantern_gothic,bronze,2688,0,0.0799,item reference; opaque placed lantern reprojects,2.613,2.613,0.0,0.0,0,0,0.963,0.963
+lantern_gothic,glass,2432,0,1.19214,item reference; opaque placed lantern reprojects,2.685,2.685,1.746,1.746,0,0,5.002,5.002
+lantern_gothic,lead,37696,0,0.52793,item reference; opaque placed lantern reprojects,2.0,2.0,0.0,0.0,0,0,0.931,0.931
+lantern_gothic,stone,34948,0,4.5308,item reference; opaque placed lantern reprojects,2.19,2.19,0.0,0.0,0,0,0.95,0.95
+lantern_gothic,flame,36,0,0.04725,item reference; opaque placed lantern reprojects,1.071,1.071,0.0,0.0,0,0,27.603,27.603
+lantern_suspension,lead,64588,0,0.18713,item reference; opaque placed lantern reprojects,2.559,2.559,0.0,0.0,0,0,0.491,0.491
+lion_couchant_statue,(unnamed),14258,0,12.62115,source bake,1.489,1.489,0.028,0.028,0,0,1.996,1.996
+lion_statant_statue,(unnamed),15556,0,15.01157,source bake,2.315,2.315,0.0,0.0,0,0,1.842,1.842
+monopteros_4m,none,13074,0,70.19404,source bake,2.162,1.999,0.0,0.0,0,0,0.696,0.671
+monopteros_6m,none,13074,0,146.18774,source bake,2.181,1.972,0.0,0.0,0,0,0.696,0.672
+monopteros_8m,none,13074,0,249.58303,source bake,2.23,1.987,0.0,0.0,0,0,0.697,0.672
+monument_obeliskos,none,4168,0,5.83486,source bake,1.419,1.419,0.0,0.0,0,0,1.998,1.998
+olympian_god_medallion,(unnamed),9513,0,2.10875,item,2.048,2.048,0.0,0.0,0,0,5.991,5.991
+orpheus_statue,(unnamed),15654,0,9.85243,source bake,1.793,1.793,0.41,0.41,0,0,1.974,1.974
+perseus_statue,(unnamed),16006,0,10.43701,source bake,1.885,1.885,0.668,0.668,0,0,1.969,1.969
+phaeton_statue,(unnamed),18019,0,9.0089,source bake,1.817,1.817,1.26,1.26,0,0,1.971,1.971
+plinth_astragalos,none,5528,0,12.0316,source bake,1.309,1.309,0.0,0.0,0,0,0.999,0.999
+plinth_bathron,none,1340,0,16.7225,source bake,1.487,1.196,0.0,0.0,0,0,1.0,1.0
+plinth_kion,none,4728,0,18.38726,source bake,1.83,1.83,0.0,0.0,0,0,0.987,0.987
+plinth_stephanos,none,11999,0,22.1034,source bake,1.62,1.265,0.0,0.0,0,0,1.0,1.0
+plinth_triphyllon,none,18672,0,29.75307,source bake,1.957,1.402,0.0,0.0,0,0,0.991,0.991
+poseidon_statue,(unnamed),15724,0,8.62164,source bake,1.926,1.926,1.216,1.216,0,0,1.986,1.986
+renaissance_panel,none,5904,0,3.74138,source bake,1.699,1.699,0.0,0.0,0,0,1.0,1.0
+statue_spartan_promachos,none,13605,0,9.84739,source bake,1.566,1.566,0.0,0.0,0,0,1.836,1.836
+theseus_statue,(unnamed),14347,0,15.73498,source bake,1.732,1.732,0.761,0.761,0,0,1.98,1.98
+urn_amphora,none,2236,0,1.68956,source bake,5.817,2.956,21.018,1.264,0,0,1.396,0.999
+urn_diota,none,4388,0,2.81593,source bake,4.649,3.491,10.23,2.093,0,0,1.133,1.0
+urn_diota,bronze_handles,672,0,0.02304,source bake,2.466,2.466,0.0,0.0,0,0,0.88,0.88
+urn_kalyx,none,3026,0,2.91649,source bake,4.237,3.103,6.399,2.363,0,0,1.055,0.892
+urn_konche,none,3154,0,4.71893,source bake,4.448,4.448,6.243,6.243,0,0,0.952,0.952
+urn_kylix,none,2944,0,3.35217,source bake,4.985,3.659,8.869,3.871,0,0,0.995,0.88
+urn_lekythos,none,2680,0,1.27983,source bake,6.245,3.176,23.999,1.748,0,0,1.596,1.129
+urn_pelike,none,2968,0,2.88295,source bake,2.399,2.399,1.744,1.744,0,0,0.901,0.901
+urn_pithos,none,2742,0,2.56207,source bake,3.159,2.372,1.543,0.153,0,0,0.995,0.884
+urn_rhabdos,none,3160,0,3.13763,source bake,3.353,2.64,3.047,1.707,0,0,1.073,0.955
+urn_salpinx,none,3034,0,2.61949,source bake,4.81,2.538,6.852,1.278,0,0,1.069,0.825
+urn_stamnos,none,2568,0,2.90701,source bake,2.207,2.207,1.037,1.037,0,0,0.86,0.86
+zeus_statue,(unnamed),14601,0,9.38576,source bake,1.817,1.817,1.197,1.197,0,0,1.982,1.982

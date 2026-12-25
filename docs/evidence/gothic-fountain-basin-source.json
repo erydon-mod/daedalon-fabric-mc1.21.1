@@ -1,0 +1,87 @@
+{
+  "model": "fountain_gothic_basin",
+  "source": {
+    "file": "fountain_gothic_basin_BE.obj",
+    "format": "Blender 5.2.0 OBJ",
+    "supplied_by": "Oliver",
+    "provenance": "Created by Oliver using Meshy, decimated and re-exported by Oliver using Blender; Oliver confirmed ownership and permission for public distribution",
+    "ownership_confirmed_on": "2026-09-05",
+    "licence": "OLIVER'S MINECRAFT MODS RESTRICTED LICENSE 1.0",
+    "sha256": "2a1db6419e34f01e67d1d888b51737873c9809b2ab16d18e157d6ed91cbdb538",
+    "vertices": 7741,
+    "triangles": 15478,
+    "span": [
+      1.90285,
+      0.506197,
+      1.904041
+    ],
+    "uvs": 0
+  },
+  "preparation": {
+    "tool": "direct byte-for-byte integration",
+    "target_faces": 15478,
+    "face_policy": "preserve exact supplied geometry",
+    "authored_uvs_retained": true,
+    "authored_normals_retained": true,
+    "runtime_uv_policy": "world-scaled projection",
+    "runtime_normal_policy": "supplied normals",
+    "normalised_span": [
+      0.999374488,
+      0.265854044,
+      1.0
+    ]
+  },
+  "runtime": {
+    "obj_sha256": "2a1db6419e34f01e67d1d888b51737873c9809b2ab16d18e157d6ed91cbdb538",
+    "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894",
+    "vertices": 7741,
+    "uvs": 0,
+    "normals": 15996,
+    "faces": 15478,
+    "bounds": [
+      [
+        -0.951454,
+        -0.253745,
+        -0.95256
+      ],
+      [
+        0.951396,
+        0.252452,
+        0.951481
+      ]
+    ]
+  },
+  "placement": {
+    "default_size": "medium",
+    "sizes": {
+      "small": {
+        "footprint_blocks": [
+          3.0,
+          3.0
+        ],
+        "height_blocks": 0.7975621,
+        "basin_floor_y": 0.3,
+        "water_surface_y": 0.68
+      },
+      "medium": {
+        "footprint_blocks": [
+          4.0,
+          4.0
+        ],
+        "height_blocks": 1.0634162,
+        "basin_floor_y": 0.4,
+        "water_surface_y": 0.9066667
+      },
+      "large": {
+        "footprint_blocks": [
+          5.0,
+          5.0
+        ],
+        "height_blocks": 1.3292702,
+        "basin_floor_y": 0.5,
+        "water_surface_y": 1.1333334
+      }
+    },
+    "water_surface_shape": "octagonal and measured at least 0.05 blocks inside the medium inner wall"
+  }
+}

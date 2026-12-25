@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "source": "ERYDON Fabric 1.20.1 command registrations and docs/swap-command.md. Examples checked against 2.0.18 and the 2.0.1 source snapshot.",
+  "entries": [
+    {
+      "id": "erydon_commands",
+      "answer": "Use Swap to change a material or finish on matching blocks. Use Recalc to repair how supported pieces fit together after edits. Showcase prepares a sample display and asks you to confirm before it places it. Ask me about any of those, or type /erydon followed by a space in Minecraft chat to see the available commands.",
+      "shortAnswer": "Swap changes materials. Recalc repairs connections. Showcase builds a sample display.",
+      "nextStep": "Tell me which command you’re trying to use and what you want to change."
+    },
+    {
+      "id": "erydon_command_permissions",
+      "answer": "ERYDON commands require operator permission level 2 in the world or server. On a server, ERYDON needs to be installed server-side. The short /recalc alias can be disabled by the server. Type /erydon followed by a space in Minecraft chat to check what is available to you.",
+      "shortAnswer": "You need operator permission level 2. Check /erydon with Tab in Minecraft chat.",
+      "nextStep": "If the command is missing in multiplayer, check with the server operator."
+    },
+    {
+      "id": "erydon_swap",
+      "answer": "Swap changes matching materials on supported ERYDON, Daedalon and Themelios blocks. It keeps the shape and copies compatible settings. Blocks with no match stay as they are. For example, /erydon swap radius \"Aganite Family\" \"Latmion Family\" 8 changes the stone family within eight blocks in each direction. Choose a radius between 1 and 32.",
+      "shortAnswer": "Swap changes matching blocks to another material while keeping their shapes.",
+      "nextStep": "Try /erydon swap help, or ask me about a box, a whole chunk, finishes, overlay metals or undo."
+    },
+    {
+      "id": "erydon_swap_finish",
+      "answer": "Use a named finish as the destination. For example, /erydon swap radius \"Aganite Polished\" \"Aganite Aged\" 4 changes matching blocks to Aged within four blocks in each direction. A material followed by Family matches all its finishes on the source side and keeps the existing finish on the destination side. Keep the quotes around names with spaces.",
+      "shortAnswer": "Name the destination finish explicitly. Use Family as the destination to keep the existing finish.",
+      "nextStep": "Type /erydon swap help for the material and finish syntax."
+    },
+    {
+      "id": "erydon_swap_box",
+      "answer": "Swap’s box mode takes two opposite corners in x y z order and includes both. For example, /erydon swap box \"Aganite Family\" \"Latmion Family\" ~ ~ ~ ~7 ~7 ~7 uses your position as the first corner and a point seven blocks away along each axis as the second. Enter the corners in the command. WorldEdit and Axiom selections aren’t read by Swap.",
+      "shortAnswer": "Use /erydon swap box with two opposite corners. Both corners count.",
+      "nextStep": "Check both corners before you run it. You can use absolute coordinates or coordinates relative to your position."
+    },
+    {
+      "id": "erydon_swap_chunk",
+      "answer": "Chunk mode affects the entire height of your current chunk. For example, /erydon swap chunk \"Aganite Polished\" \"Aganite Aged\" changes matching blocks from the bottom to the top of that chunk. Use box mode when you want to give the build its own boundaries.",
+      "shortAnswer": "Swap chunk covers all heights in the chunk you are standing in.",
+      "nextStep": "Ask me about box mode if you only want part of a chunk."
+    },
+    {
+      "id": "erydon_swap_metal",
+      "answer": "To change Bronze overlays to Silver and keep the underlying stone, try /erydon swap overlay radius bronze silver 8. It applies to supported inlays and, in builds that include them in Swap, Bronze and Silver surface covers. Reverse the two metal names to go the other way. Ask Minecraft for /erydon swap overlay help for the available scopes.",
+      "shortAnswer": "Overlay Swap changes Bronze to Silver or Silver to Bronze while keeping the stone.",
+      "nextStep": "Try /erydon swap overlay help in Minecraft chat."
+    },
+    {
+      "id": "erydon_swap_metal_area",
+      "answer": "For an overlay swap between two corners, try /erydon swap overlay box bronze silver ~ ~ ~ ~7 ~7 ~7. For all heights in your current chunk, try /erydon swap overlay chunk bronze silver. Both change matching Bronze overlays to Silver while keeping the stone.",
+      "shortAnswer": "Overlay box takes two corners. Overlay chunk covers your current chunk from bottom to top.",
+      "nextStep": "Use /erydon swap overlay help for the available overlay scopes."
+    },
+    {
+      "id": "erydon_swap_undo",
+      "answer": "Use /erydon swap undolast for the latest successful Swap in the current world or dimension. That slot is shared by operators and is kept while the server is running. Undo skips blocks that changed again after the swap. It covers material and overlay swaps.",
+      "shortAnswer": "Swap has one shared undo slot for the latest swap in this world or dimension.",
+      "nextStep": "On a shared build, check whose swap was last before using undolast."
+    },
+    {
+      "id": "erydon_recalc",
+      "answer": "Recalc checks supported ERYDON assemblies such as arches, windows, cornices and columns and rebuilds their automatic shapes or connections where needed. Try /erydon recalc radius 8 near the affected build after a bulk edit. Recalc works on the pieces already placed and leaves manually locked settings alone.",
+      "shortAnswer": "Recalc repairs automatic connections and shapes on supported pieces already in the build.",
+      "nextStep": "Stand near the affected pieces and try /erydon recalc radius 8 in Minecraft chat."
+    },
+    {
+      "id": "erydon_recalc_scope",
+      "answer": "Use /erydon recalc radius 8 to look for affected pieces within eight blocks in each direction, or /erydon recalc chunk to scan your current chunk from bottom to top. /erydon recalc here uses the world’s default radius. Recalc has no box mode and doesn’t read an external selection. A connected assembly can extend beyond the scan area.",
+      "shortAnswer": "Recalc scans a radius or the current chunk. It can follow connected pieces beyond that area.",
+      "nextStep": "Use Tab in Minecraft chat after /erydon recalc to see the available modes on your server."
+    },
+    {
+      "id": "erydon_recalc_cancel",
+      "answer": "Use /erydon recalc cancel to stop your queued or running Recalc job. Any repairs it already applied remain in the world. Swap has its own undolast command.",
+      "shortAnswer": "Recalc cancel stops the job and keeps any repairs already made.",
+      "nextStep": "Check the completion or cancellation message in Minecraft chat."
+    },
+    {
+      "id": "erydon_recalc_skipped",
+      "answer": "Read Recalc’s result in Minecraft chat. It can skip manually locked pieces, assemblies that extend into unloaded chunks, or assemblies above its size limits. If chunks were unloaded, load the whole assembly and try again. Check a manual lock before changing it, since it may be deliberate.",
+      "shortAnswer": "The result can show manual locks, unloaded chunks or size limits.",
+      "nextStep": "Keep the exact result text and identify the type of assembly if it still needs investigation."
+    },
+    {
+      "id": "erydon_showcase",
+      "answer": "Stand in an empty area and try /erydon showcase texture for material samples or /erydon showcase blocktypes georgian for Georgian forms. Check the footprint in Minecraft chat. If it’s clear, use the confirmation command printed in chat within five minutes and in the same world.",
+      "shortAnswer": "Showcase prepares a sample display and shows its footprint before you confirm.",
+      "nextStep": "Read the footprint and replacement count before using the confirmation code."
+    },
+    {
+      "id": "erydon_showcase_area",
+      "answer": "The first Showcase command shows the footprint and replacement count. Confirming clears that area and places the sample display. Showcase has no built-in undo, so use a clear area with room for the entire footprint.",
+      "shortAnswer": "Confirming Showcase clears its footprint. Check the area first.",
+      "nextStep": "If the footprint overlaps a build, move to an empty area and prepare the display again."
+    }
+  ]
+}

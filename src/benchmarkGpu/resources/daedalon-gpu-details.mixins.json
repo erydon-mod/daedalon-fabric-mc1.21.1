@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "com.oliver.daedalon.benchmark.gpu.mixin",
+  "plugin": "com.oliver.daedalon.benchmark.gpu.GpuDetailsGate",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["RecorderDetailsMixin", "ProgramNamesMixin", "FullscreenMixin", "ComputeMixin",
+             "TerrainPassMixin", "ShadowPhasesMixin", "ShadowCompositeMixin", "FinalPassMixin"],
+  "injectors": {"defaultRequire": 1}
+}

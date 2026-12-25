@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#daedalon:corinthian_frieze",
+    "#daedalon:ionic_frieze",
+    "#daedalon:gothic_frieze",
+    "#daedalon:byzantine_frieze",
+    "#daedalon:gothic_wall_panel",
+    "#daedalon:corinthian_wall_panel",
+    "#daedalon:byzantine_wall_panel",
+    "#daedalon:georgian_wall_panel",
+    "#daedalon:renaissance_wall_panel"
+  ]
+}

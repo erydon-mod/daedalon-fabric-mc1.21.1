@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "project": "ERYDON Daedalon",
+  "assets": [
+    {
+      "path": "docs/branding/daedalon-logo.gif",
+      "role": "readme_logo",
+      "sha256": "e897a18b01d2d94321b5d842023b6a240137f0948a66e43f1b7683c1dd6b18fc",
+      "bytes": 3037990,
+      "size": [
+        480,
+        171
+      ],
+      "frames": 156,
+      "readme": "README.md"
+    },
+    {
+      "path": "src/main/resources/assets/daedalon/icon.png",
+      "role": "static_icon",
+      "sha256": "b905d830c7fe2a05871109f55a14118d5f79516791faf8e1e747505ada2088f3",
+      "bytes": 145922,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "src/main/resources/assets/daedalon/textures/item/emblem.png",
+      "role": "creative_emblem",
+      "sha256": "d9eb3e4738b93826c87ca631f5e3f1a0d61d625797ce4a1c19b79505118f6f13",
+      "bytes": 251913,
+      "size": [
+        64,
+        2880
+      ],
+      "frames": 45,
+      "frame_size": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "src/main/resources/assets/daedalon/textures/gui/daedalon-logo-gui.png",
+      "role": "gui_logo",
+      "sha256": "a234900666bac51fa70c061d5002062a81a7fcd0d06ad3fa7e13c7d313fbef32",
+      "bytes": 4730919,
+      "size": [
+        2048,
+        1820
+      ],
+      "frames": 156,
+      "frame_size": [
+        256,
+        91
+      ]
+    }
+  ],
+  "runtime_roots": [
+    "src/main/resources/assets"
+  ],
+  "references": [
+    {
+      "path": "src/main/resources/fabric.mod.json",
+      "pointer": [
+        "icon"
+      ],
+      "equals": "assets/daedalon/icon.png"
+    },
+    {
+      "path": "src/main/resources/assets/daedalon/models/item/emblem.json",
+      "pointer": [
+        "textures",
+        "layer0"
+      ],
+      "equals": "daedalon:item/emblem"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/registry/ModItemGroups.java",
+      "pattern": "ModItems\\.EMBLEM"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/client/config/PortoriumLogo.java",
+      "pattern": "textures/gui/daedalon-logo-gui\\.png"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/client/config/PortoriumLogo.java",
+      "pattern": "FRAME_WIDTH\\s*=\\s*256\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/client/config/PortoriumLogo.java",
+      "pattern": "FRAME_HEIGHT\\s*=\\s*91\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/client/config/PortoriumLogo.java",
+      "pattern": "COLUMNS\\s*=\\s*8\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/client/config/PortoriumLogo.java",
+      "pattern": "FRAME_COUNT\\s*=\\s*156\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/client/config/PortoriumLogo.java",
+      "pattern": "/\\s*50L\\b"
+    },
+    {
+      "path": "src/main/java/com/oliver/daedalon/client/config/DaedalonConfigUi.java",
+      "pattern": "PortoriumLogo\\.draw\\("
+    }
+  ],
+  "forbidden": []
+}

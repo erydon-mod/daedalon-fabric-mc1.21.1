@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "#daedalon:urn",
+    "#daedalon:corbel",
+    "#daedalon:capital",
+    "#daedalon:statue",
+    "#daedalon:bust",
+    "#daedalon:plinth",
+    "#daedalon:georgian_lantern",
+    "#daedalon:gothic_lantern",
+    "#daedalon:byzantine_lantern",
+    "#daedalon:corinthian_frieze",
+    "#daedalon:ionic_frieze",
+    "#daedalon:gothic_frieze",
+    "#daedalon:byzantine_frieze",
+    "#daedalon:gothic_wall_panel",
+    "#daedalon:corinthian_wall_panel",
+    "#daedalon:byzantine_wall_panel",
+    "#daedalon:georgian_wall_panel",
+    "#daedalon:renaissance_wall_panel",
+    "#daedalon:anthophoros_planter",
+    "#daedalon:balanos_finial",
+    "#daedalon:kynara_finial",
+    "#daedalon:phlox_finial",
+    "#daedalon:sphaira_finial",
+    "#daedalon:strobilos_finial"
+  ]
+}

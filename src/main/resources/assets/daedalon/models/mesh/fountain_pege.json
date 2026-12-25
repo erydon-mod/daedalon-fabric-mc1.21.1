@@ -1,0 +1,17 @@
+{
+  "obj": "daedalon:models/mesh/fountain_pege.obj",
+  "mtl": "daedalon:models/mesh/fountain_pege.mtl",
+  "flip_v": true,
+  "repair_degenerate_uvs": true,
+  "force_uv_projection": true,
+  "uv_projection": "axis_stabilized_box",
+  "box_projection_span": 6.0,
+  "face_oriented_uvs": true,
+  "smooth_normals": true,
+  "smooth_angle_degrees": 50.0,
+  "fit_to_block": true,
+  "scale": [1.0, 1.0, 1.0],
+  "translate": [0.0, 0.0, 0.0],
+  "particle": "daedalon:block/statue_spartan_promachos_aganite",
+  "materials": {"none": "daedalon:block/statue_spartan_promachos_aganite"}
+}

@@ -1,0 +1,7 @@
+{
+  "fountain_steady": {
+    "sounds": [
+      { "name": "minecraft:liquid/water", "stream": false, "attenuation_distance": 16 }
+    ]
+  }
+}

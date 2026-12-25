@@ -1,0 +1,131 @@
+{
+  "model": "Monopteros Dome",
+  "source": "Monopteros.obj",
+  "source_sha256": "6183f64cee6b67a59ff972bcac32c579827363d20f663f8f29fbfa5759932948",
+  "source_vertices": 7693,
+  "source_triangles": 15386,
+  "source_bounds": [
+    [
+      -0.951833,
+      -0.668422,
+      -0.951364
+    ],
+    [
+      0.950687,
+      0.665866,
+      0.950731
+    ]
+  ],
+  "provenance": "Oliver's own Meshy creation, approved for public Daedalon inclusion under AGENTS.md model ownership policy.",
+  "source_files_modified": false,
+  "support_pivot": "horizontal bounds centre; lowest rim at Y=0; block centre X/Z=.5",
+  "source_facing": "radial dome; authored orientation retained",
+  "preparation": {
+    "tool": "tools/prepare_decor_mesh.py",
+    "blender_version": "5.2.0 LTS",
+    "blender_build_hash": "fbe6228777e7",
+    "diameter_meters": [
+      4,
+      6,
+      8
+    ],
+    "default_diameter_meters": 6,
+    "scaling": "width/depth proportional; height independently aligned to whole blocks",
+    "target_faces": 15386,
+    "decimation": false,
+    "material_variants": 55,
+    "box_projection_span": 8,
+    "authored_uv_search": false,
+    "height_meters": [
+      3,
+      4,
+      5
+    ],
+    "flat_crown_source_y": 0.5,
+    "ornament_removed": true,
+    "crown_cap_sealed": true,
+    "additional_argument": "--monopteros-flat-crown"
+  },
+  "models": [
+    {
+      "definition": "monopteros_4m.json",
+      "obj": "monopteros_4m.obj",
+      "mtl": "monopteros_4m.mtl",
+      "display": "monopteros_display.json",
+      "vertices": 7602,
+      "uvs": 0,
+      "normals": 20199,
+      "faces": 15204,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -1.999553
+        ],
+        [
+          2.0,
+          3.0,
+          1.999553
+        ]
+      ],
+      "obj_sha256": "a5cb26d0d7e860578fa4d9ebb676103b8dc152c637e726fd5d916870e7a46f75",
+      "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894"
+    },
+    {
+      "definition": "monopteros_6m.json",
+      "obj": "monopteros_6m.obj",
+      "mtl": "monopteros_6m.mtl",
+      "display": "monopteros_display.json",
+      "vertices": 7602,
+      "uvs": 0,
+      "normals": 20187,
+      "faces": 15204,
+      "bounds": [
+        [
+          -3.0,
+          0.0,
+          -2.99933
+        ],
+        [
+          3.0,
+          4.0,
+          2.99933
+        ]
+      ],
+      "obj_sha256": "4c5ea04bea5e71078e527a52a08e5ea4f22875a0c5113ba4eba7823561ef86a4",
+      "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894"
+    },
+    {
+      "definition": "monopteros_8m.json",
+      "obj": "monopteros_8m.obj",
+      "mtl": "monopteros_8m.mtl",
+      "display": "monopteros_display.json",
+      "vertices": 7602,
+      "uvs": 0,
+      "normals": 20174,
+      "faces": 15204,
+      "bounds": [
+        [
+          -4.0,
+          0.0,
+          -3.999106
+        ],
+        [
+          4.0,
+          5.0,
+          3.999106
+        ]
+      ],
+      "obj_sha256": "cfa7131c5813a48e6b0eb50a9db8f53ea114401c687a7c976adc574c217758fe",
+      "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894"
+    }
+  ],
+  "item_rendering": {
+    "type": "cached flat icon",
+    "outline_source": "monopteros_6m.obj",
+    "retired_obj": "monopteros_item.obj",
+    "retired_obj_sha256": "fdbbeb79474fcb55baa81425535ed79c6a8d9659c54f496fe01278944704d663",
+    "retired_obj_vertices": 1000,
+    "retired_obj_triangles": 2000
+  }
+}

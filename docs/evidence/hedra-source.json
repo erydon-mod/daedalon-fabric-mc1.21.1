@@ -1,0 +1,175 @@
+{
+  "model": "Hedra Bench",
+  "source": "hedra.obj",
+  "source_sha256": "ce9ea957a9a2d0d8f1dd971cfa24405ef279bb7adf5b9b3547611c8c39b6cab2",
+  "provenance": "Oliver's own Meshy creation, approved for Daedalon inclusion under the repository model-ownership policy.",
+  "source_files_modified": false,
+  "source_vertices": 6508,
+  "source_triangles": 13012,
+  "source_bounds": [
+    [
+      -0.951999,
+      -0.332439,
+      -0.286474
+    ],
+    [
+      0.951051,
+      0.3312,
+      0.285425
+    ]
+  ],
+  "source_facing": "south (+Z); backless bench supports all four facings",
+  "support_pivot": "horizontal bounds centre, lowest vertex at Y=0; block centre X/Z=0.5",
+  "preparation": {
+    "tool": "tools/prepare_decor_mesh.py",
+    "blender_version": "5.2.0 LTS",
+    "blender_build_hash": "fbe6228777e7",
+    "target_faces": 13012,
+    "decimation": false,
+    "authored_uv_search": false,
+    "width_meters": [
+      2,
+      3,
+      4
+    ],
+    "height_meters": 0.6,
+    "depth_meters": 0.517058,
+    "stretch_middle_meters": 0.6,
+    "geometry_change": "Uniformly size the original source to 0.6m high, then resize only the central 0.6m of the plain seat to retain 2m, 3m and 4m widths. Carved supports, feet, mouldings and end sections keep their uniform XYZ proportions; support spacing changes with seat length.",
+    "item_target_faces": 2000,
+    "item_geometry_shared_across_materials": 54
+  },
+  "models": [
+    {
+      "definition": "hedra_2m.json",
+      "obj": "hedra_2m.obj",
+      "mtl": "hedra_2m.mtl",
+      "display": "hedra_display.json",
+      "vertices": 6508,
+      "uvs": 0,
+      "normals": 6833,
+      "faces": 13012,
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -0.258529
+        ],
+        [
+          1.0,
+          0.6,
+          0.258529
+        ]
+      ],
+      "obj_sha256": "a8bf7b0f9a284510f7f8533367798e4fb063a05802d70f6574c7b613ea7d10dd",
+      "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894"
+    },
+    {
+      "definition": "hedra_3m.json",
+      "obj": "hedra_3m.obj",
+      "mtl": "hedra_3m.mtl",
+      "display": "hedra_display.json",
+      "vertices": 6508,
+      "uvs": 0,
+      "normals": 6832,
+      "faces": 13012,
+      "bounds": [
+        [
+          -1.5,
+          0.0,
+          -0.258529
+        ],
+        [
+          1.5,
+          0.6,
+          0.258529
+        ]
+      ],
+      "obj_sha256": "b3dd98fc47b5311ed932922e0d359441c05ab0bb4f7503206198e5d7a9bea8b3",
+      "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894"
+    },
+    {
+      "definition": "hedra_4m.json",
+      "obj": "hedra_4m.obj",
+      "mtl": "hedra_4m.mtl",
+      "display": "hedra_display.json",
+      "vertices": 6508,
+      "uvs": 0,
+      "normals": 6832,
+      "faces": 13012,
+      "bounds": [
+        [
+          -2.0,
+          0.0,
+          -0.258529
+        ],
+        [
+          2.0,
+          0.6,
+          0.258529
+        ]
+      ],
+      "obj_sha256": "9032b9283d023b61890a8ebc1d6309d7d5292cfeefacc2982e4bfd89a2c19ba7",
+      "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894"
+    },
+    {
+      "definition": "hedra_item.json",
+      "obj": "hedra_item.obj",
+      "mtl": "hedra_item.mtl",
+      "display": "hedra_display.json",
+      "vertices": 1002,
+      "uvs": 0,
+      "normals": 1063,
+      "faces": 2000,
+      "bounds": [
+        [
+          -1.500083,
+          0.001095,
+          -0.258656
+        ],
+        [
+          1.500315,
+          0.599764,
+          0.258711
+        ]
+      ],
+      "obj_sha256": "3d6ce5b562a6a5d5bd0a52aa3623e3432e8690021948e8048f3cf3e9e1a612c9",
+      "mtl_sha256": "ffa501e8db667fc486f2641f788f4c7bc96af4b565484aee6bf908f475e2a894"
+    }
+  ],
+  "selection_outline": {
+    "width_meters": [
+      2,
+      3,
+      4
+    ],
+    "height_meters": 0.6,
+    "depth_meters": 1.0,
+    "shape": "one full bounding box per width/facing, 0.6m high and 1m deep, cached across all materials",
+    "collision": "separate five-box profile retains the open space beneath the seat"
+  },
+  "height_revision": {
+    "reason": "Pre-publication seating height correction requested by Oliver; Exedra height remains unchanged.",
+    "tool": "tools/prepare_decor_mesh.py",
+    "height_meters": 0.6,
+    "stretch_middle_meters": 0.6,
+    "world_topology_unchanged": true,
+    "proportions": "Uniform 0.6 source scale retains carving, foot and support proportions; only the plain central seat length changes.",
+    "visual_acceptance": "Blender 3m pilot preview inspected; live Minecraft acceptance pending.",
+    "geometry_verification": {
+      "vertices_per_world_mesh": 6508,
+      "triangles_per_world_mesh": 13012,
+      "triangle_vertex_indices_match_previous_exports": true,
+      "rigid_end_vertices_checked_per_width": 6131,
+      "maximum_uniform_scale_and_translation_error_meters": 8e-07,
+      "original_source_sha256_verified_unchanged": true,
+      "widths_meters": [
+        2,
+        3,
+        4
+      ],
+      "depth_meters": 0.517058,
+      "height_meters": 0.6
+    }
+  }
+}

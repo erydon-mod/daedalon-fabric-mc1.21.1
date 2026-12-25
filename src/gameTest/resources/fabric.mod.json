@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "daedalon_gametest",
+  "version": "1.0.0",
+  "name": "Daedalon fountain regression tests",
+  "environment": "server",
+  "mixins": ["daedalon-gametest.mixins.json"],
+  "entrypoints": {
+    "main": [
+      "com.oliver.daedalon.gametest.LargeColumnFixture",
+      "com.oliver.daedalon.gametest.FinialCopingFixture",
+      "com.oliver.daedalon.gametest.LanternLayerFixture"
+    ],
+    "fabric-gametest": [
+      "com.oliver.daedalon.gametest.DecorOverhangGameTests",
+      "com.oliver.daedalon.gametest.DecorBuilderTargetGameTests",
+      "com.oliver.daedalon.gametest.DecorCatalogueShapeGameTests",
+      "com.oliver.daedalon.gametest.DecorTooltipGameTests",
+      "com.oliver.daedalon.gametest.PropertyPickGameTests",
+      "com.oliver.daedalon.gametest.GlauxGameTests",
+      "com.oliver.daedalon.gametest.OlympianCompletionGameTests",
+      "com.oliver.daedalon.gametest.OlympianGodItemGameTests",
+      "com.oliver.daedalon.gametest.ObeliskSizeGameTests",
+      "com.oliver.daedalon.gametest.MetalDecorGameTests",
+      "com.oliver.daedalon.gametest.DecorPreviewGameTests",
+      "com.oliver.daedalon.gametest.FinialGameTests",
+      "com.oliver.daedalon.gametest.PlinthGameTests",
+      "com.oliver.daedalon.gametest.FountainGameTests",
+      "com.oliver.daedalon.gametest.RaisedFountainGameTests",
+      "com.oliver.daedalon.gametest.DebugControlGameTests",
+      "com.oliver.daedalon.gametest.CapitalGameTests",
+      "com.oliver.daedalon.gametest.EntasisColumnGameTests",
+      "com.oliver.daedalon.gametest.ExedraGameTests",
+      "com.oliver.daedalon.gametest.DiagonalDecorGameTests",
+      "com.oliver.daedalon.gametest.HedraGameTests",
+      "com.oliver.daedalon.gametest.AnthophorosGameTests",
+      "com.oliver.daedalon.gametest.MonopterosGameTests",
+      "com.oliver.daedalon.gametest.DecorAssemblySelectionGameTests",
+      "com.oliver.daedalon.gametest.FriezeGameTests",
+      "com.oliver.daedalon.gametest.FriezeSupportGameTests",
+      "com.oliver.daedalon.gametest.IonicFriezeGameTests",
+      "com.oliver.daedalon.gametest.GothicFriezeGameTests",
+      "com.oliver.daedalon.gametest.ByzantineFriezeGameTests",
+      "com.oliver.daedalon.gametest.PanelGameTests",
+      "com.oliver.daedalon.gametest.LanternGameTests"
+    ]
+  },
+  "depends": {
+    "daedalon": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

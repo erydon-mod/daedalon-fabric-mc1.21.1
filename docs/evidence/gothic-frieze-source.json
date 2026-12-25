@@ -1,0 +1,83 @@
+{
+  "source_name": "entablature_gothic.obj",
+  "source_sha256": "864d92fb085e364bb1574839ec21c0a15a51c82817ecea52ea8acb50817bb8e5",
+  "source_files_modified": false,
+  "provenance": "Oliver supplied his own Meshy creation; approved for the public Daedalon repository.",
+  "source": {
+    "vertices": 7584,
+    "triangles": 15250,
+    "bounds": [
+      [
+        -0.9521269798278809,
+        0.9502720236778259
+      ],
+      [
+        -0.6610220074653625,
+        0.6608449816703796
+      ],
+      [
+        -0.17258700728416443,
+        0.17201699316501617
+      ]
+    ],
+    "front": "+Z",
+    "up": "+Y"
+  },
+  "preparation": {
+    "tool": "Blender 5.2.0 LTS",
+    "height_m": 1,
+    "repeat_width_m": 1,
+    "decimated": false,
+    "repeat_cut_source_x": [
+      -0.674,
+      0.674
+    ],
+    "motifs_per_repeat": [
+      "lancet",
+      "quatrefoil",
+      "lancet",
+      "quatrefoil"
+    ],
+    "source_repeat_width": 1.348,
+    "ornament_uniform_scale": 0.7418397626112759,
+    "ornament_stretched": false,
+    "plain_fascia_source_y": [
+      0.62,
+      0.65
+    ],
+    "plain_fascia_added_height_m": 0.01953489914845996,
+    "source_crop_y": [
+      -0.6608219742774963,
+      0.6608449816703796
+    ],
+    "depth_envelope_m": 0.256,
+    "shared_repeat_profile_blend_m": 0.0125,
+    "loft_profile_tolerance_m": 1e-05,
+    "top_bottom_planarity_band_m": 0.0005,
+    "normal_smoothing_angle_degrees": 30,
+    "smoothing_changes_geometry": false,
+    "end_closure": "exact section silhouette; zero added width",
+    "components": {
+      "straight_0": 14043,
+      "cap_left_0": 978,
+      "cap_right_0": 978,
+      "inner_left_primary_0": 12281,
+      "inner_left_secondary_0": 12324,
+      "inner_right_primary_0": 12324,
+      "inner_right_secondary_0": 12279,
+      "outer_left_primary_0": 3614,
+      "outer_left_secondary_0": 3625,
+      "outer_right_primary_0": 3625,
+      "outer_right_secondary_0": 3612,
+      "cap_east_low_0": 978,
+      "cap_east_high_0": 978,
+      "cap_west_low_0": 978,
+      "cap_west_high_0": 978
+    }
+  },
+  "outputs": {
+    "gothic_frieze.json": "2d4f59dae58df0a4a745c1bebb44de7e16752f1d80ac51f3252f444aea556a75",
+    "gothic_frieze.mtl": "6440a6b04ede85ee1b6226258debb33ccec536d86aa2f3bcdbac1180a597ea2e",
+    "gothic_frieze.obj": "3b392a6491d9856d952f86694eddf25db2974eab8ea6705599caffd0ba8478c8"
+  }
+}

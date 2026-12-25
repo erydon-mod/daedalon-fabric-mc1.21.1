@@ -1,0 +1,77 @@
+{
+  "model": "Hedra",
+  "world_triangles_per_width": 13012,
+  "item_triangles": 2000,
+  "materials": 54,
+  "states_per_material": 12,
+  "collision_boxes_per_width": 5,
+  "height_meters": 1.0,
+  "depth_meters": 0.861762,
+  "selection_height_and_depth_meters": 1.0,
+  "full_build": "passed",
+  "asset_tests": 107,
+  "texture_tool_tests": 10,
+  "junit_tests": 82,
+  "game_tests": 4,
+  "live_client": {
+    "scene": "12 benches: 3 widths x 4 facings, standard and aged materials; held and dropped items",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "shaders": "ComplementaryUnbound_r5.9_dev2",
+    "resource_packs": [
+      "native",
+      "Collection 32x compat2 v1.5.14",
+      "Collection 64x compat2 v1.5.14"
+    ],
+    "selection_ray": "passed",
+    "reload": "passed",
+    "gui": "passed",
+    "frame_samples": {
+      "results-scale1": {
+        "64x": {
+          "frames": 2217,
+          "average_fps": 221.63,
+          "average_frame_ms": 4.5121
+        },
+        "32x": {
+          "frames": 2272,
+          "average_fps": 227.05,
+          "average_frame_ms": 4.4042
+        },
+        "native": {
+          "frames": 2234,
+          "average_fps": 223.37,
+          "average_frame_ms": 4.4769
+        },
+        "64x-reload": {
+          "frames": 2306,
+          "average_fps": 230.45,
+          "average_frame_ms": 4.3394
+        },
+        "inventory": {
+          "frames": 1233,
+          "average_fps": 123.19,
+          "average_frame_ms": 8.1177
+        }
+      }
+    },
+    "performance_scope": "Single-machine scene check; not a before/after benchmark or a guarantee for other hardware.",
+    "geometry_sharing": {
+      "world_bakes_per_width_per_load": 1,
+      "item_bakes_per_load": 1,
+      "materials_per_mesh": 54,
+      "loads_observed": 5
+    }
+  },
+  "jar": "daedalon-fabric-mc1.20.1-compat2-1.0.1.jar",
+  "jar_sha256": "ab0cb4ee4bc7dbe797cc5b7a721d88a33863d0e9b9224ad57bf956955aace591",
+  "changelog": {
+    "spreadsheet": "Erydon",
+    "sheet": "CL Daedalon",
+    "edited_range": "G13",
+    "entry": "1.0.1-004",
+    "status": "Draft"
+  }
+}
