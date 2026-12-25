@@ -48,6 +48,20 @@ class ComplementaryTriangleProofTest {
     }
 
     @Test
+    void recognizesIris188TerrainAndShadowOnlyWithKnownHeadersAndMaterialInputs() {
+        String vertex = VERTEX.replace("410 core", "330 core").replace("mc_Entity", "iris_Entity");
+        String fragment = FRAGMENT.replace("410 core", "330 core");
+        assertEquals(MAIN, inspect(vertex, fragment));
+        assertEquals(SHADOW, inspect(SHADOW_VERTEX.replace("410 core", "400 core").replace("mc_Entity", "iris_Entity"),
+                SHADOW_FRAGMENT.replace("410 core", "330 core")));
+        assertEquals(UNKNOWN, inspect(vertex.replace("iris_Entity", "other"), fragment));
+        assertEquals(UNKNOWN, inspect(vertex.replace("330 core", "330 compatibility"), fragment));
+        assertEquals(UNKNOWN, inspect(vertex.replace("330 core", "460 core"), fragment));
+        assertEquals(UNKNOWN, inspect(vertex + "int n = gl_VertexID;", fragment));
+        assertEquals(UNKNOWN, inspect(vertex, fragment + "imageStore(img, coord, value);"));
+    }
+
+    @Test
     void rejectsNumberingWritesAndUnknownDirectives() {
         for (String code : List.of(
                 "int ordinal = gl_VertexID;", "int index = gl_PrimitiveID;", "uint i = gl_SubgroupInvocationID;",
