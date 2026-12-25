@@ -116,7 +116,7 @@ final class AstragalosProjectionTest {
     }
     static ResourceManager resources(boolean omitMaterialOverride) {
         ResourcePack pack=(ResourcePack)Proxy.newProxyInstance(ResourcePack.class.getClassLoader(),new Class<?>[]{ResourcePack.class},
-                (proxy,method,args)->method.getName().equals("getName")?"actual Astragalos source assets":null);
+                (proxy,method,args)->method.getName().equals("getId")?"actual Astragalos source assets":null);
         return (ResourceManager)Proxy.newProxyInstance(ResourceManager.class.getClassLoader(),new Class<?>[]{ResourceManager.class},(proxy,method,args)->{
             if(!method.getName().equals("getResource")) throw new AssertionError("Unexpected resource operation: "+method.getName());
             Identifier id=(Identifier)args[0];
