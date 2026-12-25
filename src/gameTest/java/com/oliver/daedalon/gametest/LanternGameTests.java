@@ -9,6 +9,9 @@ import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.fluid.FluidState;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
@@ -24,11 +27,16 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.world.BlockView;
+import net.minecraft.world.CollisionView;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.LightType;
+import net.minecraft.world.border.WorldBorder;
 
 public final class LanternGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
@@ -674,30 +682,31 @@ public final class LanternGameTests {
         return states;
     }
 
-    private static net.minecraft.world.CollisionView lanternCollisionView(TestContext context,java.util.Map<BlockPos,BlockState> states) {
-        var index=new com.oliver.daedalon.block.FinialRaycast.Index();
-        var view=(net.minecraft.world.CollisionView)java.lang.reflect.Proxy.newProxyInstance(
-                net.minecraft.world.CollisionView.class.getClassLoader(),new Class[]{net.minecraft.world.CollisionView.class,
-                    com.oliver.daedalon.block.FinialRaycast.IndexedWorld.class},
-                (proxy,method,args)->switch(method.getName()) {
-                    case "daedalon$index"->index;
-                    case "getBlockState"->states.getOrDefault(args[0],Blocks.AIR.getDefaultState());
-                    case "getFluidState"->states.getOrDefault(args[0],Blocks.AIR.getDefaultState()).getFluidState();
-                    case "getBlockEntity"->null;
-                    case "getChunkAsView"->proxy;
-                    case "getWorldBorder"->context.getWorld().getWorldBorder();
-                    case "getEntityCollisions"->java.util.List.of();
-                    case "getHeight"->384;
-                    case "getBottomY"->-64;
-                    case "hashCode"->System.identityHashCode(proxy);
-                    case "equals"->proxy==args[0];
-                    case "toString"->"LanternCollisionFixture";
-                    default->{
-                        if(method.isDefault()) yield java.lang.reflect.InvocationHandler.invokeDefault(proxy,method,args);
-                        throw new UnsupportedOperationException(method.toString());
-                    }
-                });
-        states.forEach((pos,state)->com.oliver.daedalon.block.FinialRaycast.update(view,pos,state));
+    private static CollisionView lanternCollisionView(TestContext context, java.util.Map<BlockPos,BlockState> states) {
+        // A typed view keeps vanilla's default collision methods in both named and intermediary environments.
+        class LanternCollisionFixture implements CollisionView, FinialRaycast.IndexedWorld {
+            private FinialRaycast.Index index;
+
+            @Override public FinialRaycast.Index daedalon$index(boolean create) {
+                if (create && index == null) index = new FinialRaycast.Index();
+                return index;
+            }
+            @Override public void daedalon$clearIndex() { index = null; }
+            @Override public BlockState getBlockState(BlockPos pos) {
+                return states.getOrDefault(pos, Blocks.AIR.getDefaultState());
+            }
+            @Override public FluidState getFluidState(BlockPos pos) { return getBlockState(pos).getFluidState(); }
+            @Override public BlockEntity getBlockEntity(BlockPos pos) { return null; }
+            @Override public BlockView getChunkAsView(int chunkX, int chunkZ) { return this; }
+            @Override public WorldBorder getWorldBorder() { return context.getWorld().getWorldBorder(); }
+            @Override public java.util.List<VoxelShape> getEntityCollisions(Entity entity, Box box) {
+                return java.util.List.of();
+            }
+            @Override public int getHeight() { return 384; }
+            @Override public int getBottomY() { return -64; }
+        }
+        var view = new LanternCollisionFixture();
+        states.forEach((pos, state) -> FinialRaycast.update(view, pos, state));
         return view;
     }
 
