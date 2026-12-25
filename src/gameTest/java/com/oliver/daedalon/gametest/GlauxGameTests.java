@@ -46,7 +46,8 @@ public final class GlauxGameTests {
     public void placementCreatesOneLowerBlockEntityAndMatchingUpperHalf(TestContext context) {
         var player = context.createMockCreativeServerPlayerInWorld();
         for (int i = 0; i < 4; i++) {
-            BlockPos support = context.getAbsolutePos(new BlockPos(2 + i * 2, 1, 2));
+            // Keep all four placements inside the eight-wide test structure, clear of its barrier.
+            BlockPos support = context.getAbsolutePos(new BlockPos(1 + i * 2, 1, 2));
             context.getWorld().setBlockState(support, Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
             player.setYaw(i * 90);
             ItemStack stack = new ItemStack(GlauxRegistry.ITEM);
@@ -70,7 +71,8 @@ public final class GlauxGameTests {
         var world = context.getWorld();
         var player = survivalPlayer(context);
         for (boolean owlFirst : new boolean[]{false, true}) {
-            BlockPos base = context.getAbsolutePos(new BlockPos(15, 15, owlFirst ? 12 : 4));
+            // Both originals and restored copies need entity tracking for the immediate drop checks.
+            BlockPos base = context.getAbsolutePos(new BlockPos(1, 2, owlFirst ? 6 : 1));
             BlockPos top = base.up();
             BlockPos restoredBase = base.east(4);
             world.setBlockState(base.down(), Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
@@ -110,7 +112,7 @@ public final class GlauxGameTests {
                     && savedChest.getStack(0).getCount() == 7, "Mining the owl or losing its support must preserve the chest");
             int drops = world.getEntitiesByClass(ItemEntity.class, new Box(restoredBase).expand(1.25),
                     item -> item.getStack().isOf(GlauxRegistry.ITEM)).stream().mapToInt(item -> item.getStack().getCount()).sum();
-            context.assertTrue(drops == 1, "Removing the independent owl must drop exactly one item");
+            context.assertTrue(drops == 1, "Removing the independent owl must drop exactly one item, got " + drops + " (owl first = " + owlFirst + ")");
             world.removeBlock(base, false);
             world.removeBlock(top, false);
             world.removeBlock(restoredBase.up(), false);
