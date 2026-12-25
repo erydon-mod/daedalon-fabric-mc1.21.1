@@ -103,6 +103,9 @@ abstract class DaedalonSettingsPage extends Screen {
         }
     }
 
+    // Screen.render now paints its background before the widgets. drawPage has already drawn ours.
+    @Override public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) { }
+
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         DaedalonConfigUi.drawPage(context, width, height, panel, title, logoAvailable);
         context.enableScissor(panel.contentLeft(), panel.contentTop(),
@@ -121,12 +124,12 @@ abstract class DaedalonSettingsPage extends Screen {
         super.render(context, mouseX, mouseY, delta);
     }
 
-    @Override public boolean mouseScrolled(double x, double y, double amount) {
+    @Override public boolean mouseScrolled(double x, double y, double horizontalAmount, double amount) {
         if (x >= panel.left() && x < panel.right() && y >= panel.contentTop() && y < panel.contentBottom()) {
             setScroll(scroll - (int) Math.round(amount * DaedalonConfigUi.lineHeight(textRenderer) * 3));
             return true;
         }
-        return super.mouseScrolled(x, y, amount);
+        return super.mouseScrolled(x, y, horizontalAmount, amount);
     }
 
     private boolean overScrollBar(double x, double y) {

@@ -63,8 +63,9 @@ public final class EntasisBakedModel implements BakedModel, FabricBakedModel {
                 addTexture(textures, material.id(), true);
             }
             plugin.modifyModelAfterBake().register((model, context) -> {
-                if (!(context.id() instanceof ModelIdentifier id) || !id.getNamespace().equals(Daedalon.MOD_ID)) return model;
-                SpriteIdentifier texture = textures.get(id.getPath());
+                ModelIdentifier id = context.topLevelId();
+                if (id == null || !id.id().getNamespace().equals(Daedalon.MOD_ID)) return model;
+                SpriteIdentifier texture = textures.get(id.id().getPath());
                 if (texture == null) return model;
                 var cache = caches.computeIfAbsent(texture, sprite -> new ModelCache(context.textureGetter().apply(sprite), variants));
                 return new EntasisBakedModel(model, cache);
@@ -75,8 +76,8 @@ public final class EntasisBakedModel implements BakedModel, FabricBakedModel {
     private static void addTexture(Map<String, SpriteIdentifier> textures, String material, boolean aged) {
         String finish = aged ? "_aged" : "";
         String path = material + finish + "_entasis_column";
-        if (!(Registries.BLOCK.get(new Identifier(Daedalon.MOD_ID, path)) instanceof EntasisColumnBlock)) return;
-        var texture = new Identifier(Daedalon.MOD_ID, "block/" + ObjMeshModelLoadingPlugin.SPARTAN_BLOCK_PREFIX + material + finish);
+        if (!(Registries.BLOCK.get(Identifier.of(Daedalon.MOD_ID, path)) instanceof EntasisColumnBlock)) return;
+        var texture = Identifier.of(Daedalon.MOD_ID, "block/" + ObjMeshModelLoadingPlugin.SPARTAN_BLOCK_PREFIX + material + finish);
         textures.put(path, new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, texture));
     }
 

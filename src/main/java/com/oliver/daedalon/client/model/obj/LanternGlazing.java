@@ -11,9 +11,9 @@ import java.util.List;
 
 /** Fixed lantern panes share ERYDON's glass identity without classifying their stone or metal. */
 public final class LanternGlazing {
-    public static final Identifier TEXTURE = new Identifier("daedalon", "block/lantern_glazing");
-    public static final Identifier LEAD_TEXTURE = new Identifier("daedalon", "block/lantern_lead");
-    private static final Identifier ERYDON_GLASS = new Identifier("erydon", "glazing_crystal_block");
+    public static final Identifier TEXTURE = Identifier.of("daedalon", "block/lantern_glazing");
+    public static final Identifier LEAD_TEXTURE = Identifier.of("daedalon", "block/lantern_lead");
+    private static final Identifier ERYDON_GLASS = Identifier.of("erydon", "glazing_crystal_block");
     private static volatile CachedProxy cachedProxy;
 
     private LanternGlazing() { }

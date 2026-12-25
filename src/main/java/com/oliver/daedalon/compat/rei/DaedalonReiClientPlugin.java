@@ -43,7 +43,7 @@ public final class DaedalonReiClientPlugin implements REIClientPlugin {
         var catalogue = DaedalonCatalogue.groups();
         DaedalonReiGroups.plan(catalogue.designs(), catalogue.forms()).forEach(group -> {
             Text name = group.form() ? DaedalonCatalogue.formName(group.key()) : DaedalonCatalogue.designName(group.key());
-            registry.group(new Identifier("daedalon", "rei_group_" + group.key()),
+            registry.group(Identifier.of("daedalon", "rei_group_" + group.key()),
                     Text.literal("Daedalon ").append(name), entries(group.entries()));
         });
     }

@@ -23,6 +23,9 @@ import com.oliver.daedalon.block.LouterionBasinBlock;
 import com.oliver.daedalon.block.entity.FountainBasinBlockEntity;
 import com.oliver.daedalon.item.DaedalonDebugProperties;
 import com.oliver.daedalon.item.DecorRotationControl;
+import net.minecraft.component.type.DebugStickStateComponent;
+import net.minecraft.component.type.NbtComponent;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.DebugStickItem;
@@ -224,7 +227,7 @@ abstract class DebugStickItemMixin {
         String rememberedName = rememberedName(stack, basinState, basinState);
         rememberedName = rememberedFountainControl(rememberedName, plinth != null);
         String selected = DaedalonDebugProperties.selectControl(controls, rememberedName, update, backwards);
-        stack.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, selected);
+        rememberControl(stack, selected);
 
         if (update) {
             String updatedValue;
@@ -302,19 +305,29 @@ abstract class DebugStickItemMixin {
     }
 
     private static String rememberedName(ItemStack stack, BlockState owner, BlockState clicked) {
-        String remembered = stack.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT);
+        String remembered = stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT)
+                .copyNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT);
         if (!remembered.isEmpty()) return remembered;
-        var vanilla = stack.getSubNbt("DebugProperty");
-        if (vanilla == null) return "";
-        remembered = vanilla.getString(Registries.BLOCK.getId(owner.getBlock()).toString());
-        return remembered.isEmpty() ? vanilla.getString(Registries.BLOCK.getId(clicked.getBlock()).toString()) : remembered;
+        var vanilla = stack.getOrDefault(DataComponentTypes.DEBUG_STICK_STATE, DebugStickStateComponent.DEFAULT);
+        var property = vanilla.properties().get(owner.getRegistryEntry());
+        if (property == null) property = vanilla.properties().get(clicked.getRegistryEntry());
+        return property == null ? "" : property.getName();
+    }
+
+    private static void rememberControl(ItemStack stack, String name) {
+        NbtComponent.set(DataComponentTypes.CUSTOM_DATA, stack,
+                tag -> tag.putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, name));
     }
 
     private static void rememberProperty(ItemStack stack, BlockState owner, BlockState clicked, String name) {
-        stack.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, name);
-        var vanilla = stack.getOrCreateSubNbt("DebugProperty");
-        vanilla.putString(Registries.BLOCK.getId(owner.getBlock()).toString(), name);
-        vanilla.putString(Registries.BLOCK.getId(clicked.getBlock()).toString(), name);
+        rememberControl(stack, name);
+        // The vanilla component can only serialize properties declared on its target block.
+        var selection = stack.getOrDefault(DataComponentTypes.DEBUG_STICK_STATE, DebugStickStateComponent.DEFAULT);
+        var ownerProperty = owner.getBlock().getStateManager().getProperty(name);
+        var clickedProperty = clicked.getBlock().getStateManager().getProperty(name);
+        if (ownerProperty != null) selection = selection.with(owner.getRegistryEntry(), ownerProperty);
+        if (clickedProperty != null) selection = selection.with(clicked.getRegistryEntry(), clickedProperty);
+        stack.set(DataComponentTypes.DEBUG_STICK_STATE, selection);
     }
 
     private static String rememberedFountainControl(String rememberedName, boolean hasPlinth) {

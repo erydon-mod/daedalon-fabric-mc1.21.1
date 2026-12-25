@@ -2,6 +2,7 @@ package com.oliver.daedalon.block;
 
 import com.oliver.daedalon.item.LouterionBasinItem;
 import com.oliver.daedalon.registry.ModBlocks;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -19,7 +20,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
@@ -72,9 +73,9 @@ public final class LouterionBasinBlock extends FixedDecorBlock implements Waterl
         BlockPos pos = context.getBlockPos();
         FluidState fluid = world.getFluidState(pos);
         BlockState state = getDefaultState().with(WATERLOGGED, fluid.getFluid() == Fluids.WATER);
-        var properties = context.getStack().getSubNbt("BlockStateTag");
+        var properties = context.getStack().get(DataComponentTypes.BLOCK_STATE);
         if (properties != null) {
-            state = state.with(SIZE, SIZE.parse(properties.getString("size")).orElse(TwoSizeDecorBlock.Size.SMALL));
+            state = state.with(SIZE, java.util.Objects.requireNonNullElse(properties.getValue(SIZE), TwoSizeDecorBlock.Size.SMALL));
         }
         return canPlaceAt(state, world, pos) ? state : null;
     }
@@ -109,9 +110,9 @@ public final class LouterionBasinBlock extends FixedDecorBlock implements Waterl
     }
 
     @Override
-    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+    public ItemActionResult onUseWithItem(net.minecraft.item.ItemStack usedStack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (!world.isClient && isLarge(state)) occupyParts(world, pos);
-        return ActionResult.PASS;
+        return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     void occupyParts(World world, BlockPos anchor) {
@@ -158,7 +159,7 @@ public final class LouterionBasinBlock extends FixedDecorBlock implements Waterl
     }
 
     @Override
-    public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
+    public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
         if (isLarge(state) && asItem() instanceof LouterionBasinItem basinItem) {
             return basinItem.largeStack();
         }
@@ -174,19 +175,19 @@ public final class LouterionBasinBlock extends FixedDecorBlock implements Waterl
     }
 
     @Override
-    public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         return !state.get(WATERLOGGED) && fluid == Fluids.WATER;
     }
 
     @Override
     public boolean tryFillWithFluid(WorldAccess world, BlockPos pos, BlockState state, FluidState fluid) {
-        if (!canFillWithFluid(world, pos, state, fluid.getFluid())) return false;
+        if (!canFillWithFluid(null, world, pos, state, fluid.getFluid())) return false;
         // The contained surface is drawn by the OBJ model. Leave the world fluid empty.
         return world.isClient() || world.setBlockState(pos, state.with(WATERLOGGED, true), Block.NOTIFY_ALL);
     }
 
     @Override
-    public ItemStack tryDrainFluid(WorldAccess world, BlockPos pos, BlockState state) {
+    public ItemStack tryDrainFluid(PlayerEntity player, WorldAccess world, BlockPos pos, BlockState state) {
         if (!state.get(WATERLOGGED)) return ItemStack.EMPTY;
         if (!world.isClient() && !world.setBlockState(pos, state.with(WATERLOGGED, false), Block.NOTIFY_ALL)) {
             return ItemStack.EMPTY;

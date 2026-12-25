@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.world.WorldView;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
@@ -74,16 +75,16 @@ public final class MonopterosPartBlock extends Block {
         return MonopterosLightOcclusion.canOcclude(state);
     }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.INVISIBLE; }
-    @Override public ItemStack getPickStack(BlockView world,BlockPos pos,BlockState state) {
+    @Override public ItemStack getPickStack(WorldView world,BlockPos pos,BlockState state) {
         BlockPos anchor=resolveAnchorPos(world,pos,state);
         return anchor==null ? ItemStack.EMPTY : world.getBlockState(anchor).getBlock().asItem().getDefaultStack();
     }
-    @Override public void onBreak(World world,BlockPos pos,BlockState state,PlayerEntity player) {
+    @Override public BlockState onBreak(World world,BlockPos pos,BlockState state,PlayerEntity player) {
         if (!world.isClient) {
             BlockPos anchor=resolveAnchorPos(world,pos,state);
             if (anchor!=null) world.breakBlock(anchor,!player.isCreative(),player);
         }
-        super.onBreak(world,pos,state,player);
+        return super.onBreak(world,pos,state,player);
     }
     @Override public BlockState rotate(BlockState state,BlockRotation rotation) {
         int x=state.get(X)-4,z=state.get(Z)-4;

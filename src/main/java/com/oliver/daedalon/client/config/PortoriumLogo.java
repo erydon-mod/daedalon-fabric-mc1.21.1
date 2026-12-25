@@ -8,7 +8,7 @@ import net.minecraft.util.Util;
 
 /** One filtered texture, sampled only while a settings page is visible. */
 final class PortoriumLogo {
-    private static final Identifier TEXTURE = new Identifier("daedalon", "textures/gui/daedalon-logo-gui.png");
+    private static final Identifier TEXTURE = Identifier.of("daedalon", "textures/gui/daedalon-logo-gui.png");
     private static final int FRAME_WIDTH = 256;
     private static final int FRAME_HEIGHT = 91;
     private static final int COLUMNS = 8;

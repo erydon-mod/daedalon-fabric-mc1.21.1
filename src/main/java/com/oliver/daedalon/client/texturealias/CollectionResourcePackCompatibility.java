@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
  */
 public final class CollectionResourcePackCompatibility {
     public static final Identifier COLLECTION_MARKER_ID =
-            new Identifier("erydon", "erydon_collection_pack.json");
+            Identifier.of("erydon", "erydon_collection_pack.json");
 
     private static final Logger LOGGER =
             LoggerFactory.getLogger("ERYDON/ResourcePackCompatibility");
@@ -188,13 +188,8 @@ public final class CollectionResourcePackCompatibility {
         }
 
         @Override
-        public String getName() {
-            return delegate.getName();
-        }
-
-        @Override
-        public boolean isAlwaysStable() {
-            return delegate.isAlwaysStable();
+        public net.minecraft.resource.ResourcePackInfo getInfo() {
+            return delegate.getInfo();
         }
 
         @Override

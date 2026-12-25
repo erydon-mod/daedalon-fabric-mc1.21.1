@@ -5,6 +5,7 @@ import com.oliver.daedalon.block.FountainBasinBlock;
 import com.oliver.daedalon.block.FountainBowlModel;
 import com.oliver.daedalon.block.PlinthBlock;
 import com.oliver.daedalon.registry.ModBlockEntities;
+import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -226,8 +227,8 @@ public final class FountainBasinBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected synchronized void writeNbt(NbtCompound nbt) {
-        super.writeNbt(nbt);
+    protected synchronized void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        super.writeNbt(nbt, registries);
         if (plinthState != null) {
             nbt.put(PLINTH_NBT, NbtHelper.fromBlockState(plinthState));
             nbt.putInt(BOWL_COUNT_NBT, bowlCount);
@@ -235,8 +236,8 @@ public final class FountainBasinBlockEntity extends BlockEntity {
     }
 
     @Override
-    public synchronized void readNbt(NbtCompound nbt) {
-        super.readNbt(nbt);
+    public synchronized void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        super.readNbt(nbt, registries);
         plinthState = null;
         bowlCount = 0;
         if (nbt.contains(PLINTH_NBT, NbtElement.COMPOUND_TYPE)) {
@@ -302,8 +303,8 @@ public final class FountainBasinBlockEntity extends BlockEntity {
     }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt() {
-        return createNbt();
+    public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registries) {
+        return createNbt(registries);
     }
 
     private void changed() {

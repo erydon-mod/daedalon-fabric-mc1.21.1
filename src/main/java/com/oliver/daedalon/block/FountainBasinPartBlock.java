@@ -15,7 +15,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.Properties;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Hand;
@@ -187,7 +187,7 @@ public final class FountainBasinPartBlock extends Block implements Waterloggable
     }
 
     @Override
-    public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
+    public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
         Anchor anchor = resolveAnchor(world, pos, state);
         return anchor == null
                 ? ItemStack.EMPTY
@@ -198,10 +198,10 @@ public final class FountainBasinPartBlock extends Block implements Waterloggable
     // stores contained bowl water. Only the raised base's open edge cells carry
     // ordinary surrounding water; upper interaction cells remain fluid-free.
     @Override
-    public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         Anchor anchor = resolveAnchor(world, pos, state);
         return anchor != null && ((Waterloggable) anchor.state().getBlock())
-                .canFillWithFluid(world, anchor.pos(), anchor.state(), fluid);
+                .canFillWithFluid(player, world, anchor.pos(), anchor.state(), fluid);
     }
 
     @Override
@@ -212,15 +212,15 @@ public final class FountainBasinPartBlock extends Block implements Waterloggable
     }
 
     @Override
-    public ItemStack tryDrainFluid(WorldAccess world, BlockPos pos, BlockState state) {
+    public ItemStack tryDrainFluid(PlayerEntity player, WorldAccess world, BlockPos pos, BlockState state) {
         Anchor anchor = resolveAnchor(world, pos, state);
         return anchor == null ? ItemStack.EMPTY
                 : ((Waterloggable) anchor.state().getBlock())
-                        .tryDrainFluid(world, anchor.pos(), anchor.state());
+                        .tryDrainFluid(player, world, anchor.pos(), anchor.state());
     }
 
     @Override
-    public ActionResult onUse(BlockState state,
+    public ItemActionResult onUseWithItem(net.minecraft.item.ItemStack usedStack, BlockState state,
                               World world,
                               BlockPos pos,
                               PlayerEntity player,
@@ -228,12 +228,11 @@ public final class FountainBasinPartBlock extends Block implements Waterloggable
                               BlockHitResult hit) {
         Anchor anchor = resolveAnchor(world, pos, state);
         if (anchor == null) {
-            return ActionResult.PASS;
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        return anchor.state().getBlock().onUse(
-                anchor.state(),
+        return anchor.state().onUseWithItem(
+                usedStack,
                 world,
-                anchor.pos(),
                 player,
                 hand,
                 hit.withBlockPos(anchor.pos())
@@ -250,14 +249,14 @@ public final class FountainBasinPartBlock extends Block implements Waterloggable
     }
 
     @Override
-    public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (!world.isClient) {
             Anchor anchor = resolveAnchor(world, pos, state);
             if (anchor != null) {
                 world.breakBlock(anchor.pos(), !player.isCreative(), player);
             }
         }
-        super.onBreak(world, pos, state, player);
+        return super.onBreak(world, pos, state, player);
     }
 
     public static BlockPos resolveAnchorPos(BlockView world, BlockPos partPos, BlockState partState) {

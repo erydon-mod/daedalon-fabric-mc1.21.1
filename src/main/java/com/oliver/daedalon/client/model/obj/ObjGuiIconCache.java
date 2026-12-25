@@ -69,7 +69,7 @@ public final class ObjGuiIconCache {
     static final long UPLOAD_BUDGET_NANOS = 2_000_000L;
 
     private static final Identifier RELOAD_ID =
-            new Identifier(Daedalon.MOD_ID, "obj_gui_icon_cache");
+            Identifier.of(Daedalon.MOD_ID, "obj_gui_icon_cache");
     private static final ObjGuiIconCache INSTANCE = new ObjGuiIconCache();
     private static boolean registered;
 
@@ -170,7 +170,7 @@ public final class ObjGuiIconCache {
 
         MatrixStack.Entry matrixEntry = matrices.peek();
         Matrix4f positionMatrix = matrixEntry.getPositionMatrix();
-        Matrix3f normalMatrix = matrixEntry.getNormalMatrix();
+        MatrixStack.Entry normalMatrix = matrixEntry;
         VertexConsumer consumer = vertexConsumers.getBuffer(
                 RenderLayer.getEntityTranslucent(cell.atlasId(), false)
         );
@@ -263,7 +263,7 @@ public final class ObjGuiIconCache {
                                     int light, int overlay) {
         consumer.vertex(entry.getPositionMatrix(), x, y, 0.0F)
                 .color(255, 255, 255, 255).texture(u, v).overlay(overlay).light(light)
-                .normal(entry.getNormalMatrix(), 0.0F, 0.0F, normalZ).next();
+                .normal(entry, 0.0F, 0.0F, normalZ);
     }
 
     /** One image quad; the caller provides the camera-facing world matrix. */
@@ -290,7 +290,7 @@ public final class ObjGuiIconCache {
                 .color(255,255,255,alpha).texture(cell.minU() + vertex[2] * (cell.maxU() - cell.minU()),
                         cell.minV() + vertex[3] * (cell.maxV() - cell.minV()))
                 .overlay(OverlayTexture.DEFAULT_UV).light(LightmapTextureManager.MAX_LIGHT_COORDINATE)
-                .normal(entry.getNormalMatrix(),0,0,1).next();
+                .normal(entry,0,0,1);
     }
 
     private synchronized Identifier previewImage(ObjMeshBakedModel model, LanternPreview assembly,
@@ -322,7 +322,7 @@ public final class ObjGuiIconCache {
             renderIcon(model, template, materials, image, -ICON_GUTTER, -ICON_GUTTER);
             NativeImageBackedTexture texture = new NativeImageBackedTexture(image);
             Identifier id = full ? oldest.getValue().id()
-                    : new Identifier(Daedalon.MOD_ID, "dynamic/axiom_preview_" + previewImages.size());
+                    : Identifier.of(Daedalon.MOD_ID, "dynamic/axiom_preview_" + previewImages.size());
             if (full) {
                 // Deferred vertices may still reference this slot. Submit them before reusing it.
                 consumers.draw();
@@ -490,7 +490,7 @@ public final class ObjGuiIconCache {
     private AtlasPage atlasPage(int pageIndex) {
         while (pages.size() <= pageIndex) {
             int index = pages.size();
-            Identifier id = new Identifier(
+            Identifier id = Identifier.of(
                     Daedalon.MOD_ID,
                     "dynamic/obj_gui_icons_" + index
             );
@@ -620,7 +620,7 @@ public final class ObjGuiIconCache {
         if (path.startsWith("textures/") && path.endsWith(".png")) {
             return logicalTextureId;
         }
-        return new Identifier(
+        return Identifier.of(
                 logicalTextureId.getNamespace(),
                 "textures/" + path + ".png"
         );
@@ -653,7 +653,7 @@ public final class ObjGuiIconCache {
 
     private static void vertex(VertexConsumer consumer,
                                Matrix4f positionMatrix,
-                               Matrix3f normalMatrix,
+                               MatrixStack.Entry normalMatrix,
                                float x,
                                float y,
                                float u,
@@ -671,8 +671,7 @@ public final class ObjGuiIconCache {
                 // two-light shading. An upward quad normal makes the entity
                 // shader contribute exactly 1.0 instead of dimming the whole
                 // icon a second time (a forward normal contributed only 0.74).
-                .normal(normalMatrix, 0.0F, 1.0F, 0.0F)
-                .next();
+                .normal(normalMatrix, 0.0F, 1.0F, 0.0F);
     }
 
     private record IconCell(Identifier atlasId, float minU, float minV, float maxU, float maxV) {

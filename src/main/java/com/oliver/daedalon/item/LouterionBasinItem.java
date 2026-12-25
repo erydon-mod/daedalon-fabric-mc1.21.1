@@ -2,6 +2,8 @@ package com.oliver.daedalon.item;
 
 import com.oliver.daedalon.block.LouterionBasinBlock;
 import com.oliver.daedalon.block.TwoSizeDecorBlock;
+import net.minecraft.component.type.BlockStateComponent;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 
@@ -13,17 +15,15 @@ public final class LouterionBasinItem extends DecorBlockItem {
 
     public ItemStack largeStack() {
         ItemStack stack = getDefaultStack();
-        stack.getOrCreateSubNbt("BlockStateTag").putString(LouterionBasinBlock.SIZE.getName(),
-                TwoSizeDecorBlock.Size.LARGE.asString());
+        stack.set(DataComponentTypes.BLOCK_STATE,
+                BlockStateComponent.DEFAULT.with(LouterionBasinBlock.SIZE, TwoSizeDecorBlock.Size.LARGE));
         return stack;
     }
 
     public static boolean isLarge(ItemStack stack) {
         if (!(stack.getItem() instanceof LouterionBasinItem)) return false;
-        var properties = stack.getSubNbt("BlockStateTag");
-        if (properties == null) return false;
-        return LouterionBasinBlock.SIZE.parse(properties.getString(LouterionBasinBlock.SIZE.getName()))
-                .orElse(TwoSizeDecorBlock.Size.SMALL) == TwoSizeDecorBlock.Size.LARGE;
+        var properties = stack.get(DataComponentTypes.BLOCK_STATE);
+        return properties != null && properties.getValue(LouterionBasinBlock.SIZE) == TwoSizeDecorBlock.Size.LARGE;
     }
 
     @Override

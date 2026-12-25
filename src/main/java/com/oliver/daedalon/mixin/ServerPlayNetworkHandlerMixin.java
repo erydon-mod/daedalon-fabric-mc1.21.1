@@ -10,6 +10,7 @@ import net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,14 +21,16 @@ abstract class ServerPlayNetworkHandlerMixin {
     @Shadow
     public ServerPlayerEntity player;
 
-    @WrapOperation(method="onPlayerInteractBlock",at=@At(value="INVOKE",
-            target="Lnet/minecraft/util/math/Vec3d;squaredDistanceTo(Lnet/minecraft/util/math/Vec3d;)D",ordinal=0))
-    private double daedalon$reachToVisiblePiece(Vec3d eye,Vec3d centre,
-            Operation<Double> original,PlayerInteractBlockC2SPacket packet) {
-        double normal=original.call(eye,centre);
-        if (normal<=ServerPlayNetworkHandler.MAX_BREAK_SQUARED_DISTANCE) return normal;
-        var hit=packet.getBlockHitResult().getPos();
-        return TallDecorPlacement.hasVisibleRemoteSurface(player,eye,centre,hit) ? original.call(eye,hit) : normal;
+    @WrapOperation(method = "onPlayerInteractBlock", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/server/network/ServerPlayerEntity;canInteractWithBlockAt(Lnet/minecraft/util/math/BlockPos;D)Z"))
+    private boolean daedalon$reachToVisiblePiece(ServerPlayerEntity actor, BlockPos pos, double margin,
+            Operation<Boolean> original, PlayerInteractBlockC2SPacket packet) {
+        if (original.call(actor, pos, margin)) return true;
+        Vec3d eye = actor.getEyePos();
+        Vec3d hit = packet.getBlockHitResult().getPos();
+        double reach = actor.getBlockInteractionRange() + margin;
+        return eye.squaredDistanceTo(hit) < reach * reach
+                && TallDecorPlacement.hasVisibleRemoteSurface(actor, eye, Vec3d.ofCenter(pos), hit);
     }
 
     @Redirect(

@@ -6,7 +6,7 @@ import java.util.List;
 
 /** All three sizes share a physical texture density on Diota's finite handle sprite. */
 final class DiotaHandleUv {
-    static final Identifier TEXTURE = new Identifier("daedalon", "block/urn_diota_bronze_handles");
+    static final Identifier TEXTURE = Identifier.of("daedalon", "block/urn_diota_bronze_handles");
 
     private DiotaHandleUv() {}
 

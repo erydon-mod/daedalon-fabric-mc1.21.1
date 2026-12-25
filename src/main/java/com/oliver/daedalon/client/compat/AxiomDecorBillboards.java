@@ -14,7 +14,7 @@ import com.oliver.daedalon.mixin.client.axiom.AxiomWorldRenderContextAccessor;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.client.gl.Framebuffer;
-import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.util.BufferAllocator;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
@@ -110,7 +110,7 @@ public final class AxiomDecorBillboards {
         if (!type.equals("LayerVerticalBlock") && !type.equals("LayerVerticalTranslucentBlock")) return null;
         // Read the selected layer's intrinsic shape. The BlockState collision path
         // can run third-party hooks that expect the queried position to be in a world.
-        var boxes = state.getBlock().getCollisionShape(state, EmptyBlockView.INSTANCE,
+        var boxes = state.getCollisionShape(EmptyBlockView.INSTANCE,
                 BlockPos.ORIGIN, ShapeContext.absent()).getBoundingBoxes();
         return boxes.size() == 1 ? boxes.get(0) : null;
     }
@@ -121,13 +121,13 @@ public final class AxiomDecorBillboards {
                         float opacity, Framebuffer target) {
         if (entries.isEmpty() || opacity <= .01F) return;
         var context = (AxiomWorldRenderContextAccessor) rawContext;
-        if (buffers == null) buffers = VertexConsumerProvider.immediate(new BufferBuilder(4096));
+        if (buffers == null) buffers = VertexConsumerProvider.immediate(new BufferAllocator(4096));
         Matrix4f projection = new Matrix4f(RenderSystem.getProjectionMatrix());
         var sorting = RenderSystem.getVertexSorting();
         var modelView = RenderSystem.getModelViewStack();
         int previousFramebuffer = GL30.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
-        modelView.push();
-        modelView.loadIdentity();
+        modelView.pushMatrix();
+        modelView.identity();
         RenderSystem.applyModelViewMatrix();
         try {
             RenderSystem.setProjectionMatrix(new Matrix4f(context.daedalon$projection()), sorting);
@@ -148,7 +148,7 @@ public final class AxiomDecorBillboards {
         } finally {
             GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, previousFramebuffer);
             RenderSystem.setProjectionMatrix(projection, sorting);
-            modelView.pop();
+            modelView.popMatrix();
             RenderSystem.applyModelViewMatrix();
         }
     }

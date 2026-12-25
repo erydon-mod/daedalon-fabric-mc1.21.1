@@ -2,7 +2,7 @@ package com.oliver.daedalon.client.compat.packed.mixin;
 
 import com.oliver.daedalon.client.compat.packed.TerrainProgram;
 
-import me.jellysquid.mods.sodium.client.gl.shader.GlProgram;
+import net.caffeinemc.mods.sodium.client.gl.shader.GlProgram;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

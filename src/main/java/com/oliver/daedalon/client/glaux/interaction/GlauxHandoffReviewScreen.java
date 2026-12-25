@@ -70,7 +70,7 @@ final class GlauxHandoffReviewScreen extends Screen {
             HandoffCodec.Export exported = export();
             if (exported.uri() == null) { status = label("review_too_long").getString(); return; }
             // Standard Minecraft confirmation; no browser/network activity on arrival.
-            ConfirmLinkScreen.open(exported.uri().toASCIIString(), this, false);
+            ConfirmLinkScreen.open(this, exported.uri(), false);
         } catch (RuntimeException error) { status = label("review_invalid").getString(); }
     }
 
@@ -108,7 +108,6 @@ final class GlauxHandoffReviewScreen extends Screen {
         super.render(draw, mouseX, mouseY, delta);
     }
 
-    @Override public void tick() { question.tick(); }
     @Override public boolean shouldPause() { return false; }
     @Override public void close() { if (client != null) client.setScreen(null); }
 }

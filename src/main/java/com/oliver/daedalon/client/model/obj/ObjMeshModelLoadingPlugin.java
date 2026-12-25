@@ -96,7 +96,7 @@ public final class ObjMeshModelLoadingPlugin {
     );
     private static final Identifier BRONZE_TEXTURE = id("block/bronze");
     private static final Identifier SILVER_TEXTURE = id("block/silver");
-    private static final Identifier WATER_STILL_TEXTURE = new Identifier(
+    private static final Identifier WATER_STILL_TEXTURE = Identifier.of(
             "minecraft",
             "block/water_still"
     );
@@ -509,7 +509,7 @@ public final class ObjMeshModelLoadingPlugin {
         Identifier texture = metal == DecorMetal.BRONZE ? BRONZE_TEXTURE : SILVER_TEXTURE;
         return new MeshVariant(
                 id("mesh/" + blockId),
-                new ModelIdentifier(Daedalon.MOD_ID, blockId, "inventory"),
+                new ModelIdentifier(id(blockId), "inventory"),
                 id("item/" + blockId),
                 id(blockId),
                 texture,
@@ -590,7 +590,7 @@ public final class ObjMeshModelLoadingPlugin {
             Identifier texture = id("block/" + finish.id());
             variants.add(new MeshVariant(
                     id("mesh/" + blockId),
-                    new ModelIdentifier(Daedalon.MOD_ID, blockId, "inventory"),
+                    new ModelIdentifier(id(blockId), "inventory"),
                     id("item/" + blockId), id(blockId), texture, texture,
                     WorldTexturePhase.detailedSurface(), blockId, true, false));
         }
@@ -638,7 +638,7 @@ public final class ObjMeshModelLoadingPlugin {
                 : detailedTextureBlockId(textureBlockId);
         return new MeshVariant(
                 id("mesh/" + blockId),
-                new ModelIdentifier(Daedalon.MOD_ID, blockId, "inventory"),
+                new ModelIdentifier(id(blockId), "inventory"),
                 id("item/" + blockId),
                 id(blockId),
                 id("block/" + repeatTextureBlockId),
@@ -655,7 +655,7 @@ public final class ObjMeshModelLoadingPlugin {
     private static MeshVariant urnVariant(String blockId, String textureBlockId) {
         return new MeshVariant(
                 id("mesh/" + blockId),
-                new ModelIdentifier(Daedalon.MOD_ID, blockId, "inventory"),
+                new ModelIdentifier(id(blockId), "inventory"),
                 id("item/" + blockId),
                 id(blockId),
                 id("block/" + detailedTextureBlockId(textureBlockId)),
@@ -692,7 +692,7 @@ public final class ObjMeshModelLoadingPlugin {
     }
 
     private static Identifier id(String path) {
-        return new Identifier(Daedalon.MOD_ID, path);
+        return Identifier.of(Daedalon.MOD_ID, path);
     }
 
     private record MeshVariant(Identifier modelId,
@@ -736,14 +736,12 @@ public final class ObjMeshModelLoadingPlugin {
                 MeshVariant variant = model.variant;
                 byModelId.put(variant.modelId(), model.unbakedModel);
                 if (variant.inventoryModelId() != null) {
-                    byModelId.put(variant.inventoryModelId(), model.unbakedModel);
                     byModelId.put(variant.itemFileModelId(), model.unbakedModel);
                     byModelId.put(variant.plainItemModelId(), model.unbakedModel);
                 }
             }
-            // Keep vanilla Identifier and ModelIdentifier aliases side by side. Map.copyOf
-            // rejects some same-path aliases because ModelIdentifier has specialised key
-            // equality, even though the mutable lookup map safely distinguishes them.
+            // In 1.21 the model resolver receives resource IDs, including item/<path>.
+            // Top-level inventory variants are separate ModelIdentifier records.
             return new PreparedModels(
                     List.copyOf(models),
                     Collections.unmodifiableMap(new LinkedHashMap<>(byModelId))
@@ -1046,8 +1044,7 @@ public final class ObjMeshModelLoadingPlugin {
         @Override
         public BakedModel bake(Baker baker,
                                Function<SpriteIdentifier, Sprite> textureGetter,
-                               ModelBakeSettings rotationContainer,
-                               Identifier modelId) {
+                               ModelBakeSettings rotationContainer) {
             return prepared.bake(baker, textureGetter, rotationContainer);
         }
     }

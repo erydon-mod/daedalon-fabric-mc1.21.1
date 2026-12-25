@@ -2,12 +2,13 @@ package com.oliver.daedalon.item;
 
 import com.oliver.daedalon.block.*;
 import net.minecraft.block.Block;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.Item;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
+import net.minecraft.text.TranslatableTextContent;
 import net.minecraft.util.Formatting;
-import net.minecraft.world.World;
 
 import java.util.List;
 
@@ -21,13 +22,21 @@ public class DecorBlockItem extends BlockItem {
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, World world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack, world, tooltip, context);
-        // Vanilla builds the Creative search index without a world. Keep generic instructions out of it.
-        if (world == null && context.isCreative()) return;
+    public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack, context, tooltip, type);
+        if (context == Item.TooltipContext.DEFAULT && type.isCreative()) return;
         for (String key : hints.keys) {
             tooltip.add(Text.translatable(key).formatted(Formatting.GRAY));
         }
+    }
+
+    /** Keep placement hints out of Creative search while retaining the block's own tooltip lines. */
+    public boolean isPlacementHint(Text line) {
+        if (!(line.getContent() instanceof TranslatableTextContent translation)) return false;
+        for (String key : hints.keys) {
+            if (key.equals(translation.getKey())) return true;
+        }
+        return false;
     }
 
     private static Hints hintsFor(Block block) {

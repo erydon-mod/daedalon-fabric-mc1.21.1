@@ -29,10 +29,10 @@ import java.util.Set;
 public final class GlauxRenderChecks {
     private GlauxRenderChecks() { }
     public static Map<String,Object> inspect(MinecraftClient client){
-        Map<String,Object> report=new LinkedHashMap<>();Sprite bronze=client.getSpriteAtlas(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE).apply(new Identifier("daedalon","block/bronze"));
-        require(bronze.getContents().getId().equals(new Identifier("daedalon","block/bronze")),"Missing Glaux bronze sprite");
+        Map<String,Object> report=new LinkedHashMap<>();Sprite bronze=client.getSpriteAtlas(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE).apply(Identifier.of("daedalon","block/bronze"));
+        require(bronze.getContents().getId().equals(Identifier.of("daedalon","block/bronze")),"Missing Glaux bronze sprite");
         report.put("sprite",bronze.getContents().getId().toString());report.put("spriteWidth",bronze.getContents().getWidth());report.put("spriteHeight",bronze.getContents().getHeight());
-        report.put("textureProvider",client.getResourceManager().getResource(new Identifier("daedalon","textures/block/bronze.png")).orElseThrow().getResourcePackName());
+        report.put("textureProvider",client.getResourceManager().getResource(Identifier.of("daedalon","textures/block/bronze.png")).orElseThrow().getPackId());
         Map<String,Object> body=new LinkedHashMap<>();
         for(Direction facing:Direction.Type.HORIZONTAL){Set<String> lower=null,upper=null;for(DoubleBlockHalf half:DoubleBlockHalf.values()){
             var state=GlauxRegistry.BLOCK.getDefaultState().with(GlauxBlock.FACING,facing).with(GlauxBlock.HALF,half);var model=client.getBlockRenderManager().getModel(state);
@@ -55,7 +55,7 @@ public final class GlauxRenderChecks {
         require(world.getBlockState(shared) == lower && !world.getBlockState(shared.up()).isOf(GlauxRegistry.BLOCK)
                 && !world.getBlockState(shared.up()).isAir(), "Expected a second owl sharing an occupied upper cell");
         Sprite bronze = client.getSpriteAtlas(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE)
-                .apply(new Identifier("daedalon", "block/bronze"));
+                .apply(Identifier.of("daedalon", "block/bronze"));
         Capture base = captureAt(client, normal, bronze, 1);
         Capture top = captureAt(client, normal.up(), bronze, 0);
         Capture combined = captureAt(client, shared, bronze, 1);

@@ -22,12 +22,12 @@ import java.util.function.Function;
 
 /** Glaux-only adapter to the existing OBJ parser, UV projector and mesh baker. */
 public final class GlauxObjBridge {
-    public static final Identifier BRONZE=new Identifier("daedalon","block/bronze");
+    public static final Identifier BRONZE=Identifier.of("daedalon","block/bronze");
     private GlauxObjBridge() { }
     public static Prepared prepare(ResourceManager manager) throws IOException {
         Map<String,Source> sources=new LinkedHashMap<>();
         for(String name:List.of("body_lower","body_upper","item","head_near","head_mid","head_far")) {
-            ObjMeshDefinition definition=ObjMeshDefinition.load(manager,new Identifier("daedalon","models/mesh/glaux_"+name+".json"));
+            ObjMeshDefinition definition=ObjMeshDefinition.load(manager,Identifier.of("daedalon","models/mesh/glaux_"+name+".json"));
             sources.put(name,new Source(definition,ObjMeshParser.parse(manager,definition)));
         }
         return new Prepared(sources);

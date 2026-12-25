@@ -18,7 +18,7 @@ public final class GlauxRig {
     private final float bottom,top;
     private GlauxRig(Vector3f pivot,Hinge[] hinges,float[][] profiles,float bottom,float top){this.pivot=pivot;this.hinges=hinges;this.profiles=profiles;this.bottom=bottom;this.top=top;}
     public static GlauxRig load(ResourceManager manager) throws Exception {
-        try(Reader reader=manager.getResource(new Identifier("daedalon","glaux/rig.json")).orElseThrow().getReader()){
+        try(Reader reader=manager.getResource(Identifier.of("daedalon","glaux/rig.json")).orElseThrow().getReader()){
             JsonObject json=JsonParser.parseReader(reader).getAsJsonObject();Vector3f pivot=vector(json.getAsJsonArray("pivot"));JsonArray rows=json.getAsJsonArray("profiles");
             if(rows.size()<2||rows.size()>128)throw new IllegalArgumentException("Invalid Glaux profile rows");float[][] profiles=new float[rows.size()][];
             for(int i=0;i<rows.size();i++){JsonArray row=rows.get(i).getAsJsonArray();if(row.size()<8||row.size()>1024||i>0&&row.size()!=profiles[0].length)throw new IllegalArgumentException("Invalid Glaux profile width");profiles[i]=new float[row.size()];for(int j=0;j<row.size();j++){float value=row.get(j).getAsFloat();if(!Float.isFinite(value)||value<0||value>2)throw new IllegalArgumentException("Invalid Glaux profile radius");profiles[i][j]=value;}}

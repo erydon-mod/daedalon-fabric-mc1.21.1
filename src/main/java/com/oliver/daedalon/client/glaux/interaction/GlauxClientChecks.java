@@ -382,12 +382,12 @@ public final class GlauxClientChecks {
         check("Native fixture uses default gaze-release controls", !GlauxInteraction.debugState().pinned());
         Daedalon.LOGGER.info("DAEDALON_GLAUX_CLIENT_CHECKS_STARTED: {}", output);
         next(1);
-        if (existing) client.createIntegratedServerLoader().start(client.currentScreen, WORLD);
+        if (existing) client.createIntegratedServerLoader().start(WORLD, () -> client.setScreen(null));
         else {
             GameRules rules = new GameRules(); rules.get(GameRules.DO_MOB_SPAWNING).set(false, null); rules.get(GameRules.DO_DAYLIGHT_CYCLE).set(false, null); rules.get(GameRules.DO_WEATHER_CYCLE).set(false, null);
             LevelInfo level = new LevelInfo("Glaux native client fixture", GameMode.CREATIVE, false, Difficulty.PEACEFUL, true, rules, DataConfiguration.SAFE_MODE);
             client.createIntegratedServerLoader().createAndStart(WORLD, level, new GeneratorOptions(17L, false, false),
-                    registries -> registries.get(RegistryKeys.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).createDimensionsRegistryHolder());
+                    registries -> registries.get(RegistryKeys.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).createDimensionsRegistryHolder(), client.currentScreen);
         }
     }
 
@@ -455,7 +455,7 @@ public final class GlauxClientChecks {
         double x = client.mouse.getX(), y = client.mouse.getY();
         cursor.invoke(client.mouse, client.getWindow().getHandle(), x + 1, y);
         cursor.invoke(client.mouse, client.getWindow().getHandle(), x + 18, y);
-        client.mouse.updateMouse();
+        client.mouse.tick();
         check("Actual mouse-look path changes orientation while composing", Math.abs(client.player.getYaw() - before) > .001f && GlauxInteraction.isComposing());
         aim(client, 0);
     }
@@ -538,7 +538,7 @@ public final class GlauxClientChecks {
         client.player.setYaw(yaw); client.player.prevYaw = yaw;
         client.player.setPitch(pitch); client.player.prevPitch = pitch;
         client.gameRenderer.getCamera().update(client.world, client.player, false, false, 1);
-        client.gameRenderer.updateTargetedEntity(1);
+        client.gameRenderer.updateCrosshairTarget(1);
     }
 
     private void benchmark(MinecraftClient client) throws Exception {
@@ -568,7 +568,7 @@ public final class GlauxClientChecks {
         float pitch = (float)-Math.toDegrees(Math.atan2(OWL.getY() + 1.65 - client.player.getEyeY(), 4));
         client.player.setPitch(pitch); client.player.prevPitch = pitch;
         client.gameRenderer.getCamera().update(client.world, client.player, false, false, 1);
-        client.gameRenderer.updateTargetedEntity(1);
+        client.gameRenderer.updateCrosshairTarget(1);
     }
 
     private static void key(MinecraftClient client, int key, int action) {

@@ -31,10 +31,9 @@ public final class DaedalonMixinPlugin implements IMixinConfigPlugin {
             return matches(loader, "starlight", "1.1.3-1.20.1+fabric.981937a");
         }
         if (mixinClassName.startsWith("com.oliver.daedalon.client.compat.packed.mixin.")) {
-            // These mixins use Sodium's private 0.5.13 draw layout and the reviewed Iris 1.7.6 shader programs.
-            boolean supported = matches(loader, "sodium", "0.5.13+mc1.20.1")
-                    && matches(loader, "indium", "1.0.36+mc1.20.1")
-                    && matches(loader, "iris", "1.7.6+mc1.20.1")
+            // These mixins use Sodium's private 0.6.13 draw layout and Iris 1.8.8 shader programs.
+            boolean supported = matches(loader, "sodium", "0.6.13+mc1.21.1")
+                    && matches(loader, "iris", "1.8.8+mc1.21.1")
                     && getClass().getClassLoader().getResource(
                             "com/llamalad7/mixinextras/injector/wrapmethod/WrapMethod.class") != null
                     && !loader.isModLoaded("daedalon_packed_triangle_probe");
@@ -54,22 +53,19 @@ public final class DaedalonMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".client.emi.")) {
             return loader.isModLoaded("emi");
         }
-        if (mixinClassName.contains(".client.sodium.")) {
-            return loader.isModLoaded("sodium");
-        }
-        if (mixinClassName.contains(".client.indium.")) {
-            return loader.isModLoaded("indium") && loader.isModLoaded("sodium");
+        if (mixinClassName.contains(".client.sodium.") || mixinClassName.contains(".client.frapi.")) {
+            return matches(loader, "sodium", "0.6.13+mc1.21.1");
         }
         if (mixinClassName.contains(".client.indigo.")) {
             return loader.isModLoaded("fabric-renderer-indigo")
-                    && !(loader.isModLoaded("indium") && loader.isModLoaded("sodium"));
+                    && !loader.isModLoaded("sodium");
         }
         if (mixinClassName.endsWith(".client.iris.WorldRenderingSettingsMixin")
                 || mixinClassName.endsWith(".client.iris.ComplementaryWaterProgramMixin")) {
             return loader.isModLoaded("iris");
         }
         if (mixinClassName.endsWith(".client.iris.XHFPTerrainVertexMixin")) {
-            return loader.isModLoaded("iris") && loader.isModLoaded("sodium");
+            return matches(loader, "iris", "1.8.8+mc1.21.1") && matches(loader, "sodium", "0.6.13+mc1.21.1");
         }
         if (mixinClassName.contains(".client.conquest.")) {
             return loader.isModLoaded("conquest");

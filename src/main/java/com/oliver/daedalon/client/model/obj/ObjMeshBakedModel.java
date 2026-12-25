@@ -95,7 +95,7 @@ final class ObjMeshBakedModel implements BakedModel, FabricBakedModel {
     private final Sprite containedWaterSprite;
     private final RenderMaterial containedWaterMaterial;
     private final PlanterContentsSurface planterSurface;
-    private static final Identifier LANTERN_SUSPENSION_MODEL = new Identifier("daedalon", "mesh/internal/lantern_suspension");
+    private static final Identifier LANTERN_SUSPENSION_MODEL = Identifier.of("daedalon", "mesh/internal/lantern_suspension");
     private static final net.minecraft.util.math.Box LANTERN_RENDER_BOUNDS = new net.minecraft.util.math.Box(-1,-1,-1,2,1.3,2);
     private static final net.minecraft.util.math.Box LARGE_LOUTERION_BOUNDS = new net.minecraft.util.math.Box(-0.5, 0, -0.5, 1.5, 2, 1.5);
     private final LanternSurfaceEmitter lanternSurfaces;

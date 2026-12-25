@@ -62,7 +62,7 @@ public final class DaedalonStoneFinishLabelsPack implements ResourcePack {
                     labels.addProperty(key, name + " (" + label + ")");
                 }
             });
-            if (labels.size() > 0) resources.put(new Identifier("daedalon", "lang/" + language + ".json"),
+            if (labels.size() > 0) resources.put(Identifier.of("daedalon", "lang/" + language + ".json"),
                     labels.toString().getBytes(StandardCharsets.UTF_8));
         });
         return new DaedalonStoneFinishLabelsPack(resources);
@@ -124,7 +124,11 @@ public final class DaedalonStoneFinishLabelsPack implements ResourcePack {
         });
     }
     @Override public <T> T parseMetadata(ResourceMetadataReader<T> reader) { return null; }
-    @Override public String getName() { return "daedalon:stone_finish_labels"; }
+    @Override public net.minecraft.resource.ResourcePackInfo getInfo() {
+        return new net.minecraft.resource.ResourcePackInfo("daedalon:stone_finish_labels",
+                net.minecraft.text.Text.literal("daedalon:stone_finish_labels"),
+                net.minecraft.resource.ResourcePackSource.BUILTIN, java.util.Optional.empty());
+    }
     @Override public void close() { }
 
     private static final class Cached {

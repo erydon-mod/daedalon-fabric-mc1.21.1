@@ -12,7 +12,7 @@ import net.minecraft.util.Identifier;
 
 /** An original water clip; staggered voices cover its authored fade-in and fade-out. */
 final class FountainSound extends MovingSoundInstance {
-    private static final SoundEvent WATER = SoundEvent.of(new Identifier("daedalon", "fountain_steady"));
+    private static final SoundEvent WATER = SoundEvent.of(Identifier.of("daedalon", "fountain_steady"));
     final FountainBasinBlockEntity basin;
     private int age;
     int age() { return age; }

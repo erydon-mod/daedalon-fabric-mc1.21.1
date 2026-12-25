@@ -1,7 +1,7 @@
 package com.oliver.daedalon.mixin.client.sodium;
 
 import com.oliver.daedalon.client.model.obj.DecorLightView;
-import me.jellysquid.mods.sodium.client.world.WorldSlice;
+import net.caffeinemc.mods.sodium.client.world.LevelSlice;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.LightType;
 import net.minecraft.world.chunk.ChunkNibbleArray;
@@ -9,19 +9,19 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
-@Mixin(value = WorldSlice.class, remap = false)
+@Mixin(value = LevelSlice.class, remap = false)
 abstract class WorldSliceLightMixin implements DecorLightView {
     @Shadow @Final private static int SECTION_ARRAY_LENGTH;
     @Shadow @Final private ChunkNibbleArray[][] lightArrays;
-    @Shadow private int originX;
-    @Shadow private int originY;
-    @Shadow private int originZ;
+    @Shadow private int originBlockX;
+    @Shadow private int originBlockY;
+    @Shadow private int originBlockZ;
 
     @Override
     public int daedalon$packedLight(BlockPos pos) {
-        int x = pos.getX() - originX;
-        int y = pos.getY() - originY;
-        int z = pos.getZ() - originZ;
+        int x = pos.getX() - originBlockX;
+        int y = pos.getY() - originBlockY;
+        int z = pos.getZ() - originBlockZ;
 
         int sectionX = x >> 4;
         int sectionY = y >> 4;
@@ -33,7 +33,7 @@ abstract class WorldSliceLightMixin implements DecorLightView {
         }
 
         // Sodium snapshots complete light sections, even where its block-state queries are clipped.
-        ChunkNibbleArray[] section = lightArrays[WorldSlice.getLocalSectionIndex(sectionX, sectionY, sectionZ)];
+        ChunkNibbleArray[] section = lightArrays[LevelSlice.getLocalSectionIndex(sectionX, sectionY, sectionZ)];
         ChunkNibbleArray block = section[LightType.BLOCK.ordinal()];
         if (block == null) {
             return -1; // The render worker has not copied a snapshot into this slot.

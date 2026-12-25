@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.world.WorldView;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
@@ -77,16 +78,16 @@ public final class ObeliskPartBlock extends Block implements Waterloggable {
     @Override public int getOpacity(BlockState state, BlockView world, BlockPos pos) { return 0; }
     @Override public boolean isTransparent(BlockState state, BlockView world, BlockPos pos) { return true; }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.INVISIBLE; }
-    @Override public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
+    @Override public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
         BlockPos anchor = resolveAnchorPos(world, pos, state);
         return anchor == null ? ItemStack.EMPTY : world.getBlockState(anchor).getBlock().asItem().getDefaultStack();
     }
-    @Override public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    @Override public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (!world.isClient) {
             BlockPos anchor = resolveAnchorPos(world, pos, state);
             if (anchor != null) world.breakBlock(anchor, !player.isCreative(), player);
         }
-        super.onBreak(world, pos, state, player);
+        return super.onBreak(world, pos, state, player);
     }
     @Override public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState next, boolean moved) {
         // World.breakBlock leaves the previous fluid in the cell. Installing another block leaves the owner intact.
@@ -99,14 +100,14 @@ public final class ObeliskPartBlock extends Block implements Waterloggable {
     @Override public FluidState getFluidState(BlockState state) {
         return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
     }
-    @Override public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+    @Override public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         BlockPos anchor = resolveAnchorPos(world, pos, state);
         return anchor != null && !state.get(WATERLOGGED) && fluid == Fluids.WATER
                 && ObeliskPartsGeometry.allowsWater(world.getBlockState(anchor),
                 state.get(OFFSET_X) - 1, state.get(OFFSET_Y), state.get(OFFSET_Z) - 1);
     }
     @Override public boolean tryFillWithFluid(WorldAccess world, BlockPos pos, BlockState state, FluidState fluid) {
-        if (!canFillWithFluid(world, pos, state, fluid.getFluid())) return false;
+        if (!canFillWithFluid(null, world, pos, state, fluid.getFluid())) return false;
         if (!world.isClient()) {
             world.setBlockState(pos, state.with(WATERLOGGED, true), Block.NOTIFY_ALL);
             world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));

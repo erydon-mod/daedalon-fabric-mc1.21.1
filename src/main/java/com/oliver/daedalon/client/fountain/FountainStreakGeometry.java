@@ -24,6 +24,6 @@ final class FountainStreakGeometry {
         vertex(out,x+bx-ax,y+by-ay,z+bz-az,u0,v1,r,g,b,a,light);
     }
     private static void vertex(VertexConsumer out,float x,float y,float z,float u,float v,float r,float g,float b,float a,int light) {
-        out.vertex(x,y,z).texture(u,v).color(r,g,b,a).light(light).next();
+        out.vertex(x,y,z).texture(u,v).color(r,g,b,a).light(light);
     }
 }

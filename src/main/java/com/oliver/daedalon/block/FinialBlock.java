@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
@@ -48,10 +49,10 @@ public final class FinialBlock extends TwoSizeDecorBlock {
         BlockState state=FinialSupportPlacement.fitted(getDefaultState(),context.getWorld(),support);
         if(context instanceof FinialSupportPlacement.Placement placement && placement.offset)
             state=state.with(SUPPORT,FinialSupport.Profile.STEEP_UPPER_OFFSET);
-        var supplied=context.getStack().getSubNbt("BlockStateTag");
+        var supplied=context.getStack().get(DataComponentTypes.BLOCK_STATE);
         if(supplied!=null) {
-            var size=SIZE.parse(supplied.getString("size"));
-            if(size.isPresent()) state=state.with(SIZE,size.get());
+            var size=supplied.getValue(SIZE);
+            if(size!=null) state=state.with(SIZE,size);
         }
         return state;
     }

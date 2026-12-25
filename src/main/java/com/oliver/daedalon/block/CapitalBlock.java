@@ -8,7 +8,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.EnumProperty;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.Hand;
@@ -226,17 +226,17 @@ public class CapitalBlock extends Block {
         if (!world.isClient && next.isOf(this) && world.getBlockState(pos) == next) refreshSupport(world, pos, next);
     }
 
-    @Override public ActionResult onUse(BlockState state, World world, BlockPos pos,
+    @Override public ItemActionResult onUseWithItem(net.minecraft.item.ItemStack usedStack, BlockState state, World world, BlockPos pos,
                                         PlayerEntity player, Hand hand, BlockHitResult hit) {
-        if (!player.isSneaking() || !player.getStackInHand(hand).isEmpty()) return ActionResult.PASS;
+        if (!player.isSneaking() || !player.getStackInHand(hand).isEmpty()) return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         Size next = state.get(SIZE) == Size.STANDARD ? Size.DOUBLE : Size.STANDARD;
         if (next == Size.DOUBLE && !canOccupy(world, pos)) {
-            return ActionResult.FAIL;
+            return ItemActionResult.FAIL;
         }
         if (!world.isClient) {
             world.setBlockState(pos, CapitalSupportPlacement.fitted(state.with(SIZE, next), world, pos), Block.NOTIFY_ALL);
         }
-        return ActionResult.success(world.isClient);
+        return ItemActionResult.success(world.isClient);
     }
 
     public enum Style {

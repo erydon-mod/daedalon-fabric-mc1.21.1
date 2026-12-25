@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Carries Daedalon quad metadata across Indium's compact terrain vertex staging
+ * Carries Daedalon quad metadata across Sodium's compact terrain vertex staging
  * objects into Iris's extended shader vertex encoder. This preserves OBJ normals
  * and gives contained basin water, lantern panes and flames their own shader identity,
  * without changing the surrounding solid block's material or world fluids.

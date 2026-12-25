@@ -16,7 +16,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.BlockView;
 
 public final class GlauxRegistry {
-    public static final Identifier ID = new Identifier("daedalon", "glaux");
+    public static final Identifier ID = Identifier.of("daedalon", "glaux");
     public static final GlauxBlock BLOCK = new GlauxBlock(FabricBlockSettings.create()
             .strength(3.0F, 6.0F).sounds(BlockSoundGroup.METAL).nonOpaque()
             .pistonBehavior(PistonBehavior.BLOCK));

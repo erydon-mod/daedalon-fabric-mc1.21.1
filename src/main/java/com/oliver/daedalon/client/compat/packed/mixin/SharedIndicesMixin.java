@@ -4,8 +4,8 @@ import com.oliver.daedalon.client.compat.packed.CompactIndexBuffer;
 import com.oliver.daedalon.client.compat.packed.TriangleDraws;
 import com.oliver.daedalon.client.compat.packed.TriangleIndices;
 
-import me.jellysquid.mods.sodium.client.gl.device.CommandList;
-import me.jellysquid.mods.sodium.client.render.chunk.SharedQuadIndexBuffer;
+import net.caffeinemc.mods.sodium.client.gl.device.CommandList;
+import net.caffeinemc.mods.sodium.client.render.chunk.SharedQuadIndexBuffer;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -58,7 +58,7 @@ abstract class SharedIndicesMixin implements CompactIndexBuffer {
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lme/jellysquid/mods/sodium/client/render/chunk/SharedQuadIndexBuffer$IndexType;"
+                                    "Lnet/caffeinemc/mods/sodium/client/render/chunk/SharedQuadIndexBuffer$IndexType;"
                                         + "createIndexBuffer(Ljava/nio/ByteBuffer;I)V"))
     private void daedalon$fill(SharedQuadIndexBuffer.IndexType type, ByteBuffer data, int quads) {
         type.createIndexBuffer(data, quads);

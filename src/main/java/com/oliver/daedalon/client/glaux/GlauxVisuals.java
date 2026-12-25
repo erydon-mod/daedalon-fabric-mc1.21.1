@@ -42,7 +42,7 @@ public final class GlauxVisuals {
     public static void register(){if(registered)return;registered=true;GlauxModelLoadingPlugin.register();BlockEntityRendererRegistry.register(GlauxRegistry.blockEntityType(),GlauxBlockEntityRenderer::new);
         WorldRenderEvents.START.register(context->frustum=null);
         WorldRenderEvents.AFTER_SETUP.register(context->frustum=context.frustum());
-        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener(){@Override public Identifier getFabricId(){return new Identifier("daedalon","glaux_rig");}@Override public void reload(ResourceManager manager){try{GlauxRig.current=GlauxRig.load(manager);}catch(Exception e){GlauxRig.current=null;Daedalon.LOGGER.error("Unable to load Glaux rigid pose recipe",e);}}});
+        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener(){@Override public Identifier getFabricId(){return Identifier.of("daedalon","glaux_rig");}@Override public void reload(ResourceManager manager){try{GlauxRig.current=GlauxRig.load(manager);}catch(Exception e){GlauxRig.current=null;Daedalon.LOGGER.error("Unable to load Glaux rigid pose recipe",e);}}});
         ClientTickEvents.END_CLIENT_TICK.register(GlauxVisuals::tick);
     }
     public static void setReducedMotion(boolean value){reducedMotion=value;if(value)for(Pose pose:POSES.values())pose.reset();}

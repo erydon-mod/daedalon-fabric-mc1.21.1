@@ -4,7 +4,6 @@ import com.oliver.daedalon.client.glaux.GlauxVisuals;
 import com.oliver.daedalon.client.model.obj.DecorSurfaceLighting;
 import com.oliver.daedalon.glaux.GlauxBlock;
 import com.oliver.daedalon.glaux.GlauxBlockEntity;
-import me.jellysquid.mods.sodium.client.render.vertex.buffer.SodiumBufferBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.irisshaders.batchedentityrendering.impl.BlendingStateHolder;
 import net.irisshaders.iris.api.v0.IrisApi;
@@ -29,7 +28,7 @@ import java.util.Optional;
 public final class GlauxBlockEntityRenderer implements BlockEntityRenderer<GlauxBlockEntity> {
     private static final class Layers {
         static final RenderLayer QUADS = RenderLayer.getEntityCutoutNoCull(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE);
-        static final RenderLayer TRIANGLES = matches("iris", "1.7.6+mc1.20.1") && matches("sodium", "0.5.13+mc1.20.1")
+        static final RenderLayer TRIANGLES = matches("iris", "1.8.8+mc1.21.1") && matches("sodium", "0.6.13+mc1.21.1")
                 ? IrisHead.triangles(QUADS) : null;
 
         private static boolean matches(String id, String version) {
@@ -59,7 +58,7 @@ public final class GlauxBlockEntityRenderer implements BlockEntityRenderer<Glaux
         }
 
         static boolean direct(VertexConsumer out) {
-            return out instanceof BufferBuilder || out instanceof SodiumBufferBuilder;
+            return out instanceof BufferBuilder;
         }
     }
 
@@ -128,7 +127,7 @@ public final class GlauxBlockEntityRenderer implements BlockEntityRenderer<Glaux
             float c = partNormal.m02() * nx + partNormal.m12() * ny + partNormal.m22() * nz;
             out.vertex(px, py, pz).color(255, 255, 255, 255)
                     .texture(data[i + 6], data[i + 7]).overlay(OverlayTexture.DEFAULT_UV)
-                    .light(light).normal(a, b, c).next();
+                    .light(light).normal(a, b, c);
         }
     }
     @Override public boolean rendersOutsideBoundingBox(GlauxBlockEntity entity){return true;}

@@ -18,6 +18,6 @@ final class FamilyHelpScreen extends DaedalonSettingsPage {
 
     private void link(String key, String url) {
         button(Text.translatable("screen.erydon_family.help." + key),
-                button -> ConfirmLinkScreen.open(url, this, false)).help(Text.literal(url));
+                button -> ConfirmLinkScreen.open(this, url, false)).help(Text.literal(url));
     }
 }

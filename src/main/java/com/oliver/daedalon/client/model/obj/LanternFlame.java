@@ -11,7 +11,7 @@ import net.minecraft.util.Identifier;
 
 /** Flame-only render and shader identity; the surrounding stone, metal and panes stay separate. */
 public final class LanternFlame {
-    public static final Identifier TEXTURE = new Identifier("daedalon", "block/lantern_flame");
+    public static final Identifier TEXTURE = Identifier.of("daedalon", "block/lantern_flame");
     private static volatile CachedProxy cachedProxy;
 
     private LanternFlame() { }

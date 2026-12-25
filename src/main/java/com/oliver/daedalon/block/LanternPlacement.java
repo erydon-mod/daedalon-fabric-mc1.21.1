@@ -2,6 +2,9 @@ package com.oliver.daedalon.block;
 
 import com.oliver.daedalon.item.DaedalonBlockPick;
 import com.oliver.daedalon.registry.ModBlocks;
+import java.util.HashMap;
+import net.minecraft.component.type.BlockStateComponent;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
@@ -26,13 +29,15 @@ public final class LanternPlacement {
     public static ActionResult use(ItemUsageContext original,BlockItem item) {
         ActionResult extended=tryExtend(original,item.getBlock());
         if(extended!=null) return extended;
-        // Vanilla reapplies BlockStateTag after getPlacementState. Old picked
+        // Vanilla reapplies the block state component after getPlacementState. Old picked
         // items must not override mounting selected by this new support click.
-        var tag=original.getStack().getSubNbt("BlockStateTag");
+        var tag=original.getStack().get(DataComponentTypes.BLOCK_STATE);
         if (tag != null && !DaedalonBlockPick.copied(original.getStack())) {
-            tag.remove("mount");
-            tag.remove("facing");
-            tag.remove("canopy");
+            var values = new HashMap<>(tag.properties());
+            values.remove("mount");
+            values.remove("facing");
+            values.remove("canopy");
+            original.getStack().set(DataComponentTypes.BLOCK_STATE, new BlockStateComponent(values));
         }
         ItemUsageContext previous=ORIGINAL_USE.get();ORIGINAL_USE.set(original);
         try { return item.place(new OriginalPlacement(original)); }

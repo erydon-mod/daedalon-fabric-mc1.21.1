@@ -10,7 +10,8 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.Waterloggable;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.Item;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.Fluid;
@@ -22,7 +23,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Properties;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.StringIdentifiable;
 import net.minecraft.text.Text;
@@ -78,8 +79,8 @@ public final class FountainBasinBlock extends Block implements Waterloggable, Bl
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, BlockView world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack, world, tooltip, context);
+    public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack, context, tooltip, type);
         tooltip.add(Text.translatable("tooltip.daedalon.fountain.raised_base").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("tooltip.daedalon.fountain.raised_base_water").formatted(Formatting.GRAY));
     }
@@ -113,7 +114,7 @@ public final class FountainBasinBlock extends Block implements Waterloggable, Bl
     }
 
     @Override
-    public ActionResult onUse(BlockState state,
+    public ItemActionResult onUseWithItem(net.minecraft.item.ItemStack usedStack, BlockState state,
                               World world,
                               BlockPos pos,
                               PlayerEntity player,
@@ -122,16 +123,16 @@ public final class FountainBasinBlock extends Block implements Waterloggable, Bl
         if (hand != Hand.MAIN_HAND
                 || !player.shouldCancelInteraction()
                 || !player.getStackInHand(hand).isEmpty()) {
-            return ActionResult.PASS;
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         FountainBasinBlockEntity basin = blockEntity(world, pos);
         if (basin == null || !basin.hasPlinth()) {
-            return ActionResult.PASS;
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!world.isClient) {
             basin.removeTopPlinthUse();
         }
-        return ActionResult.success(world.isClient);
+        return ItemActionResult.success(world.isClient);
     }
 
     @Override
@@ -153,7 +154,7 @@ public final class FountainBasinBlock extends Block implements Waterloggable, Bl
     }
 
     @Override
-    public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         BlockState filledState = state.with(WATERLOGGED, true);
         return !state.get(WATERLOGGED)
                 && fluid == Fluids.WATER

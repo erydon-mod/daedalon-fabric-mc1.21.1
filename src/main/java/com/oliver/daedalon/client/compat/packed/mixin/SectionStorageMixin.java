@@ -4,9 +4,8 @@ import com.oliver.daedalon.client.compat.packed.SectionTriangles;
 import com.oliver.daedalon.client.compat.packed.TriangleDraws;
 import com.oliver.daedalon.client.compat.packed.TriangleStorage;
 
-import me.jellysquid.mods.sodium.client.gl.arena.GlBufferSegment;
-import me.jellysquid.mods.sodium.client.gl.util.VertexRange;
-import me.jellysquid.mods.sodium.client.render.chunk.data.SectionRenderDataStorage;
+import net.caffeinemc.mods.sodium.client.gl.arena.GlBufferSegment;
+import net.caffeinemc.mods.sodium.client.render.chunk.data.SectionRenderDataStorage;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -37,13 +36,13 @@ abstract class SectionStorageMixin implements TriangleStorage {
         if (daedalon$occupied == 0) daedalon$sections = null;
     }
 
-    @Inject(method = "setMeshes", at = @At("RETURN"))
+    @Inject(method = "setVertexData", at = @At("RETURN"))
     private void daedalon$upload(
-            int slot, GlBufferSegment segment, VertexRange[] ranges, CallbackInfo ci) {
-        daedalon$set(slot, SectionTriangles.uploaded(ranges));
+            int slot, GlBufferSegment segment, int[] counts, CallbackInfo ci) {
+        daedalon$set(slot, SectionTriangles.uploaded(counts));
     }
 
-    @Inject(method = "removeMeshes", at = @At("HEAD"))
+    @Inject(method = "removeVertexData", at = @At("HEAD"))
     private void daedalon$invalidate(int slot, CallbackInfo ci) {
         daedalon$set(slot, null);
     }

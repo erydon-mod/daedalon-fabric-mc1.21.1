@@ -2,8 +2,8 @@ package com.oliver.daedalon.client.compat.packed.mixin;
 
 import com.oliver.daedalon.client.compat.packed.SectionTriangles;
 
-import me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildOutput;
-import me.jellysquid.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask;
+import net.caffeinemc.mods.sodium.client.render.chunk.compile.ChunkBuildOutput;
+import net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = ChunkBuilderMeshingTask.class, remap = false)
 abstract class ChunkBuildMixin {
     private static final String BUILD =
-            "execute(Lme/jellysquid/mods/sodium/client/render/chunk/compile/ChunkBuildContext;"
-                    + "Lme/jellysquid/mods/sodium/client/util/task/CancellationToken;)"
-                    + "Lme/jellysquid/mods/sodium/client/render/chunk/compile/ChunkBuildOutput;";
+            "execute(Lnet/caffeinemc/mods/sodium/client/render/chunk/compile/ChunkBuildContext;"
+                    + "Lnet/caffeinemc/mods/sodium/client/util/task/CancellationToken;)"
+                    + "Lnet/caffeinemc/mods/sodium/client/render/chunk/compile/ChunkBuildOutput;";
 
     @Inject(method = BUILD, at = @At("HEAD"))
     private void daedalon$begin(CallbackInfoReturnable<ChunkBuildOutput> cir) {

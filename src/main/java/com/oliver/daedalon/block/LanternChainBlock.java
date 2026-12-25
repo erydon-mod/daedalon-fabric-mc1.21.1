@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.world.WorldView;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
@@ -25,14 +26,14 @@ public final class LanternChainBlock extends Block {
     @Override public VoxelShape getCullingShape(BlockState state,BlockView world,BlockPos pos) { return VoxelShapes.empty(); }
     @Override public int getOpacity(BlockState state,BlockView world,BlockPos pos) { return 0; }
     @Override public boolean isTransparent(BlockState state,BlockView world,BlockPos pos) { return true; }
-    @Override public ItemStack getPickStack(BlockView world,BlockPos pos,BlockState state) {
+    @Override public ItemStack getPickStack(WorldView world,BlockPos pos,BlockState state) {
         BlockPos owner=LanternPlacement.resolveOwner(world,pos);
         return owner==null?ItemStack.EMPTY:world.getBlockState(owner).getBlock().getPickStack(world,owner,world.getBlockState(owner));
     }
-    @Override public void onBreak(World world,BlockPos pos,BlockState state,PlayerEntity player) {
+    @Override public BlockState onBreak(World world,BlockPos pos,BlockState state,PlayerEntity player) {
         BlockPos owner=LanternPlacement.resolveOwner(world,pos);
         if (!world.isClient && owner!=null) world.breakBlock(owner,!player.isCreative(),player);
-        super.onBreak(world,pos,state,player);
+        return super.onBreak(world,pos,state,player);
     }
     @Override public void onStateReplaced(BlockState state,World world,BlockPos pos,BlockState next,boolean moved) {
         if (!world.isClient && !(next.getBlock() instanceof LanternChainBlock)) {

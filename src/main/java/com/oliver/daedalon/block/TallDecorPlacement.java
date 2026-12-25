@@ -101,7 +101,6 @@ public final class TallDecorPlacement {
     public static boolean hasVisibleRemoteSurface(net.minecraft.server.network.ServerPlayerEntity player,Vec3d eye,
                                                   Vec3d centre,Vec3d hit) {
         double centreDistance=eye.squaredDistanceTo(centre);
-        if (centreDistance<=net.minecraft.server.network.ServerPlayNetworkHandler.MAX_BREAK_SQUARED_DISTANCE) return false;
         var world=player.getServerWorld();
         var pos=BlockPos.ofFloored(centre);
         var state=world.getBlockState(pos);
@@ -119,7 +118,7 @@ public final class TallDecorPlacement {
      */
     public static double serverBreakingDistanceSquared(BlockView world,
                                                        Vec3d eye,
-                                                       Vec3d registeredBlockCenter) {
+                                                       Vec3d registeredBlockCenter, double reach) {
         double vanillaDistance = eye.squaredDistanceTo(registeredBlockCenter);
         BlockPos registeredPos = BlockPos.ofFloored(registeredBlockCenter);
         BlockState state = world.getBlockState(registeredPos);
@@ -128,10 +127,10 @@ public final class TallDecorPlacement {
         }
 
         VoxelShape outline = state.getOutlineShape(world, registeredPos, ShapeContext.absent());
-        if (vanillaDistance>net.minecraft.server.network.ServerPlayNetworkHandler.MAX_BREAK_SQUARED_DISTANCE
+        if (vanillaDistance >= reach * reach
                 && DecorAssemblyShapes.isAssembly(state)) {
             var bounds=DecorAssemblyShapes.bounds(world,registeredPos,state);
-            if (!bounds.offset(registeredPos).expand(Math.sqrt(net.minecraft.server.network.ServerPlayNetworkHandler.MAX_BREAK_SQUARED_DISTANCE)).contains(eye))
+            if (!bounds.offset(registeredPos).expand(reach).contains(eye))
                 return vanillaDistance;
             double shortest=vanillaDistance;
             for (int y=(int)Math.floor(bounds.minY);y<(int)Math.ceil(bounds.maxY);y++)

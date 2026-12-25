@@ -20,7 +20,6 @@ import net.minecraft.client.render.model.json.ModelOverrideList;
 import net.minecraft.client.render.model.json.ModelTransformation;
 import net.minecraft.client.texture.Sprite;
 import net.minecraft.client.util.SpriteIdentifier;
-import net.minecraft.client.util.ModelIdentifier;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
@@ -36,22 +35,21 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class GlauxModelLoadingPlugin {
-    private static final Identifier DISPLAY=new Identifier("daedalon","block/mesh/glaux_display");
-    private static final Identifier UPPER_BODY = new Identifier("daedalon", "block/glaux/glaux_body_upper");
+    private static final Identifier DISPLAY=Identifier.of("daedalon","block/mesh/glaux_display");
+    private static final Identifier UPPER_BODY = Identifier.of("daedalon", "block/glaux/glaux_body_upper");
     private GlauxModelLoadingPlugin() { }
     public static void register() {
         PreparableModelLoadingPlugin.register((manager,executor)->CompletableFuture.supplyAsync(()->{try{return GlauxObjBridge.prepare(manager);}catch(Exception e){throw new CompletionException(e);}},executor),(prepared,context)->{
             context.resolveModel().register(request->{String path=request.id().getPath();if(!request.id().getNamespace().equals("daedalon"))return null;
-                if(path.equals("glaux")&&(!(request.id() instanceof ModelIdentifier id)||!id.getVariant().equals("inventory")))return null;
-                String kind=switch(path){case "block/glaux/glaux_body_lower"->"body_lower";case "block/glaux/glaux_body_upper"->"body_upper";case "item/glaux","glaux"->"item";default->null;};
-                return kind==null?null:new Model(prepared,kind);
+                String kind=switch(path){case "block/glaux/glaux_body_lower"->"body_lower";case "block/glaux/glaux_body_upper"->"body_upper";case "item/glaux"->"item";default->null;};
+                return kind==null?null:new Model(prepared,kind,request.id());
             });
         });
     }
-    private record Model(GlauxObjBridge.Prepared prepared,String kind) implements UnbakedModel {
+    private record Model(GlauxObjBridge.Prepared prepared,String kind,Identifier modelId) implements UnbakedModel {
         @Override public Collection<Identifier> getModelDependencies(){return kind.equals("body_lower") ? List.of(DISPLAY, UPPER_BODY) : List.of(DISPLAY);}
         @Override public void setParents(Function<Identifier,UnbakedModel> loader) { }
-        @Override public BakedModel bake(Baker baker,Function<SpriteIdentifier,Sprite> getter,ModelBakeSettings settings,Identifier modelId) {
+        @Override public BakedModel bake(Baker baker,Function<SpriteIdentifier,Sprite> getter,ModelBakeSettings settings) {
             BakedModel metadata=baker.bake(DISPLAY,settings);
             GlauxHeadMeshes.current=prepared.heads(getter);
             BakedModel baked=prepared.staticModel(kind,metadata,getter,modelId);

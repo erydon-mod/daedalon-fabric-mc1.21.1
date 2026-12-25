@@ -59,7 +59,7 @@ public final class FinialRebuildClientChecks {
         require(styles.size() == 5, "Expected the five existing finial styles");
         int cases = 0;
         for (String finish : FINISHES) for (var style : styles) {
-            Identifier id = new Identifier(Daedalon.MOD_ID, finish + "_" + style.idSuffix());
+            Identifier id = Identifier.of(Daedalon.MOD_ID, finish + "_" + style.idSuffix());
             var block = Registries.BLOCK.get(id);
             require(block instanceof FinialBlock, "Missing finial: " + id);
             for (var size : TwoSizeDecorBlock.Size.values()) {
@@ -104,7 +104,7 @@ public final class FinialRebuildClientChecks {
             List<BufferedImage> images = new ArrayList<>();
             for (String finish : FINISHES) for (var style : styles) {
                 String name = finish + "_" + style.idSuffix();
-                var item = Registries.ITEM.get(new Identifier(Daedalon.MOD_ID, name));
+                var item = Registries.ITEM.get(Identifier.of(Daedalon.MOD_ID, name));
                 var resolved = ObjMeshBakedModel.unwrapAttachedModel(client.getItemRenderer()
                         .getModel(item.getDefaultStack(), null, null, 0));
                 require(resolved instanceof ObjMeshBakedModel, "Missing finial inventory OBJ: " + name);

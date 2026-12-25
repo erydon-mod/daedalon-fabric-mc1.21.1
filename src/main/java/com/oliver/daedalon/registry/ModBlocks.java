@@ -688,7 +688,7 @@ public final class ModBlocks {
     }
 
     static Identifier id(String path) {
-        return new Identifier(MOD_ID, path);
+        return Identifier.of(MOD_ID, path);
     }
 
     static Block registerBlock(String path, Block block) {

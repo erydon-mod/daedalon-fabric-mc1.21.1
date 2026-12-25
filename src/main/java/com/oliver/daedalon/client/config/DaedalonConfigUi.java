@@ -27,12 +27,12 @@ final class DaedalonConfigUi {
     private static final Identifier CONTROL = texture("portorium_control_background.png");
     private static final Identifier FRAME = texture("portorium_control_frame.png");
     private static final Identifier SCROLLBAR_HANDLE = texture("slider_handle_slim.png");
-    private static final Identifier CINZEL = new Identifier("daedalon", "cinzel");
+    private static final Identifier CINZEL = Identifier.of("daedalon", "cinzel");
 
     private DaedalonConfigUi() { }
 
     private static Identifier texture(String filename) {
-        return new Identifier("daedalon", "textures/gui/" + filename);
+        return Identifier.of("daedalon", "textures/gui/" + filename);
     }
 
     static int lineHeight(TextRenderer renderer) { return renderer.fontHeight + 3; }
@@ -213,7 +213,7 @@ final class DaedalonConfigUi {
             return fitted;
         }
 
-        @Override protected void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
+        @Override protected void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
             TextRenderer renderer = MinecraftClient.getInstance().textRenderer;
             boolean highlighted = isMouseOver(mouseX, mouseY) || isFocused();
             boolean pressed = active && Util.getMeasuringTimeMs() < pressedUntil;

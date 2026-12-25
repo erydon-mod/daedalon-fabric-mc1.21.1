@@ -5,7 +5,7 @@ import com.oliver.daedalon.item.DecorBlockItem;
 import com.oliver.daedalon.item.LouterionBasinItem;
 import com.oliver.daedalon.item.OlympianGodItem;
 import net.minecraft.block.Block;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -14,7 +14,6 @@ import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.World;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -28,10 +27,10 @@ public final class ModItems {
 
     public static final Item EMBLEM = Registry.register(
             Registries.ITEM,
-            new Identifier(ModBlocks.MOD_ID, "emblem"),
+            Identifier.of(ModBlocks.MOD_ID, "emblem"),
             new Item(new Item.Settings()) {
                 @Override
-                public void appendTooltip(ItemStack stack, World world, List<Text> tooltip, TooltipContext context) {
+                public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType type) {
                     tooltip.add(Text.translatable("tooltip.daedalon.emblem").formatted(Formatting.GRAY));
                 }
             }
@@ -85,7 +84,7 @@ public final class ModItems {
     }
 
     private static void registerOlympianGod(String materialPrefix) {
-        Identifier id = new Identifier(ModBlocks.MOD_ID, materialPrefix + "_" + OlympianGodItem.ID_SUFFIX);
+        Identifier id = Identifier.of(ModBlocks.MOD_ID, materialPrefix + "_" + OlympianGodItem.ID_SUFFIX);
         Item item = Registry.register(Registries.ITEM, id, new OlympianGodItem(new Item.Settings(), materialPrefix));
         OLYMPIAN_GOD_ITEMS.add(item);
         CATALOGUE_ITEMS.add(item);

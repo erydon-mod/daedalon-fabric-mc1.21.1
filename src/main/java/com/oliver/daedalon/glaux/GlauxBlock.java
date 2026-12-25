@@ -16,7 +16,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.Properties;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Hand;
@@ -33,6 +33,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** The lower cell owns this two-metre ornament. A free upper cell holds its second half. */
 public final class GlauxBlock extends TallPlantBlock implements BlockEntityProvider {
+    private static final com.mojang.serialization.MapCodec<GlauxBlock> CODEC = createCodec(GlauxBlock::new);
+    @Override public com.mojang.serialization.MapCodec<GlauxBlock> getCodec() { return CODEC; }
     public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public GlauxBlock(Settings settings) {
         super(settings);
@@ -64,7 +66,7 @@ public final class GlauxBlock extends TallPlantBlock implements BlockEntityProvi
         }
         return super.canReplace(state, context);
     }
-    @Override public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    @Override public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (!world.isClient && !player.isCreative() && state.get(HALF) == DoubleBlockHalf.UPPER) {
             BlockPos owner = pos.down();
             BlockState lower = world.getBlockState(owner);
@@ -72,7 +74,7 @@ public final class GlauxBlock extends TallPlantBlock implements BlockEntityProvi
                 world.breakBlock(owner, true, player);
             }
         }
-        super.onBreak(world, pos, state, player);
+        return super.onBreak(world, pos, state, player);
     }
     @Override public BlockState getStateForNeighborUpdate(BlockState state,Direction direction,BlockState neighborState,WorldAccess world,BlockPos pos,BlockPos neighborPos) {
         boolean paired=state.get(HALF)==DoubleBlockHalf.LOWER?direction==Direction.UP:direction==Direction.DOWN;
@@ -84,10 +86,10 @@ public final class GlauxBlock extends TallPlantBlock implements BlockEntityProvi
     @Override public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
         return state.get(HALF) == DoubleBlockHalf.LOWER ? new GlauxBlockEntity(pos, state) : null;
     }
-    @Override public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
+    @Override public ItemActionResult onUseWithItem(net.minecraft.item.ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (player.isSneaking() || player.getMainHandStack().isOf(net.minecraft.item.Items.DEBUG_STICK)
-                || player.getOffHandStack().isOf(net.minecraft.item.Items.DEBUG_STICK)) return ActionResult.PASS;
-        return ActionResult.SUCCESS;
+                || player.getOffHandStack().isOf(net.minecraft.item.Items.DEBUG_STICK)) return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return ItemActionResult.SUCCESS;
     }
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.MODEL; }
     @Override public BlockState rotate(BlockState state, BlockRotation rotation) { return state.with(FACING, rotation.rotate(state.get(FACING))); }

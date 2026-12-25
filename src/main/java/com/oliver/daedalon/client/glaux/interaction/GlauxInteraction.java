@@ -91,7 +91,7 @@ public final class GlauxInteraction {
         GlauxVisuals.setReducedMotion(instance.config.reducedMotion);
         instance.context.registerReload();
         ClientTickEvents.START_CLIENT_TICK.register(ignored -> instance.tick());
-        HudRenderCallback.EVENT.register((draw, delta) -> instance.render(draw, delta));
+        HudRenderCallback.EVENT.register((draw, delta) -> instance.render(draw, delta.getTickDelta(false)));
         WorldRenderEvents.BLOCK_OUTLINE.register((render, outline) -> {
             Long active = instance.focus.active();
             return !instance.input.focused() || active == null || instance.client.world == null

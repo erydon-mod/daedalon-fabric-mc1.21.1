@@ -1,11 +1,12 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.world.WorldView;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.BlockMirror;
 import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Hand;
@@ -133,28 +134,28 @@ public final class CapitalPartBlock extends Block {
         return state;
     }
 
-    @Override public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
+    @Override public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
         BlockPos anchorPos=resolveAnchorPos(world,pos,state);
         BlockState anchor=anchorPos==null ? null : world.getBlockState(anchorPos);
         return anchor!=null && anchor.getBlock() instanceof CapitalBlock ? anchor.getBlock().asItem().getDefaultStack() : ItemStack.EMPTY;
     }
 
-    @Override public ActionResult onUse(BlockState state, World world, BlockPos pos,
+    @Override public ItemActionResult onUseWithItem(net.minecraft.item.ItemStack usedStack, BlockState state, World world, BlockPos pos,
                                         PlayerEntity player, Hand hand, BlockHitResult hit) {
         BlockPos anchor = resolveAnchorPos(world, pos, state);
-        if (anchor==null) return ActionResult.PASS;
+        if (anchor==null) return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!world.isClient) repairOffsets(world,anchor);
         BlockState anchorState = world.getBlockState(anchor);
         return anchorState.getBlock() instanceof CapitalBlock capital
                 && anchorState.get(CapitalBlock.SIZE) == CapitalBlock.Size.DOUBLE
-                ? capital.onUse(anchorState, world, anchor, player, hand, hit.withBlockPos(anchor))
-                : ActionResult.PASS;
+                ? capital.onUseWithItem(usedStack, anchorState, world, anchor, player, hand, hit.withBlockPos(anchor))
+                : ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    @Override public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    @Override public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (!world.isClient) {
             BlockPos anchor = resolveAnchorPos(world, pos, state);
-            if (anchor==null) { super.onBreak(world,pos,state,player); return; }
+            if (anchor==null) { return super.onBreak(world,pos,state,player); }
             repairOffsets(world,anchor);
             BlockState anchorState = world.getBlockState(anchor);
             if (anchorState.getBlock() instanceof CapitalBlock
@@ -162,6 +163,6 @@ public final class CapitalPartBlock extends Block {
                 world.breakBlock(anchor, !player.isCreative(), player);
             }
         }
-        super.onBreak(world, pos, state, player);
+        return super.onBreak(world, pos, state, player);
     }
 }

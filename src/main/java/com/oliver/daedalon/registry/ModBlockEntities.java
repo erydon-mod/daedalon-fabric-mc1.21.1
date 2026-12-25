@@ -24,7 +24,7 @@ public final class ModBlockEntities {
                 .toArray(Block[]::new);
         fountainBasin = Registry.register(
                 Registries.BLOCK_ENTITY_TYPE,
-                new Identifier(Daedalon.MOD_ID, "fountain_basin"),
+                Identifier.of(Daedalon.MOD_ID, "fountain_basin"),
                 BlockEntityType.Builder.create(
                         FountainBasinBlockEntity::new,
                         basinBlocks

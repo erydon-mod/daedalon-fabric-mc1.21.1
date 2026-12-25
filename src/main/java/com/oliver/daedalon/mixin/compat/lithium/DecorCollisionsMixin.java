@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Pseudo
-@Mixin(targets="me.jellysquid.mods.lithium.common.entity.LithiumEntityCollisions",remap=false)
+@Mixin(targets="net.caffeinemc.mods.lithium.common.entity.LithiumEntityCollisions",remap=false)
 abstract class DecorCollisionsMixin {
     @ModifyReturnValue(method="getBlockCollisions",at=@At("RETURN"),remap=false)
     private static List<VoxelShape> daedalon$movement(List<VoxelShape> original,World world,Entity entity,Box box) {

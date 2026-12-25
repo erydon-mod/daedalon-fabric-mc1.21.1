@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
@@ -71,11 +72,11 @@ public final class SizedDecorBlock extends Block {
 
     @Override public BlockState getPlacementState(ItemPlacementContext context) {
         BlockState candidate = getDefaultState().with(FACING, context.getHorizontalPlayerFacing());
-        var properties = context.getStack().getSubNbt("BlockStateTag");
+        var properties = context.getStack().get(DataComponentTypes.BLOCK_STATE);
         if (properties != null) {
-            candidate = candidate.with(SIZE, SIZE.parse(properties.getString("size")).orElse(Size.MEDIUM))
-                    .with(OFFSET, OFFSET.parse(properties.getString("offset")).orElse(false))
-                    .with(FACING, FACING.parse(properties.getString("facing")).orElse(candidate.get(FACING)));
+            candidate = candidate.with(SIZE, java.util.Optional.ofNullable(properties.getValue(SIZE)).orElse(Size.MEDIUM))
+                    .with(OFFSET, java.util.Optional.ofNullable(properties.getValue(OFFSET)).orElse(false))
+                    .with(FACING, java.util.Optional.ofNullable(properties.getValue(FACING)).orElse(candidate.get(FACING)));
         }
         return canChangeSize(context.getWorld(), context.getBlockPos(), candidate) ? candidate : null;
     }

@@ -1,27 +1,29 @@
 package com.oliver.daedalon.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.oliver.daedalon.client.search.DaedalonSearchVocabulary;
-import net.minecraft.client.item.TooltipContext;
-import net.minecraft.item.BlockItem;
+import com.oliver.daedalon.item.DecorBlockItem;
+import net.minecraft.client.search.SearchManager;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.text.Text;
-import net.minecraft.world.World;
-import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.List;
+import java.util.stream.Stream;
 
-/** Give recognized item-only selectors the same Creative aliases as decorations. */
-@Mixin(Item.class)
+/** Registry-backed tooltip contexts are shared by Creative search and ordinary player tooltips in 1.21. */
+@Mixin(SearchManager.class)
 abstract class ItemSearchMixin {
-    @Inject(method = "appendTooltip", at = @At("RETURN"))
-    private void daedalon$appendItemCreativeTerms(ItemStack stack, @Nullable World world, List<Text> tooltip,
-                                                 TooltipContext context, CallbackInfo callback) {
-        if (world != null || !context.isCreative() || stack.getItem() instanceof BlockItem) return;
-        for (String term : DaedalonSearchVocabulary.terms(stack)) tooltip.add(Text.literal(term));
+    @ModifyReturnValue(method = "method_60365", at = @At("RETURN"))
+    private static Stream<Text> daedalon$creativeSearch(Stream<Text> original, Item.TooltipContext context,
+                                                       TooltipType type, ItemStack stack) {
+        if (!type.isCreative()) return original;
+        if (stack.getItem() instanceof DecorBlockItem decoration) {
+            original = original.filter(line -> !decoration.isPlacementHint(line));
+        }
+        var terms = DaedalonSearchVocabulary.terms(stack);
+        return terms.isEmpty() ? original : Stream.concat(original, terms.stream().map(Text::literal));
     }
 }

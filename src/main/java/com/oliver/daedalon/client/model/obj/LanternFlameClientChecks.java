@@ -53,7 +53,7 @@ public final class LanternFlameClientChecks {
         int finishIndex=0;
         for(String finish:List.of("aganite","bronze","silver")) {
             for(var style:LanternBlock.Style.values()) {
-                var block=Registries.BLOCK.get(new Identifier("daedalon",finish+"_"+style.id()+"_lantern"));
+                var block=Registries.BLOCK.get(Identifier.of("daedalon",finish+"_"+style.id()+"_lantern"));
                 require(block instanceof LanternBlock,"Missing lantern finish/design: "+finish+"/"+style);
                 for(var mount:LanternBlock.Mount.values()) for(var size:LanternBlock.Size.values()) {
                     BlockState base=block.getDefaultState().with(LanternBlock.MOUNT,mount).with(LanternBlock.SIZE,size);

@@ -50,7 +50,7 @@ final class LanternItemRenderClientChecks {
         BakedModel cachedWrapped = null;
         for (String finish : List.of("aganite", "bronze", "silver")) {
             for (var style : LanternBlock.Style.values()) {
-                var item = Registries.ITEM.get(new Identifier(Daedalon.MOD_ID,
+                var item = Registries.ITEM.get(Identifier.of(Daedalon.MOD_ID,
                         finish + "_" + style.id() + "_lantern"));
                 ItemStack stack = item.getDefaultStack();
                 BakedModel loaded = client.getItemRenderer().getModel(stack, null, null, 0);
@@ -178,7 +178,7 @@ final class LanternItemRenderClientChecks {
                 });
         int cases = 0;
         for (var style : FriezeBlock.Style.values()) {
-            var block = Registries.BLOCK.get(new Identifier(Daedalon.MOD_ID,
+            var block = Registries.BLOCK.get(Identifier.of(Daedalon.MOD_ID,
                     "striatus_aged_" + style.id() + "_frieze"));
             require(block instanceof FriezeBlock, "Missing actual aged frieze family: " + style);
             for (Direction facing : Direction.Type.HORIZONTAL) {
@@ -269,17 +269,15 @@ final class LanternItemRenderClientChecks {
     private static final class VertexCounter implements VertexConsumer, VertexConsumerProvider {
         int vertices;
         @Override public VertexConsumer getBuffer(RenderLayer layer) { return this; }
-        @Override public VertexConsumer vertex(double x, double y, double z) { return this; }
+        @Override public VertexConsumer vertex(float x, float y, float z) {
+            if (++vertices > 8) throw new AssertionError("A wrapped inventory item emitted full OBJ geometry");
+            return this;
+        }
         @Override public VertexConsumer color(int r, int g, int b, int a) { return this; }
         @Override public VertexConsumer texture(float u, float v) { return this; }
         @Override public VertexConsumer overlay(int u, int v) { return this; }
         @Override public VertexConsumer light(int u, int v) { return this; }
         @Override public VertexConsumer normal(float x, float y, float z) { return this; }
-        @Override public void next() {
-            if (++vertices > 8) throw new AssertionError("A wrapped inventory item emitted full OBJ geometry");
-        }
-        @Override public void fixedColor(int r, int g, int b, int a) { }
-        @Override public void unfixColor() { }
     }
 
     private static final class MeshCapture {

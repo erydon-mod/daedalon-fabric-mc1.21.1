@@ -335,7 +335,7 @@ final class ObjMeshParser {
         if (path.endsWith(".png")) {
             path = path.substring(0, path.length() - ".png".length());
         }
-        return new Identifier(resolved.getNamespace(), path);
+        return Identifier.of(resolved.getNamespace(), path);
     }
 
     private static Identifier resolveRelativeResource(Identifier base,
@@ -353,7 +353,7 @@ final class ObjMeshParser {
         Deque<String> parts = new ArrayDeque<>();
         appendPath(parts, parent, errorResource, lineNumber);
         appendPath(parts, reference, errorResource, lineNumber);
-        return new Identifier(base.getNamespace(), String.join("/", parts));
+        return Identifier.of(base.getNamespace(), String.join("/", parts));
     }
 
     private static void appendPath(Deque<String> parts,

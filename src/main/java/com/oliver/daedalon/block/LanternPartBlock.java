@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.world.WorldView;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
@@ -52,13 +53,13 @@ public final class LanternPartBlock extends Block {
     @Override public BlockRenderType getRenderType(BlockState state) { return BlockRenderType.INVISIBLE; }
     @Override public int getOpacity(BlockState state,BlockView world,BlockPos pos) { return 0; }
     @Override public boolean isTransparent(BlockState state,BlockView world,BlockPos pos) { return true; }
-    @Override public ItemStack getPickStack(BlockView world,BlockPos pos,BlockState state) {
+    @Override public ItemStack getPickStack(WorldView world,BlockPos pos,BlockState state) {
         BlockPos anchor=resolveAnchorPos(world,pos,state);
         return anchor==null?ItemStack.EMPTY:world.getBlockState(anchor).getBlock().getPickStack(world,anchor,world.getBlockState(anchor));
     }
-    @Override public void onBreak(World world,BlockPos pos,BlockState state,PlayerEntity player) {
+    @Override public BlockState onBreak(World world,BlockPos pos,BlockState state,PlayerEntity player) {
         BlockPos anchor=resolveAnchorPos(world,pos,state);
         if (!world.isClient && anchor!=null) world.breakBlock(anchor,!player.isCreative(),player);
-        super.onBreak(world,pos,state,player);
+        return super.onBreak(world,pos,state,player);
     }
 }

@@ -15,7 +15,7 @@ import net.minecraft.util.Identifier;
 public final class DaedalonJeiPlugin implements IModPlugin {
     @Override
     public Identifier getPluginUid() {
-        return new Identifier("daedalon", "jei");
+        return Identifier.of("daedalon", "jei");
     }
 
     @Override

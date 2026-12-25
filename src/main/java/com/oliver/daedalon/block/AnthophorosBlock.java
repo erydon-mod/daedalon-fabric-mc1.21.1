@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Waterloggable;
@@ -14,7 +15,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.EnumProperty;
-import net.minecraft.util.ActionResult;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.StringIdentifiable;
 import net.minecraft.util.hit.BlockHitResult;
@@ -45,14 +46,14 @@ public final class AnthophorosBlock extends BenchBlock implements Waterloggable 
     }
 
     @Override
-    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player,
+    public ItemActionResult onUseWithItem(net.minecraft.item.ItemStack usedStack, BlockState state, World world, BlockPos pos, PlayerEntity player,
                               Hand hand, BlockHitResult hit) {
         ItemStack held = player.getStackInHand(hand);
         Contents contents = state.get(CONTENTS);
         boolean addingEarth = contents.canFillWith(Contents.EARTH)
                 && (held.isOf(Items.DIRT) || held.isOf(Items.COARSE_DIRT) || held.isOf(Items.ROOTED_DIRT));
         boolean removingEarth = contents == Contents.EARTH && held.getItem() instanceof ShovelItem;
-        if (!addingEarth && !removingEarth) return ActionResult.PASS;
+        if (!addingEarth && !removingEarth) return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!world.isClient && world.setBlockState(pos,
                 state.with(CONTENTS, addingEarth ? Contents.EARTH : Contents.EMPTY), Block.NOTIFY_ALL)) {
             if (!player.getAbilities().creativeMode) {
@@ -60,31 +61,31 @@ public final class AnthophorosBlock extends BenchBlock implements Waterloggable 
                     held.decrement(1);
                 } else {
                     Block.dropStack(world, pos, new ItemStack(Items.DIRT));
-                    held.damage(1, player, user -> user.sendToolBreakStatus(hand));
+                    held.damage(1, player, LivingEntity.getSlotForHand(hand));
                 }
             }
             world.playSound(null, pos, addingEarth ? SoundEvents.BLOCK_GRAVEL_PLACE : SoundEvents.BLOCK_GRAVEL_BREAK,
                     SoundCategory.BLOCKS, 1.0F, 1.0F);
             world.emitGameEvent(player, GameEvent.BLOCK_CHANGE, pos);
         }
-        return ActionResult.success(world.isClient);
+        return ItemActionResult.success(world.isClient);
     }
 
     @Override
-    public boolean canFillWithFluid(BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canFillWithFluid(PlayerEntity player, BlockView world, BlockPos pos, BlockState state, Fluid fluid) {
         return state.get(CONTENTS).canFillWith(Contents.WATER) && fluid == Fluids.WATER;
     }
 
     @Override
     public boolean tryFillWithFluid(WorldAccess world, BlockPos pos, BlockState state, FluidState fluidState) {
-        if (!canFillWithFluid(world, pos, state, fluidState.getFluid())) return false;
+        if (!canFillWithFluid(null, world, pos, state, fluidState.getFluid())) return false;
         // Like the fountain, this is contained water: do not expose an ordinary
         // FluidState or schedule water ticks that would spill through the shell.
         return world.isClient() || world.setBlockState(pos, state.with(CONTENTS, Contents.WATER), Block.NOTIFY_ALL);
     }
 
     @Override
-    public ItemStack tryDrainFluid(WorldAccess world, BlockPos pos, BlockState state) {
+    public ItemStack tryDrainFluid(PlayerEntity player, WorldAccess world, BlockPos pos, BlockState state) {
         if (state.get(CONTENTS) != Contents.WATER) return ItemStack.EMPTY;
         if (!world.isClient() && !world.setBlockState(pos, state.with(CONTENTS, Contents.EMPTY), Block.NOTIFY_ALL)) {
             return ItemStack.EMPTY;

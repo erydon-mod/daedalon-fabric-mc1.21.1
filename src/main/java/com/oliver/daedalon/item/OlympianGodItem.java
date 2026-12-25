@@ -1,13 +1,14 @@
 package com.oliver.daedalon.item;
 
 import com.oliver.daedalon.block.StatueBlock;
+import net.minecraft.component.type.NbtComponent;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.block.Block;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
@@ -16,7 +17,6 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
 
 import java.util.IdentityHashMap;
@@ -36,7 +36,7 @@ public final class OlympianGodItem extends Item {
         super(settings);
         statues = new BlockItem[OlympianGodCycle.SUBJECTS.size()];
         for (int i = 0; i < statues.length; i++) {
-            Identifier id = new Identifier("daedalon", materialPrefix + "_"
+            Identifier id = Identifier.of("daedalon", materialPrefix + "_"
                     + OlympianGodCycle.SUBJECTS.get(i) + "_statue");
             if (!(Registries.ITEM.get(id) instanceof BlockItem item)
                     || !(item.getBlock() instanceof StatueBlock)) {
@@ -57,8 +57,8 @@ public final class OlympianGodItem extends Item {
     }
 
     public static int nextIndex(ItemStack stack) {
-        NbtCompound nbt = stack.getNbt();
-        return OlympianGodCycle.index(nbt == null ? 0 : nbt.getInt(NEXT_OLYMPIAN_NBT));
+        var data = stack.get(DataComponentTypes.CUSTOM_DATA);
+        return OlympianGodCycle.index(data == null ? 0 : data.copyNbt().getInt(NEXT_OLYMPIAN_NBT));
     }
 
     @Override
@@ -93,15 +93,16 @@ public final class OlympianGodItem extends Item {
         ItemStack placementStack = target.getDefaultStack();
         // Only ordinary statue state belongs to the placed model. The selector's
         // cursor, custom name and any unrelated item data remain on the selector.
-        NbtCompound stateTag = selector.getSubNbt(BlockItem.BLOCK_STATE_TAG_KEY);
-        if (stateTag != null) placementStack.setSubNbt(BlockItem.BLOCK_STATE_TAG_KEY, stateTag.copy());
+        var stateTag = selector.get(DataComponentTypes.BLOCK_STATE);
+        if (stateTag != null) placementStack.set(DataComponentTypes.BLOCK_STATE, stateTag);
 
         ActionResult result = target.useOnBlock(new StatueUsageContext(context, placementStack));
         if (result.isAccepted() && !context.getWorld().isClient) {
             var player = context.getPlayer();
             if (player == null || !player.getAbilities().creativeMode) selector.decrement(1);
             if (!selector.isEmpty()) {
-                selector.getOrCreateNbt().putInt(NEXT_OLYMPIAN_NBT, OlympianGodCycle.next(index));
+                NbtComponent.set(DataComponentTypes.CUSTOM_DATA, selector,
+                        tag -> tag.putInt(NEXT_OLYMPIAN_NBT, OlympianGodCycle.next(index)));
             }
             if (player != null) player.getInventory().markDirty();
             // Creative keeps the stack count, so explicitly publish its changed
@@ -114,8 +115,8 @@ public final class OlympianGodItem extends Item {
     }
 
     @Override
-    public void appendTooltip(ItemStack stack, World world, List<Text> tooltip, TooltipContext context) {
-        super.appendTooltip(stack, world, tooltip, context);
+    public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack, context, tooltip, type);
         tooltip.add(Text.translatable("tooltip.daedalon.olympian_god.cycle").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("tooltip.daedalon.olympian_god.swap").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("tooltip.daedalon.olympian_god.next", nextStatueItem(stack).getName())

@@ -29,7 +29,7 @@ import java.util.Set;
 
 /** Observations only: loaded on this client does not imply server/public support. */
 final class GlauxContextSampler {
-    private static final Identifier MARKER = new Identifier("erydon", "erydon_collection_pack.json");
+    private static final Identifier MARKER = Identifier.of("erydon", "erydon_collection_pack.json");
     private final Map<String,String> mods;
     private final String minecraft;
     private volatile List<GlauxDialogueService.Pack> packs = List.of();
@@ -45,7 +45,7 @@ final class GlauxContextSampler {
 
     void registerReload() {
         ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
-            @Override public Identifier getFabricId() { return new Identifier("daedalon", "glaux_context"); }
+            @Override public Identifier getFabricId() { return Identifier.of("daedalon", "glaux_context"); }
             @Override public void reload(ResourceManager manager) {
                 MinecraftClient.getInstance().execute(() -> {
                     scanPacks(MinecraftClient.getInstance());
@@ -58,7 +58,7 @@ final class GlauxContextSampler {
     void scanPacks(MinecraftClient client) {
         if (client.getResourcePackManager() == null) { packsKnown = false; return; }
         List<GlauxDialogueService.Pack> observed = new ArrayList<>();
-        Set<String> enabled = Set.copyOf(client.getResourcePackManager().getEnabledNames());
+        Set<String> enabled = Set.copyOf(client.getResourcePackManager().getEnabledIds());
         boolean complete = true;
         int expected = FamilyReleaseCompatibility.currentGeneration("daedalon");
         for (ResourcePackProfile profile : client.getResourcePackManager().getProfiles()) {
@@ -82,7 +82,7 @@ final class GlauxContextSampler {
                     Boolean compatible = marker.has("family_asset_generation") && marker.has("family_compatibility_generation")
                             ? marker.get("family_asset_generation").getAsInt() == expected
                             && marker.get("family_compatibility_generation").getAsInt() == expected : null;
-                    observed.add(new GlauxDialogueService.Pack(resolution, true, enabled.contains(profile.getName()), compatible));
+                    observed.add(new GlauxDialogueService.Pack(resolution, true, enabled.contains(profile.getId()), compatible));
                 }
             } catch (Exception ignored) { complete = false; }
         }

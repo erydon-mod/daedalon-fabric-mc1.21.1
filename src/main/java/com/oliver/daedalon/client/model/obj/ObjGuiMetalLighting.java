@@ -5,8 +5,8 @@ import net.minecraft.util.Identifier;
 /** Fixed studio reflections, prepared once with the shared icon projection. */
 final class ObjGuiMetalLighting {
     private static final float RADIANCE_RANGE = 4.0F;
-    private static final Identifier BRONZE = new Identifier("daedalon", "block/bronze");
-    private static final Identifier SILVER = new Identifier("daedalon", "block/silver");
+    private static final Identifier BRONZE = Identifier.of("daedalon", "block/bronze");
+    private static final Identifier SILVER = Identifier.of("daedalon", "block/silver");
 
     private ObjGuiMetalLighting() { }
 

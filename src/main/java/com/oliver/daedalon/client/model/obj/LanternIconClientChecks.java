@@ -39,7 +39,7 @@ final class LanternIconClientChecks {
             for (String finish : List.of("aganite", "bronze", "silver")) {
                 for (var style : LanternBlock.Style.values()) {
                     String name = finish + "_" + style.id() + "_lantern";
-                    var item = Registries.ITEM.get(new Identifier(Daedalon.MOD_ID, name));
+                    var item = Registries.ITEM.get(Identifier.of(Daedalon.MOD_ID, name));
                     var resolved = ObjMeshBakedModel.unwrapAttachedModel(client.getItemRenderer()
                             .getModel(item.getDefaultStack(), null, null, 0));
                     require(resolved instanceof ObjMeshBakedModel, "Missing OBJ inventory model: " + name);
@@ -47,7 +47,7 @@ final class LanternIconClientChecks {
                     var template = model.guiIconTemplate();
                     require(template != null, "Missing full-lantern icon template: " + name);
                     var textures = model.materialTextureIds();
-                    int bronze = textures.lastIndexOf(new Identifier(Daedalon.MOD_ID, "block/bronze"));
+                    int bronze = textures.lastIndexOf(Identifier.of(Daedalon.MOD_ID, "block/bronze"));
                     int lead = textures.indexOf(LanternGlazing.LEAD_TEXTURE);
                     int glass = textures.indexOf(LanternGlazing.TEXTURE);
                     int flame = textures.indexOf(LanternFlame.TEXTURE);

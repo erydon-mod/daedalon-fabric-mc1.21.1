@@ -1,13 +1,17 @@
 package com.oliver.daedalon.block;
 
 import com.oliver.daedalon.registry.ModBlocks;
+import net.minecraft.component.type.BlockStateComponent;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.world.WorldView;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.Item;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.state.StateManager;
@@ -46,8 +50,8 @@ public final class LanternBlock extends Block {
                 .with(FACING,Direction.SOUTH).with(CANOPY,true).with(LIT,true).with(BRIGHTNESS,Brightness.FULL));
     }
     public Style style() { return style; }
-    @Override public void appendTooltip(ItemStack stack,BlockView world,List<Text> tooltip,TooltipContext context) {
-        super.appendTooltip(stack,world,tooltip,context);
+    @Override public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType type) {
+        super.appendTooltip(stack, context, tooltip, type);
         tooltip.add(Text.translatable("tooltip.daedalon.lantern.mount").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("tooltip.daedalon.lantern.size").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("tooltip.daedalon.lantern.chain").formatted(Formatting.GRAY));
@@ -72,12 +76,12 @@ public final class LanternBlock extends Block {
     @Override public BlockState getPlacementState(ItemPlacementContext context) {
         Direction clicked=LanternPlacement.clickedSide(context);
         BlockState state=getDefaultState().with(MOUNT,mountForSide(clicked)).with(FACING,facingForSide(clicked));
-        var tag=context.getStack().getSubNbt("BlockStateTag");
-        if (tag!=null && "small".equals(tag.getString("size"))) state=state.with(SIZE,Size.SMALL);
-        if (tag!=null && "false".equals(tag.getString("lit"))) state=state.with(LIT,false);
-        if (tag!=null && "low".equals(tag.getString("brightness"))) state=state.with(BRIGHTNESS,Brightness.LOW);
-        if (tag!=null && tag.contains("light")) {
-            var selected=LIGHT.parse(tag.getString("light"));
+        var tag=context.getStack().get(DataComponentTypes.BLOCK_STATE);
+        if (tag!=null && tag.getValue(SIZE)==Size.SMALL) state=state.with(SIZE,Size.SMALL);
+        if (tag!=null && Boolean.FALSE.equals(tag.getValue(LIT))) state=state.with(LIT,false);
+        if (tag!=null && tag.getValue(BRIGHTNESS)==Brightness.LOW) state=state.with(BRIGHTNESS,Brightness.LOW);
+        if (tag!=null && tag.properties().containsKey("light")) {
+            var selected=LIGHT.parse(tag.properties().get("light"));
             if(selected.isPresent()) state=withLight(state,selected.get());
         }
         if (context instanceof LanternPlacement.LowerPlacement) state=state.with(MOUNT,Mount.HANGING).with(CANOPY,false);
@@ -144,12 +148,10 @@ public final class LanternBlock extends Block {
     @Override public boolean isTransparent(BlockState state,BlockView world,BlockPos pos) { return true; }
     @Override public BlockState rotate(BlockState state,BlockRotation rotation) { return state.with(FACING,rotation.rotate(state.get(FACING))); }
     @Override public BlockState mirror(BlockState state,BlockMirror mirror) { return rotate(state,mirror.getRotation(state.get(FACING))); }
-    @Override public ItemStack getPickStack(BlockView world,BlockPos pos,BlockState state) {
+    @Override public ItemStack getPickStack(WorldView world,BlockPos pos,BlockState state) {
         ItemStack stack=super.getPickStack(world,pos,state);
-        stack.getOrCreateSubNbt("BlockStateTag").putString("size",state.get(SIZE).asString());
-        stack.getOrCreateSubNbt("BlockStateTag").putString("lit",state.get(LIT).toString());
-        stack.getOrCreateSubNbt("BlockStateTag").putString("brightness",state.get(BRIGHTNESS).asString());
-        stack.getOrCreateSubNbt("BlockStateTag").putString("light",light(state).asString());
+        stack.set(DataComponentTypes.BLOCK_STATE, BlockStateComponent.DEFAULT
+                .with(SIZE,state).with(LIT,state).with(BRIGHTNESS,state).with(LIGHT,light(state)));
         return stack;
     }
 

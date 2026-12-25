@@ -35,7 +35,7 @@ final class GlauxComposerWidget extends TextFieldWidget {
 
     @Override public void setEditableColor(int color) { super.setEditableColor(color); this.color = color; }
     @Override public void setPlaceholder(Text text) { super.setPlaceholder(text); placeholder = text; }
-    @Override public void tick() { super.tick(); ticks++; }
+    public void tick() { ticks++; }
     @Override public void setFocused(boolean focused) {
         // The HUD places the composer each frame; that must not restart its blink.
         if (focused != isFocused()) { super.setFocused(focused); ticks = 0; }
@@ -53,7 +53,7 @@ final class GlauxComposerWidget extends TextFieldWidget {
         return viewport;
     }
 
-    @Override public void renderButton(DrawContext draw, int mouseX, int mouseY, float delta) {
+    @Override public void renderWidget(DrawContext draw, int mouseX, int mouseY, float delta) {
         if (!isVisible()) return;
         GlauxComposerViewport.Window line = viewport();
         int x = getX(), y = getY();

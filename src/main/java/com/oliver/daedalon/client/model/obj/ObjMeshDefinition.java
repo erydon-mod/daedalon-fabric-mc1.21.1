@@ -88,7 +88,7 @@ record ObjMeshDefinition(Identifier definitionId,
             }
 
             if (particle == null) {
-                particle = overrides.values().stream().findFirst().orElse(new Identifier("minecraft", "missingno"));
+                particle = overrides.values().stream().findFirst().orElse(Identifier.of("minecraft", "missingno"));
             }
 
             validateTransform(scale, translate, definitionId);
