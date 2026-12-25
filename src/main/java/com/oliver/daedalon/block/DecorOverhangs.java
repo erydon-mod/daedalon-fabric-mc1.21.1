@@ -44,7 +44,7 @@ public final class DecorOverhangs {
         else if (block instanceof FriezeBlock) box=new Box(-EPSILON,0,-EPSILON,1+EPSILON,1,1+EPSILON);
         else {
             var outline = state.getOutlineShape(EmptyBlockView.INSTANCE, BlockPos.ORIGIN, ShapeContext.absent());
-            var collision = state.getCollisionShape(EmptyBlockView.INSTANCE, BlockPos.ORIGIN, ShapeContext.absent());
+            var collision = block.getCollisionShape(state, EmptyBlockView.INSTANCE, BlockPos.ORIGIN, ShapeContext.absent());
             if (outline.isEmpty() && collision.isEmpty()) return null;
             box=outline.isEmpty() ? collision.getBoundingBox() : outline.getBoundingBox();
             if (outline!=collision && !collision.isEmpty()) box=box.union(collision.getBoundingBox());

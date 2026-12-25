@@ -96,6 +96,7 @@ sourceSets {
 }
 
 loom {
+    accessWidenerPath = file('src/main/resources/daedalon.accesswidener')
     mods {
         daedalon { sourceSet sourceSets.main }
         daedalon_gametest { sourceSet sourceSets.gameTest }

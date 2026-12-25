@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "accessWidener": "daedalon.accesswidener",
   "id": "daedalon",
   "version": "${version}",
   "name": "ERYDON Daedalon",

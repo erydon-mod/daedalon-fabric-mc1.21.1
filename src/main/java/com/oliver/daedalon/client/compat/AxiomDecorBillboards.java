@@ -109,7 +109,7 @@ public final class AxiomDecorBillboards {
         if (!type.equals("LayerVerticalBlock") && !type.equals("LayerVerticalTranslucentBlock")) return null;
         // Read the selected layer's intrinsic shape. The BlockState collision path
         // can run third-party hooks that expect the queried position to be in a world.
-        var boxes = state.getCollisionShape(EmptyBlockView.INSTANCE,
+        var boxes = state.getBlock().getCollisionShape(state, EmptyBlockView.INSTANCE,
                 BlockPos.ORIGIN, ShapeContext.absent()).getBoundingBoxes();
         return boxes.size() == 1 ? boxes.get(0) : null;
     }

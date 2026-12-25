@@ -43,7 +43,7 @@ public final class DecorPreviewBounds {
         }
         var shape = state.getBlock() instanceof FountainBasinBlock basin
                 ? FountainBasinBlock.collisionShape(basin.style(), state.get(FountainBasinBlock.SIZE))
-                : state.getCollisionShape(EmptyBlockView.INSTANCE,
+                : state.getBlock().getCollisionShape(state, EmptyBlockView.INSTANCE,
                         BlockPos.ORIGIN, ShapeContext.absent());
         return shape.isEmpty() ? new Box(0, 0, 0, 1, 1, 1) : shape.getBoundingBox();
     }
