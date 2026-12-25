@@ -40,7 +40,7 @@ class FountainProxyLifecycleSafetyTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
 
         initial_sync = basin[basin.index("public void onBlockAdded"):basin.index(
-            "public ActionResult onUse"
+            "public ItemActionResult onUseWithItem"
         )]
         self.assertEqual(1, initial_sync.count("syncParts(world, pos, state)"))
         self.assertNotIn("public void onPlaced", basin)

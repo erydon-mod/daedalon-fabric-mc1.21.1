@@ -169,8 +169,8 @@ class GothicFountainBasinSafetyTests(unittest.TestCase):
         shader_bridge = (
             JAVA_ROOT / "client/model/obj/ShaderTerrainNormalBridge.java"
         ).read_text(encoding="utf-8")
-        indium_mixin = (
-            JAVA_ROOT / "mixin/client/indium/TerrainRenderContextMixin.java"
+        frapi_mixin = (
+            JAVA_ROOT / "mixin/client/frapi/TerrainRenderContextMixin.java"
         ).read_text(encoding="utf-8")
         iris_mixin = (
             JAVA_ROOT / "mixin/client/iris/XHFPTerrainVertexMixin.java"
@@ -255,9 +255,9 @@ class GothicFountainBasinSafetyTests(unittest.TestCase):
         self.assertIn("FluidTags.WATER", entity_mixin)
         self.assertFalse((JAVA_ROOT / "mixin/client/BlockViewMixin.java").exists())
         self.assertIn("implements Waterloggable", part)
-        self.assertIn(".canFillWithFluid(world, anchor.pos(), anchor.state(), fluid)", part)
+        self.assertIn(".canFillWithFluid(player, world, anchor.pos(), anchor.state(), fluid)", part)
         self.assertIn(".tryFillWithFluid(world, anchor.pos(), anchor.state(), fluid)", part)
-        self.assertIn(".tryDrainFluid(world, anchor.pos(), anchor.state())", part)
+        self.assertIn(".tryDrainFluid(player, world, anchor.pos(), anchor.state())", part)
         self.assertIn("if (state.get(WATERLOGGED)) world.scheduleFluidTick", part)
         self.assertIn("public FluidState getFluidState", part)
         self.assertIn("Properties.WATERLOGGED", part)
@@ -278,11 +278,13 @@ class GothicFountainBasinSafetyTests(unittest.TestCase):
         self.assertIn("!state.get(FountainBasinBlock.WATERLOGGED)", baked)
         self.assertIn("ShaderTerrainNormalBridge.containedWaterTag()", baked)
         self.assertIn("CONTAINED_WATER_TAG", shader_bridge)
-        self.assertIn("isContainedWaterQuad", indium_mixin)
-        self.assertIn("publishContainedWater", indium_mixin)
+        self.assertIn("isContainedWaterQuad", frapi_mixin)
+        self.assertIn("publishContainedWater", frapi_mixin)
         self.assertIn("Fluids.WATER.getDefaultState().getBlockState()", iris_mixin)
-        self.assertIn("IRIS_FLUID_RENDER_TYPE = 1", iris_mixin)
-        self.assertEqual(3, iris_mixin.count("isClaimedContainedWater()"))
+        # Iris 1.8 packs the fluid bit in the low bit of the block ID field.
+        self.assertIn("return ((water + 1) << 1) | 1;", iris_mixin)
+        self.assertIn("ContainedWaterShaderIds.stationaryWater", iris_mixin)
+        self.assertEqual(2, iris_mixin.count("isClaimedContainedWater()"))
         self.assertIn("BasinTransform.forState(state)", baked)
         self.assertIn("size.renderScale()", baked)
         self.assertIn("style.waterHalfWidth(size)", baked)

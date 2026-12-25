@@ -178,7 +178,7 @@ class SpartanPromachosSafetyTests(unittest.TestCase):
         self.assertIn("instanceof StatueBlock", baked)
         self.assertIn("scaleUvFromCenter(quad.u(vertex), scale)", baked)
         self.assertIn("scaleUvFromCenter(quad.v(vertex), scale)", baked)
-        self.assertIn("client.indium.TerrainRenderContextMixin", mixins)
+        self.assertIn("client.frapi.TerrainRenderContextMixin", mixins)
         self.assertIn("client.iris.XHFPTerrainVertexMixin", mixins)
 
 
