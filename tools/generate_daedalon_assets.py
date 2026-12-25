@@ -612,10 +612,10 @@ def remove_obsolete_unpublished_urn_assets(
                         RESOURCES
                         / f"assets/{NAMESPACE}/models/item/{block_id}.json",
                         RESOURCES
-                        / f"data/{NAMESPACE}/loot_tables/blocks/{block_id}.json",
+                        / f"data/{NAMESPACE}/loot_table/blocks/{block_id}.json",
                     )
                 )
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             obsolete_paths.append(
                 RESOURCES
                 / f"data/{NAMESPACE}/tags/{kind}/urn_{family}.json"
@@ -644,11 +644,11 @@ def remove_obsolete_unpublished_architectural_gold_assets(
         obsolete_paths.extend((
             RESOURCES / f"assets/{NAMESPACE}/blockstates/{block_id}.json",
             RESOURCES / f"assets/{NAMESPACE}/models/item/{block_id}.json",
-            RESOURCES / f"data/{NAMESPACE}/loot_tables/blocks/{block_id}.json",
+            RESOURCES / f"data/{NAMESPACE}/loot_table/blocks/{block_id}.json",
         ))
     for name in ("gold.png", "gold_s.png"):
         obsolete_paths.append(RESOURCES / f"assets/{NAMESPACE}/textures/block/{name}")
-    for kind in ("blocks", "items"):
+    for kind in ("block", "item"):
         obsolete_paths.append(RESOURCES / f"data/{NAMESPACE}/tags/{kind}/gold.json")
     for path in obsolete_paths:
         if not path.exists():
@@ -673,10 +673,10 @@ def remove_obsolete_unpublished_georgian_plinth_assets(
                 (
                     RESOURCES / f"assets/{NAMESPACE}/blockstates/{block_id}.json",
                     RESOURCES / f"assets/{NAMESPACE}/models/item/{block_id}.json",
-                    RESOURCES / f"data/{NAMESPACE}/loot_tables/blocks/{block_id}.json",
+                    RESOURCES / f"data/{NAMESPACE}/loot_table/blocks/{block_id}.json",
                 )
             )
-    for kind in ("blocks", "items"):
+    for kind in ("block", "item"):
         obsolete_paths.append(
             RESOURCES / f"data/{NAMESPACE}/tags/{kind}/georgian_plinth.json"
         )
@@ -707,10 +707,10 @@ def remove_obsolete_unpublished_fountain_bowl_ids(
                     (
                         RESOURCES / f"assets/{NAMESPACE}/blockstates/{block_id}.json",
                         RESOURCES / f"assets/{NAMESPACE}/models/item/{block_id}.json",
-                        RESOURCES / f"data/{NAMESPACE}/loot_tables/blocks/{block_id}.json",
+                        RESOURCES / f"data/{NAMESPACE}/loot_table/blocks/{block_id}.json",
                     )
                 )
-    for kind in ("blocks", "items"):
+    for kind in ("block", "item"):
         style_bowl_tags = tuple(
             style.removesuffix("_basin") + "_bowl"
             for style in FOUNTAIN_BASIN_FAMILIES
@@ -741,9 +741,9 @@ def remove_obsolete_unpublished_ceiling_panels(check: bool, changed: list[Path])
             paths.extend((
                 RESOURCES / f"assets/{NAMESPACE}/blockstates/{block_id}.json",
                 RESOURCES / f"assets/{NAMESPACE}/models/item/{block_id}.json",
-                RESOURCES / f"data/{NAMESPACE}/loot_tables/blocks/{block_id}.json",
+                RESOURCES / f"data/{NAMESPACE}/loot_table/blocks/{block_id}.json",
             ))
-    for kind in ("blocks", "items"):
+    for kind in ("block", "item"):
         paths.append(RESOURCES / f"data/{NAMESPACE}/tags/{kind}/gothic_coffered_ceiling.json")
     for path in paths:
         if not path.exists():
@@ -761,7 +761,7 @@ def remove_creative_only_loot(
         if family not in NO_DROP_FAMILIES:
             continue
         for block_id in family_block_ids(family):
-            path = RESOURCES / f"data/{NAMESPACE}/loot_tables/blocks/{block_id}.json"
+            path = RESOURCES / f"data/{NAMESPACE}/loot_table/blocks/{block_id}.json"
             if not path.exists():
                 continue
             if check:
@@ -972,7 +972,7 @@ def generate_models_and_loot(
             )
             if family not in NO_DROP_FAMILIES:
                 write(
-                    RESOURCES / f"data/{NAMESPACE}/loot_tables/blocks/{block_id}.json",
+                    RESOURCES / f"data/{NAMESPACE}/loot_table/blocks/{block_id}.json",
                     json_bytes(self_drop(block_id)),
                     check,
                     changed,
@@ -2165,16 +2165,16 @@ def generate_tags(
         item_relations.setdefault(tag, []).append(f"#{NAMESPACE}:{OLYMPIAN_GOD_ITEM_FAMILY}")
     for tag in ("olympian_god", "statue_cycle", "cycle", "cycling", "sequence"):
         item_relations[tag] = [f"#{NAMESPACE}:{OLYMPIAN_GOD_ITEM_FAMILY}"]
-    for kind, direct, relations in (("blocks", direct_tags, relation_tags), ("items", item_direct, item_relations)):
+    for kind, direct, relations in (("block", direct_tags, relation_tags), ("item", item_direct, item_relations)):
         for name, values in sorted(direct.items()):
             write_tag(NAMESPACE, kind, name, values, check, changed)
         for name, values in sorted(relations.items()):
             write_tag(NAMESPACE, kind, name, values, check, changed)
-    write_tag("material", "blocks", "stone", stone_refs, check, changed)
-    write_tag("material", "blocks", "metal", metal_refs, check, changed)
-    write_tag("material", "items", "stone", stone_refs + selector_stone, check, changed)
-    write_tag("material", "items", "metal", metal_refs + selector_metal, check, changed)
-    write_tag("minecraft", "blocks", "mineable/pickaxe", all_refs, check, changed)
+    write_tag("material", "block", "stone", stone_refs, check, changed)
+    write_tag("material", "block", "metal", metal_refs, check, changed)
+    write_tag("material", "item", "stone", stone_refs + selector_stone, check, changed)
+    write_tag("material", "item", "metal", metal_refs + selector_metal, check, changed)
+    write_tag("minecraft", "block", "mineable/pickaxe", all_refs, check, changed)
     vocabulary = search_vocabulary((*families, OLYMPIAN_GOD_ITEM_FAMILY),
                                   ids_by_family | {OLYMPIAN_GOD_ITEM_FAMILY: selector_ids},
                                   item_direct, item_relations)

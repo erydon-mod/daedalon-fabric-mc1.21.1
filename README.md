@@ -1,14 +1,21 @@
-# ERYDON Daedalon for Fabric 1.20.1
+# ERYDON Daedalon for Fabric 1.21.1
 
 ![Animated ERYDON Daedalon logo](docs/branding/daedalon-logo.gif)
 
 ERYDON Daedalon is ERYDON's standalone collection of detailed OBJ decor for
-Minecraft 1.20.1.
+Minecraft 1.21.1.
 
 Daedalon uses native 16x textures. The unified ERYDON Collection 32x and
 64x resource packs support Daedalon, ERYDON, and ERYDON Themelios together.
 Daedalon does not require or bundle Continuity: its detailed OBJ models already
 use a built-in world-aligned repeat-phase renderer.
+
+**Changed in 1.1.6**
+
+This branch targets Minecraft 1.21.1. When upgrading from Minecraft 1.20.1,
+back up the world first and load a copy. Install matching versions of all mods
+that supplied blocks or items in the original save. If you used ERYDON as well,
+install [its Fabric 1.21.1 port](https://github.com/erydon-mod/erydon-fabric-mc1.21.1).
 
 **Changed in 1.1.4**
 
@@ -38,14 +45,13 @@ are unchanged. Phaeton's wheel has also been removed.
 
 ## Install
 
-For Minecraft 1.20.1 use Java 17, Fabric Loader 0.16.10 and Fabric API
-0.92.2+1.20.1, or compatible newer builds for the same game version.
-These are the versions used to build and test Daedalon. The older versions
-accepted by the mod metadata have not had the same runtime checks.
+For Minecraft 1.21.1 use Java 21, Fabric Loader 0.19.3 and Fabric API
+0.116.12+1.21.1, or compatible newer builds for the same game version.
 Install Daedalon and Fabric API on the server and each player's client.
 
-Sodium and Iris are optional client mods. If you use Sodium 0.5.x,
-also install a compatible Indium release so Daedalon's models can render.
+The optional rendering integrations target Sodium 0.6.13 and Iris 1.8.8.
+Sodium includes Fabric Renderer API support. Remove Indium when upgrading
+to this combination.
 Without Sodium, Fabric API's bundled renderer provides that support.
 
 This repository is source-available under Oliver's restricted licence. It is
@@ -82,7 +88,7 @@ ordinary search works before joining a server. REI, JEI and EMI are optional.
 The initial publication checkpoint is recorded in
 [the Daedalon 1.0.0 audit](docs/PREPUBLICATION_AUDIT.md).
 
-Daedalon requires Java 17 and Python 3.13. Run the complete compilation, test,
+Daedalon requires Java 21 and Python 3.13. Run the complete compilation, test,
 and source-asset safety suite without producing a release JAR:
 
 ```text
@@ -97,7 +103,7 @@ to verify frieze side support in isolation. Its report is
 
 Run `./gradlew --no-daemon runGameTest` for placed-world interactions, including overlapping decorations,
 visible surface selection and entity movement. To run the same checks with Lithium's collision engine,
-add `-PdaedalonLithiumJar=/path/to/lithium-fabric-mc1.20.1-0.11.4.jar`.
+add `-PdaedalonLithiumJar=/path/to/lithium-fabric-0.15.4+mc1.21.1.jar`.
 This loads the real server and mixins in an isolated `build/gametest` test world,
 checks repeated debug-stick and bucket edits, and writes
 `build/reports/gametest/fountains.xml`. It does not open player saves or package

@@ -46,7 +46,7 @@ public final class HedraGameTests {
         for (DecorMaterial material : DecorMaterial.values()) {
             for (boolean aged : new boolean[]{false, true}) {
                 String id = material.id() + (aged ? "_aged" : "") + "_hedra";
-                Block block = Registries.BLOCK.get(new Identifier("daedalon", id));
+                Block block = Registries.BLOCK.get(Identifier.of("daedalon", id));
                 context.assertTrue(block instanceof HedraBlock, "Missing hedra " + id);
                 context.assertTrue(block.getDefaultState().get(HedraBlock.WIDTH) == 3, "Default must be 3m");
                 context.assertTrue(block.getStateManager().getStates().size() == 48,
@@ -86,7 +86,7 @@ public final class HedraGameTests {
                 }
             }
         }
-        Block block = Registries.BLOCK.get(new Identifier("daedalon", "aganite_hedra"));
+        Block block = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_hedra"));
         world.setBlockState(anchor, block.getDefaultState(), Block.NOTIFY_ALL);
         Vec3d throughGapStart = Vec3d.of(anchor).add(0.5, 0.24, 2.0);
         Vec3d throughGapEnd = Vec3d.of(anchor).add(0.5, 0.24, -1.0);
@@ -97,7 +97,7 @@ public final class HedraGameTests {
                 "Movement must pass between the bench legs");
         BlockHitResult hit = new BlockHitResult(Vec3d.ofCenter(anchor), Direction.UP, anchor, false);
         // A remembered control absent on this furniture must select width first.
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "offset");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "offset");
         int expectedWidth = 3;
         for (int i = 0; i < 36; i++) {
             Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
@@ -109,7 +109,7 @@ public final class HedraGameTests {
         context.assertTrue(world.getBlockState(anchor).get(HedraBlock.WIDTH) == 2, "Sneak must reverse width cycle");
         player.setSneaking(false);
         Items.DEBUG_STICK.canMine(world.getBlockState(anchor), world, anchor, player);
-        context.assertTrue("orientation".equals(stick.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)), "Left click must select orientation");
+        context.assertTrue("orientation".equals(TestComponents.data(stick).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)), "Left click must select orientation");
         Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
         context.assertTrue(HedraBlock.orientation(world.getBlockState(anchor)) == HedraOrientation.DIAGONAL,
                 "The first orientation edit must retain the original diagonal");
@@ -132,7 +132,7 @@ public final class HedraGameTests {
         }
         player.setSneaking(false);
         // A pre-orientation stick must edit the bench axis, not unexpectedly resize it.
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "facing");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "facing");
         BlockState legacyPose = block.getDefaultState().with(HedraBlock.WIDTH, 4).with(HedraBlock.FACING, Direction.EAST);
         world.setBlockState(anchor, legacyPose, Block.NOTIFY_ALL);
         Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
@@ -155,10 +155,10 @@ public final class HedraGameTests {
                     spanX = orientation.eighthTurns == 1 ? shortSide : longSide;
                     spanZ = orientation.eighthTurns == 1 ? longSide : shortSide;
                 }
-                context.assertTrue(Math.abs(collision.getXLength() - spanX) < 2e-6
-                                && Math.abs(collision.getZLength() - spanZ) < 2e-6,
+                context.assertTrue(Math.abs(collision.getLengthX() - spanX) < 2e-6
+                                && Math.abs(collision.getLengthZ() - spanZ) < 2e-6,
                         "Every selectable axis must rotate the measured collision with the mesh");
-                context.assertTrue(Math.abs(outline.getYLength() - .6) < 1e-6,
+                context.assertTrue(Math.abs(outline.getLengthY() - .6) < 1e-6,
                         "Rotation must keep the selection grounded at seat height");
                 double angle = orientation.eighthTurns * Math.PI / 4;
                 double x = Math.cos(angle) * width * .4, z = Math.sin(angle) * width * .4;

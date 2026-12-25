@@ -69,7 +69,7 @@ class ArchitecturalDecorSafetyTests(unittest.TestCase):
                 for block_id in GENERATOR.family_block_ids(family):
                     self.assertIn(f"block.daedalon.{block_id}", entries)
 
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             root = DAEDALON_DATA / f"tags/{kind}"
             for tag in (
                 "corbel", "capital", "bracket", "column_capital",

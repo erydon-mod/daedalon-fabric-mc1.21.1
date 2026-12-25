@@ -109,7 +109,7 @@ final class DecorSurfaceLightingTest {
             assertEquals(preserve, ShaderTerrainNormalBridge.preservesBlockLight(figure.tag()));
 
             DecorSurfaceLighting.saveBlockChannel(figure);
-            // Both Indigo and Indium take maxBrightness before returning from shadeQuad.
+            // Both Indigo and Sodium take maxBrightness before returning from shadeQuad.
             Arrays.setAll(light, i -> DecorSurfaceLighting.brighter(light[i], owner));
             DecorSurfaceLighting.restoreBlockChannel(figure);
             assertArrayEquals(new int[]{owner, LightmapTextureManager.pack(preserve ? 13 : 14, 11),

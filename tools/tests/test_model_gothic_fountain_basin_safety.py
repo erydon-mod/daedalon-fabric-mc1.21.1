@@ -116,12 +116,12 @@ class GothicFountainBasinSafetyTests(unittest.TestCase):
                 load_json(DAEDALON_ASSETS / f"models/item/{block_id}.json")["parent"],
             )
             self.assertFalse(
-                (DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json").exists()
+                (DAEDALON_DATA / f"loot_table/blocks/{block_id}.json").exists()
             )
             for language in languages.values():
                 self.assertIn(f"block.daedalon.{block_id}", language)
 
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             tag_root = DAEDALON_DATA / f"tags/{kind}"
             self.assertEqual(
                 refs,

@@ -89,7 +89,7 @@ class ClassicalDecorSafetyTests(unittest.TestCase):
             expected_files - no_drop_files,
             {
                 path.name
-                for path in (DAEDALON_DATA / "loot_tables/blocks").glob("*.json")
+                for path in (DAEDALON_DATA / "loot_table/blocks").glob("*.json")
             },
         )
 
@@ -180,7 +180,7 @@ class ClassicalDecorSafetyTests(unittest.TestCase):
             tag_name = f"{family}_urn"
             family_ids = GENERATOR.family_block_ids(family)
             expected_refs = {f"daedalon:{block_id}" for block_id in family_ids}
-            for kind in ("blocks", "items"):
+            for kind in ("block", "item"):
                 self.assertEqual(
                     expected_refs,
                     set(
@@ -212,7 +212,7 @@ class ClassicalDecorSafetyTests(unittest.TestCase):
                 self.assertEqual(
                     f"daedalon:{block_id}",
                     load_json(
-                        DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json"
+                        DAEDALON_DATA / f"loot_table/blocks/{block_id}.json"
                     )["pools"][0]["entries"][0]["name"],
                 )
                 self.assertTrue(
@@ -234,7 +234,7 @@ class ClassicalDecorSafetyTests(unittest.TestCase):
                 self.assertEqual(
                     expected_plinth_states, set(blockstate["variants"]), block_id
                 )
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             self.assertEqual(
                 expected_all_urn_refs,
                 set(
@@ -256,7 +256,7 @@ class ClassicalDecorSafetyTests(unittest.TestCase):
             for key in ("search.daedalon.plinth.fountain", "tooltip.daedalon.plinth.fountain",
                         "tooltip.daedalon.plinth.fountain_use"):
                 self.assertIn(fountain_word.lower(), languages[locale][key].lower(), (locale, key))
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             tag_root = DAEDALON_DATA / f"tags/{kind}"
             for synonym in ("fountain", "water_feature"):
                 self.assertIn("#daedalon:fountain_plinth", load_json(tag_root / f"{synonym}.json")["values"])
@@ -365,11 +365,11 @@ class ClassicalDecorSafetyTests(unittest.TestCase):
         )
         self.assertFalse((texture_root / "bronze_aged.png").exists())
 
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             tag_root = DAEDALON_DATA / f"tags/{kind}"
             bronze_refs = {f"daedalon:{block_id}" for block_id in bronze_ids}
             bronze_refs.add("daedalon:glaux")
-            if kind == "items":
+            if kind == "item":
                 bronze_refs.add("daedalon:bronze_olympian_god_statue")
             self.assertEqual(
                 bronze_refs,

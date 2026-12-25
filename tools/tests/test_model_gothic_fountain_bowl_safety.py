@@ -68,12 +68,12 @@ class GothicFountainBowlSafetyTests(unittest.TestCase):
                     (DAEDALON_ASSETS / f"models/item/{block_id}.json").exists()
                 )
                 self.assertFalse(
-                    (DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json").exists()
+                    (DAEDALON_DATA / f"loot_table/blocks/{block_id}.json").exists()
                 )
                 for language in languages.values():
                     self.assertNotIn(f"block.daedalon.{block_id}", language)
 
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             tag_root = DAEDALON_DATA / f"tags/{kind}"
             for tag in ("gothic_fountain_bowl", "bowl", "fountain_tier"):
                 self.assertFalse((tag_root / f"{tag}.json").exists())

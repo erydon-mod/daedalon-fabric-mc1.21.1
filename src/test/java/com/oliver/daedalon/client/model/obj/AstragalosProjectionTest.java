@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Replays the real Astragalos diagonal-bevel failure through the production loader/projector. */
 final class AstragalosProjectionTest {
-    private static final Identifier DEFINITION=new Identifier("daedalon","models/mesh/plinth_astragalos.json");
+    private static final Identifier DEFINITION=Identifier.of("daedalon","models/mesh/plinth_astragalos.json");
 
     @Test void actualAdjacentBevelTrianglesKeepOneBasisAndContinuousSharedEdgeUvs() throws Exception {
         ResourceManager resources=resources(false);
@@ -70,7 +70,7 @@ final class AstragalosProjectionTest {
     void plinthBevelDiagonalsKeepOnePhysicalTextureField(String style, int first, int second,
                                                           boolean packaged) throws Exception {
         var resources = packaged ? MeshTestResources.packaged() : MeshTestResources.reference();
-        var id = new Identifier("daedalon", "models/mesh/plinth_" + style + ".json");
+        var id = Identifier.of("daedalon", "models/mesh/plinth_" + style + ".json");
         var definition = ObjMeshDefinition.load(resources, id);
         var mesh = ObjMeshParser.parse(resources, definition);
         var positions = MeshTestResources.transformed(definition, mesh);

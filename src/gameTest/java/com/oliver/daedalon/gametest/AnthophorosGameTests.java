@@ -78,7 +78,7 @@ public final class AnthophorosGameTests {
                 }
             }
             world.setBlockState(anchor, block.getDefaultState(), Block.NOTIFY_ALL);
-            stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
+            TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
             int expected = 3;
             for (int i = 0; i < 12; i++) {
                 Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
@@ -121,7 +121,7 @@ public final class AnthophorosGameTests {
             for (var facing : new Direction[]{Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) {
                 var empty = planter.getDefaultState().with(AnthophorosBlock.WIDTH, width).with(AnthophorosBlock.FACING, facing);
                 world.setBlockState(anchor, empty, Block.NOTIFY_ALL);
-                context.assertTrue(planter.tryDrainFluid(world, anchor, empty).isEmpty(), "Empty planter must not supply a water bucket");
+                context.assertTrue(planter.tryDrainFluid(null, world, anchor, empty).isEmpty(), "Empty planter must not supply a water bucket");
                 context.assertTrue(!planter.tryFillWithFluid(world, anchor, empty, Fluids.LAVA.getDefaultState()),
                         "Only water can fill a planter");
                 context.assertTrue(planter.tryFillWithFluid(world, anchor, empty, Fluids.WATER.getStill(false)),
@@ -132,28 +132,28 @@ public final class AnthophorosGameTests {
                 context.assertTrue(!planter.tryFillWithFluid(world, anchor, water, Fluids.WATER.getStill(false)),
                         "Already filled planter must reject another bucket");
                 player.setStackInHand(Hand.MAIN_HAND, Items.DIRT.getDefaultStack());
-                context.assertTrue(!planter.onUse(water, world, anchor, player, Hand.MAIN_HAND, hit).isAccepted(),
+                context.assertTrue(!planter.onUseWithItem(player.getMainHandStack(), water, world, anchor, player, Hand.MAIN_HAND, hit).isAccepted(),
                         "Earth must not replace contained water");
                 context.assertTrue(world.getBlockState(anchor).equals(water), "Rejected earth must preserve water");
-                context.assertTrue(planter.tryDrainFluid(world, anchor, water).isOf(Items.WATER_BUCKET),
+                context.assertTrue(planter.tryDrainFluid(null, world, anchor, water).isOf(Items.WATER_BUCKET),
                         "Bucket drain must return the water bucket");
                 context.assertTrue(world.getBlockState(anchor).equals(empty), "Draining must preserve width and facing");
-                context.assertTrue(planter.tryDrainFluid(world, anchor, world.getBlockState(anchor)).isEmpty(),
+                context.assertTrue(planter.tryDrainFluid(null, world, anchor, world.getBlockState(anchor)).isEmpty(),
                         "The drained planter must not supply a second bucket");
 
                 for (var dirt : new net.minecraft.item.Item[]{Items.DIRT, Items.COARSE_DIRT, Items.ROOTED_DIRT}) {
                     player.setStackInHand(Hand.MAIN_HAND, dirt.getDefaultStack());
-                    context.assertTrue(planter.onUse(world.getBlockState(anchor), world, anchor, player, Hand.MAIN_HAND, hit).isAccepted(),
+                    context.assertTrue(planter.onUseWithItem(player.getMainHandStack(), world.getBlockState(anchor), world, anchor, player, Hand.MAIN_HAND, hit).isAccepted(),
                             "Supported earth items must fill an empty planter");
                     var earth = world.getBlockState(anchor);
                     context.assertTrue(earth.get(AnthophorosBlock.CONTENTS) == AnthophorosBlock.Contents.EARTH,
                             "Earth fill must select exactly the earth contents");
                     context.assertTrue(!planter.tryFillWithFluid(world, anchor, earth, Fluids.WATER.getStill(false)),
                             "Water must not replace earth");
-                    context.assertTrue(planter.tryDrainFluid(world, anchor, earth).isEmpty(), "Earth must not yield a water bucket");
+                    context.assertTrue(planter.tryDrainFluid(null, world, anchor, earth).isEmpty(), "Earth must not yield a water bucket");
                     context.assertTrue(world.getBlockState(anchor).equals(earth), "Rejected fluid actions must preserve earth");
                     player.setStackInHand(Hand.MAIN_HAND, Items.IRON_SHOVEL.getDefaultStack());
-                    context.assertTrue(planter.onUse(earth, world, anchor, player, Hand.MAIN_HAND, hit).isAccepted(),
+                    context.assertTrue(planter.onUseWithItem(player.getMainHandStack(), earth, world, anchor, player, Hand.MAIN_HAND, hit).isAccepted(),
                             "A shovel must remove earth");
                     context.assertTrue(world.getBlockState(anchor).equals(empty), "Removing earth must preserve width and facing");
                 }

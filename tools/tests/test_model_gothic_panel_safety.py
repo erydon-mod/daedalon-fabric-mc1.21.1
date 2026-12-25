@@ -29,7 +29,7 @@ class GothicPanelSafetyTests(unittest.TestCase):
                 self.assertEqual({'variants':{'':{'model':f'daedalon:mesh/{block_id}'}}},state)
                 item=load_json(DAEDALON_ASSETS/f'models/item/{block_id}.json')
                 self.assertEqual('daedalon:block/mesh/gothic_panel_display',item['parent'])
-                self.assertTrue((DAEDALON_DATA/f'loot_tables/blocks/{block_id}.json').exists())
+                self.assertTrue((DAEDALON_DATA/f'loot_table/blocks/{block_id}.json').exists())
                 for lang in ('en_us','de_de','es_es'):
                     self.assertIn(f'block.daedalon.{block_id}',load_json(DAEDALON_ASSETS/f'lang/{lang}.json'))
             for kind in ('blocks','items'):

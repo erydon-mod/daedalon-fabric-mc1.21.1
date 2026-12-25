@@ -26,7 +26,7 @@ final class MonopterosRoofUvTest {
         var resources = packaged ? MeshTestResources.packaged() : MeshTestResources.reference();
         var layout = WorldTexturePhase.detailedSurface();
         for (int diameter : List.of(4, 6, 8)) {
-            var id = new Identifier("daedalon", "models/mesh/monopteros_" + diameter + "m.json");
+            var id = Identifier.of("daedalon", "models/mesh/monopteros_" + diameter + "m.json");
             var definition = ObjMeshDefinition.load(resources, id);
             assertEquals(ObjMeshDefinition.UvProjection.MONOPTEROS_ROOF, definition.uvProjection());
             var mesh = ObjMeshParser.parse(resources, definition);

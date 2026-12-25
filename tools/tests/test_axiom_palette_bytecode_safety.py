@@ -25,7 +25,7 @@ CAPTURE_DESCRIPTOR = (
 def installed_axiom_jars() -> list[Path]:
     directories = (
         REPO_ROOT / "run-dev/mods",
-        Path.home() / "curseforge/minecraft/Instances/1.20.1 v3/mods",
+        Path.home() / "curseforge/minecraft/Instances/1.21.1/mods",
     )
     jars = set()
     for directory in directories:

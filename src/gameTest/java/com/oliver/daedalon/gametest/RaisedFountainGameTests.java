@@ -112,7 +112,7 @@ public final class RaisedFountainGameTests {
         world.getServer().getPlayerManager().getOpList().add(new OperatorEntry(player.getGameProfile(), 4, false));
         player.changeGameMode(GameMode.CREATIVE);
         var stick = Items.DEBUG_STICK.getDefaultStack();
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "raised_base");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "raised_base");
         player.setStackInHand(Hand.MAIN_HAND, stick);
         for (var style : FountainBasinBlock.Style.values()) {
             for (var size : FountainBasinBlock.Size.values()) {
@@ -122,7 +122,7 @@ public final class RaisedFountainGameTests {
                 world.setBlockState(anchor, normal, Block.NOTIFY_ALL);
                 var basin = (FountainBasinBlockEntity) world.getBlockEntity(anchor);
                 context.assertTrue(basin != null, "Basin controller missing: " + label);
-                BlockState plinth = Registries.BLOCK.get(new Identifier("daedalon", "aganite_astragalos_plinth"))
+                BlockState plinth = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_astragalos_plinth"))
                         .getDefaultState().with(PlinthBlock.SIZE, PlinthBlock.Size.LARGE)
                         .with(PlinthBlock.FACING, Direction.EAST);
                 context.assertTrue(basin.addPlinthUse(plinth) == FountainBasinBlockEntity.AdditionResult.PLINTH_ADDED,
@@ -134,10 +134,10 @@ public final class RaisedFountainGameTests {
                 BlockPos obstruction = newCell(anchor, original, candidate);
                 context.assertTrue(obstruction != null, "Regression needs a newly occupied raised cell: " + label);
                 world.setBlockState(obstruction, Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
-                var savedComponents = basin.createNbt();
+                var savedComponents = basin.createNbt(world.getRegistryManager());
                 useRaisedControl(player, anchor.east());
                 context.assertTrue(world.getBlockState(anchor) == raised, "Raised base must be allowed beside an obstruction: " + label);
-                context.assertTrue(world.getBlockEntity(anchor) == basin && basin.createNbt().equals(savedComponents),
+                context.assertTrue(world.getBlockEntity(anchor) == basin && basin.createNbt(world.getRegistryManager()).equals(savedComponents),
                         "Obstructed toggle changed paid components/controller: " + label);
                 context.assertTrue(world.getBlockState(obstruction).isOf(Blocks.STONE), "Raising through the neighbouring build replaced masonry: " + label);
 
@@ -145,7 +145,7 @@ public final class RaisedFountainGameTests {
                 world.setBlockState(obstruction, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
                 useRaisedControl(player, anchor.east());
                 context.assertTrue(world.getBlockState(anchor) == raised, "Unobstructed debug-stick toggle failed: " + label);
-                context.assertTrue(world.getBlockEntity(anchor) == basin && basin.createNbt().equals(savedComponents),
+                context.assertTrue(world.getBlockEntity(anchor) == basin && basin.createNbt(world.getRegistryManager()).equals(savedComponents),
                         "Raising must preserve the controller and all paid components: " + label);
                 FountainAssemblyLayout actual = basin.layout(raised);
                 near(context, original.plinth().baseY() + 1, actual.plinth().baseY(), label + " plinth base");
@@ -164,12 +164,12 @@ public final class RaisedFountainGameTests {
 
                 BlockState loadedState = NbtHelper.toBlockState(Registries.BLOCK.getReadOnlyWrapper(), NbtHelper.fromBlockState(raised));
                 var loaded = new FountainBasinBlockEntity(anchor, loadedState);
-                loaded.readNbt(savedComponents);
-                context.assertTrue(loadedState == raised && loaded.createNbt().equals(savedComponents),
+                loaded.readNbt(savedComponents, world.getRegistryManager());
+                context.assertTrue(loadedState == raised && loaded.createNbt(world.getRegistryManager()).equals(savedComponents),
                         "Raised/size/water and components must survive state+NBT serialization: " + label);
                 near(context, actual.maximumY(), loaded.layout(loadedState).maximumY(), label + " restored assembly height");
                 useRaisedControl(player, anchor);
-                context.assertTrue(world.getBlockState(anchor) == normal && basin.createNbt().equals(savedComponents),
+                context.assertTrue(world.getBlockState(anchor) == normal && basin.createNbt(world.getRegistryManager()).equals(savedComponents),
                         "Returning to the existing height must preserve all state: " + label);
             }
         }
@@ -225,7 +225,7 @@ public final class RaisedFountainGameTests {
                 for (BlockPos pos : solid) context.assertTrue(world.getFluidState(pos).isEmpty(), "Solid base cell became water: " + label);
                 for (BlockPos pos : upper) context.assertTrue(world.getFluidState(pos).isEmpty(), "Contained upper water must not become a fluid block: " + label);
                 globalContainedSurface(context, world, basinWaterProbe(anchor, style, size, 1), label);
-                context.assertTrue(proxy.tryDrainFluid(world, rim, world.getBlockState(rim)).isOf(Items.WATER_BUCKET),
+                context.assertTrue(proxy.tryDrainFluid(null, world, rim, world.getBlockState(rim)).isOf(Items.WATER_BUCKET),
                         "One bucket must drain both the basin and its lower cells: " + label);
                 for (BlockPos pos : partial) context.assertTrue(world.getFluidState(pos).isEmpty(), "Drained base cell retained water: " + label);
                 context.assertTrue(proxy.tryFillWithFluid(world, rim, world.getBlockState(rim), Fluids.WATER.getStill(false)),
@@ -243,7 +243,7 @@ public final class RaisedFountainGameTests {
     }
 
     private static BlockState state(FountainBasinBlock.Style style, FountainBasinBlock.Size size) {
-        return Registries.BLOCK.get(new Identifier("daedalon", "aganite_" + style.idSuffix()))
+        return Registries.BLOCK.get(Identifier.of("daedalon", "aganite_" + style.idSuffix()))
                 .getDefaultState().with(FountainBasinBlock.SIZE, size);
     }
 
@@ -261,7 +261,7 @@ public final class RaisedFountainGameTests {
     }
 
     private static void useRaisedControl(ServerPlayerEntity player, BlockPos anchor) {
-        player.getMainHandStack().getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "raised_base");
+        TestComponents.put(player.getMainHandStack(), DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "raised_base");
         Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND,
                 new BlockHitResult(Vec3d.ofCenter(anchor), Direction.UP, anchor, false)));
     }

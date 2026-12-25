@@ -108,7 +108,7 @@ class FinialDecorSafetyTests(unittest.TestCase):
         for family in self.FAMILIES:
             family_ids = GENERATOR.family_block_ids(family)
             refs = {f"daedalon:{block_id}" for block_id in family_ids}
-            for kind in ("blocks", "items"):
+            for kind in ("block", "item"):
                 self.assertEqual(
                     refs,
                     set(load_json(DAEDALON_DATA / f"tags/{kind}/{family}.json")["values"]),
@@ -146,7 +146,7 @@ class FinialDecorSafetyTests(unittest.TestCase):
                 self.assertEqual(
                     f"daedalon:block/mesh/{expected_display}_display", item["parent"]
                 )
-                loot = load_json(DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json")
+                loot = load_json(DAEDALON_DATA / f"loot_table/blocks/{block_id}.json")
                 self.assertEqual(
                     f"daedalon:{block_id}",
                     loot["pools"][0]["entries"][0]["name"],
@@ -154,7 +154,7 @@ class FinialDecorSafetyTests(unittest.TestCase):
                 for language in languages.values():
                     self.assertIn(f"block.daedalon.{block_id}", language)
 
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             tag_root = DAEDALON_DATA / f"tags/{kind}"
             self.assertEqual(
                 {f"#daedalon:{family}" for family in self.FAMILIES if family.endswith("_finial")},

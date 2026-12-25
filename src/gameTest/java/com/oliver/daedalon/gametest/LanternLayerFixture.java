@@ -21,8 +21,8 @@ import java.util.Objects;
 public final class LanternLayerFixture implements ModInitializer {
     public static Block SOLID,TRANSLUCENT;
     @Override public void onInitialize() {
-        SOLID=Registry.register(Registries.BLOCK,new Identifier("daedalon_gametest","vertical_layer"),new LayerVerticalBlock());
-        TRANSLUCENT=Registry.register(Registries.BLOCK,new Identifier("daedalon_gametest","vertical_layer_translucent"),new LayerVerticalTranslucentBlock());
+        SOLID=Registry.register(Registries.BLOCK,Identifier.of("daedalon_gametest","vertical_layer"),new LayerVerticalBlock());
+        TRANSLUCENT=Registry.register(Registries.BLOCK,Identifier.of("daedalon_gametest","vertical_layer_translucent"),new LayerVerticalTranslucentBlock());
     }
     public static List<Block> blocks() { return List.of(SOLID,TRANSLUCENT); }
     private static class LayerVerticalBlock extends Block {

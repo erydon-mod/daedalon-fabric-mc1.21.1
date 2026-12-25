@@ -46,7 +46,7 @@ public final class FinialCopingFixture implements ModInitializer {
     @Override public void onInitialize() {
         BLOCK=registerCoping("test_coping_georgian");
         GRAND=registerCoping("test_coping_georgian_grand");
-        LAYER=Registry.register(Registries.BLOCK,new Identifier("erydon","test_layer"),new Block(Block.Settings.create().nonOpaque()) {
+        LAYER=Registry.register(Registries.BLOCK,Identifier.of("erydon","test_layer"),new Block(Block.Settings.create().nonOpaque()) {
             { setDefaultState(getDefaultState().with(LAYERS,4).with(TOP,false)); }
             @Override protected void appendProperties(StateManager.Builder<Block,BlockState> builder) { builder.add(LAYERS,TOP); }
             @Override public VoxelShape getOutlineShape(BlockState state,BlockView world,BlockPos pos,ShapeContext context) {
@@ -57,7 +57,7 @@ public final class FinialCopingFixture implements ModInitializer {
                 return VoxelShapes.cuboid(0,state.get(TOP) ? 1-height : 0,0,1,state.get(TOP) ? 1 : height,1);
             }
         });
-        MULTIFACE_LAYER=Registry.register(Registries.BLOCK,new Identifier("erydon","test_layer_multiface"),new Block(Block.Settings.create().nonOpaque()) {
+        MULTIFACE_LAYER=Registry.register(Registries.BLOCK,Identifier.of("erydon","test_layer_multiface"),new Block(Block.Settings.create().nonOpaque()) {
             { setDefaultState(getDefaultState().with(LAYERS,4).with(Properties.DOWN,true).with(Properties.UP,false)
                     .with(Properties.NORTH,false).with(Properties.SOUTH,false).with(Properties.EAST,false).with(Properties.WEST,false)); }
             @Override protected void appendProperties(StateManager.Builder<Block,BlockState> builder) {
@@ -77,7 +77,7 @@ public final class FinialCopingFixture implements ModInitializer {
                 com.oliver.daedalon.block.FinialSupport.Profile.SHALLOW_LOWER,com.oliver.daedalon.block.FinialSupport.Profile.SHALLOW_UPPER,
                 com.oliver.daedalon.block.FinialSupport.Profile.STEEP_LOWER,com.oliver.daedalon.block.FinialSupport.Profile.STEEP_UPPER}) {
             String suffix=profile==com.oliver.daedalon.block.FinialSupport.Profile.SLOPE ? "slope" : "slope_"+profile.asString();
-            SLOPES.put(profile,Registry.register(Registries.BLOCK,new Identifier("erydon","test_"+suffix),new Block(Block.Settings.create().nonOpaque()) {
+            SLOPES.put(profile,Registry.register(Registries.BLOCK,Identifier.of("erydon","test_"+suffix),new Block(Block.Settings.create().nonOpaque()) {
                 @Override protected void appendProperties(StateManager.Builder<Block,BlockState> builder) {
                     builder.add(Properties.BLOCK_HALF,SHAPE,Properties.HORIZONTAL_FACING);
                 }
@@ -89,7 +89,7 @@ public final class FinialCopingFixture implements ModInitializer {
     }
     private static Block registerCoping(String path) {
         boolean grand=path.endsWith("_grand");
-        return Registry.register(Registries.BLOCK,new Identifier("erydon",path),
+        return Registry.register(Registries.BLOCK,Identifier.of("erydon",path),
                 new Block(Block.Settings.create().nonOpaque().dynamicBounds()) {
                     private final java.util.Map<BlockState,VoxelShape> shapes=new java.util.HashMap<>();
                     { setDefaultState(getDefaultState().with(POST,false).with(OFFSET,false).with(SURFACE,Surface.FLAT)

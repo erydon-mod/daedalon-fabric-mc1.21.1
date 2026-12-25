@@ -104,11 +104,11 @@ public final class OlympianCompletionGameTests {
     private static List<Identifier> familyIds(String subject, String form) {
         List<Identifier> ids = new ArrayList<>();
         for (DecorMaterial material : DecorMaterial.values()) {
-            ids.add(new Identifier("daedalon", material.id() + "_" + subject + "_" + form));
-            ids.add(new Identifier("daedalon", material.id() + "_aged_" + subject + "_" + form));
+            ids.add(Identifier.of("daedalon", material.id() + "_" + subject + "_" + form));
+            ids.add(Identifier.of("daedalon", material.id() + "_aged_" + subject + "_" + form));
         }
         for (DecorMetal metal : DecorMetal.values()) {
-            ids.add(new Identifier("daedalon", metal.id() + "_" + subject + "_" + form));
+            ids.add(Identifier.of("daedalon", metal.id() + "_" + subject + "_" + form));
         }
         return ids;
     }

@@ -34,7 +34,7 @@ final class FriezeSurfaceProjectionTest {
         int checked = 0;
         for (String style : List.of("corinthian", "ionic", "gothic", "byzantine")) {
             var definition = ObjMeshDefinition.load(resources,
-                    new Identifier("daedalon", "models/mesh/" + style + "_frieze.json"));
+                    Identifier.of("daedalon", "models/mesh/" + style + "_frieze.json"));
             assertTrue(definition.forceUvProjection());
             assertTrue(definition.faceOrientedUvs());
             assertEquals(6, definition.boxProjectionSpan());

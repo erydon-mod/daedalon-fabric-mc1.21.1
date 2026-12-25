@@ -155,7 +155,7 @@ final class DaedalonReiGroupsTest {
 
     private Catalogue bundledCatalogue() throws Exception {
         try (var vocabulary = getClass().getResourceAsStream("/assets/daedalon/search_vocabulary.json");
-             var inventory = getClass().getResourceAsStream("/data/daedalon/tags/items/daedalon_items.json")) {
+             var inventory = getClass().getResourceAsStream("/data/daedalon/tags/item/daedalon_items.json")) {
             assertNotNull(vocabulary);
             assertNotNull(inventory);
             var index = DaedalonSearchIndex.read(new InputStreamReader(vocabulary, StandardCharsets.UTF_8));

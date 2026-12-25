@@ -27,7 +27,7 @@ public final class DecorAssemblySelectionGameTests {
         world.setBlockState(neighbour, Blocks.GOLD_BLOCK.getDefaultState(), Block.NOTIFY_ALL);
         for (String id : new String[]{"bronze_monopteros_dome", "calacattum_gothic_fountain_basin",
                 "calacattum_georgian_fountain_basin", "calacattum_greek_fountain_basin"}) {
-            Block block = Registries.BLOCK.get(new Identifier("daedalon", id));
+            Block block = Registries.BLOCK.get(Identifier.of("daedalon", id));
             for (BlockState state : block.getStateManager().getStates()) {
                 world.setBlockState(anchor, state, Block.NOTIFY_ALL);
                 Set<BlockPos> expected = new HashSet<>();

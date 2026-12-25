@@ -17,7 +17,7 @@ class PackagedCatalogueSafetyTests(unittest.TestCase):
             for directory in (
                 DAEDALON_ASSETS / "blockstates",
                 DAEDALON_ASSETS / "models/item",
-                RESOURCES / "data/daedalon/loot_tables/blocks",
+                RESOURCES / "data/daedalon/loot_table/blocks",
             )
             for path in directory.glob("*.json")
         }
@@ -39,7 +39,7 @@ class PackagedCatalogueSafetyTests(unittest.TestCase):
             audit.validate_catalogue_resources(self.entries | {"assets/daedalon/models/item/obeliskos_part.json"})
 
     def test_item_only_selectors_cannot_gain_blockstates_or_loot(self) -> None:
-        for prefix in ("assets/daedalon/blockstates", "data/daedalon/loot_tables/blocks"):
+        for prefix in ("assets/daedalon/blockstates", "data/daedalon/loot_table/blocks"):
             with self.subTest(prefix=prefix), self.assertRaises(AssertionError):
                 audit.validate_catalogue_resources(self.entries | {f"{prefix}/silver_olympian_god_statue.json"})
 

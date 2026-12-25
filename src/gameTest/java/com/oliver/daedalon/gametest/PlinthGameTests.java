@@ -2,7 +2,8 @@ package com.oliver.daedalon.gametest;
 
 import com.oliver.daedalon.block.PlinthBlock;
 import com.oliver.daedalon.client.search.PlinthSearchVocabulary;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.Item;
+import net.minecraft.item.tooltip.TooltipType;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -28,8 +29,8 @@ import net.minecraft.util.math.Vec3d;
 public final class PlinthGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void fountainSearchAndTooltipsCoverEveryPlinth(TestContext context) {
-        var fountain = TagKey.of(RegistryKeys.ITEM, new Identifier("daedalon", "fountain"));
-        var waterFeature = TagKey.of(RegistryKeys.ITEM, new Identifier("daedalon", "water_feature"));
+        var fountain = TagKey.of(RegistryKeys.ITEM, Identifier.of("daedalon", "fountain"));
+        var waterFeature = TagKey.of(RegistryKeys.ITEM, Identifier.of("daedalon", "water_feature"));
         int count = 0;
         for (Block block : Registries.BLOCK) {
             if (!(block instanceof PlinthBlock plinth) || !plinth.supportsFountains()) continue;
@@ -40,8 +41,8 @@ public final class PlinthGameTests {
             var terms = PlinthSearchVocabulary.terms(stack);
             context.assertTrue(terms.contains("fountain") && terms.contains("fountains"),
                     "All browser aliases must include singular and plural fountain searches");
-            for (var tooltipContext : new TooltipContext[]{TooltipContext.BASIC, TooltipContext.BASIC.withCreative()}) {
-                var tooltip = stack.getTooltip(null, tooltipContext);
+            for (var tooltipContext : new TooltipType[]{TooltipType.BASIC, TooltipType.BASIC.withCreative()}) {
+                var tooltip = stack.getTooltip(Item.TooltipContext.DEFAULT, null, tooltipContext);
                 for (String key : new String[]{"tooltip.daedalon.plinth.fountain", "tooltip.daedalon.plinth.fountain_use"}) {
                     context.assertTrue(tooltip.stream().anyMatch(line -> line.getContent() instanceof TranslatableTextContent text
                                     && text.getKey().equals(key)),
@@ -72,7 +73,7 @@ public final class PlinthGameTests {
             for (BlockState dry : block.getStateManager().getStates()) {
                 if (dry.get(PlinthBlock.WATERLOGGED)) continue;
                 world.setBlockState(pos, dry, Block.NOTIFY_ALL);
-                context.assertTrue(!plinth.canFillWithFluid(world, pos, dry, Fluids.LAVA), "Plinths must reject lava");
+                context.assertTrue(!plinth.canFillWithFluid(null, world, pos, dry, Fluids.LAVA), "Plinths must reject lava");
                 context.assertTrue(plinth.tryFillWithFluid(world, pos, dry, Fluids.WATER.getStill(false)),
                         "Every plinth state must accept water");
                 BlockState wet = world.getBlockState(pos);
@@ -81,7 +82,7 @@ public final class PlinthGameTests {
                 var saved = BlockState.CODEC.encodeStart(NbtOps.INSTANCE, wet).result().orElseThrow();
                 context.assertTrue(BlockState.CODEC.parse(NbtOps.INSTANCE, saved).result().orElseThrow() == wet,
                         "Waterlogging must survive save and load");
-                context.assertTrue(plinth.tryDrainFluid(world, pos, wet).isOf(Items.WATER_BUCKET), "Bucket must recover water");
+                context.assertTrue(plinth.tryDrainFluid(null, world, pos, wet).isOf(Items.WATER_BUCKET), "Bucket must recover water");
                 context.assertTrue(world.getBlockState(pos) == dry, "Draining must leave the plinth intact");
             }
         }
@@ -96,7 +97,7 @@ public final class PlinthGameTests {
         BlockPos pos = context.getAbsolutePos(new BlockPos(2, 2, 2));
         world.setBlockState(pos.down(), Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
         for (PlinthBlock.Style style : PlinthBlock.Style.values()) {
-            var block = Registries.BLOCK.get(new Identifier("daedalon", "aganite_" + style.styleId() + "_plinth"));
+            var block = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_" + style.styleId() + "_plinth"));
             world.setBlockState(pos, Blocks.WATER.getDefaultState(), Block.NOTIFY_ALL);
             var placement = new ItemPlacementContext(player, Hand.MAIN_HAND, block.asItem().getDefaultStack(),
                     new BlockHitResult(Vec3d.ofBottomCenter(pos), Direction.UP, pos.down(), false));
@@ -117,7 +118,7 @@ public final class PlinthGameTests {
             BlockPos pos = origin.add(style.ordinal(), 0, 1);
             world.setBlockState(pos.down(), Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
             world.setBlockState(pos.south().down(), Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
-            BlockState state = Registries.BLOCK.get(new Identifier("daedalon", "aganite_" + style.styleId() + "_plinth"))
+            BlockState state = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_" + style.styleId() + "_plinth"))
                     .getDefaultState().with(PlinthBlock.SIZE, PlinthBlock.Size.SMALL);
             world.setBlockState(pos, state, Block.NOTIFY_ALL);
             // Water must meet the plinth before finding an easier downhill route.

@@ -13,7 +13,7 @@ class SearchTagSafetyTests(unittest.TestCase):
                 path.stem: load_json(path)
                 for path in (DAEDALON_DATA / f"tags/{kind}").glob("*.json")
             }
-            for kind in ("blocks", "items")
+            for kind in ("block", "item")
         }
         # Item models and placed blockstates provide an independent public-item
         # inventory: helper blocks have no item, while the emblem has no block.
@@ -31,7 +31,7 @@ class SearchTagSafetyTests(unittest.TestCase):
         cls.selector_refs = {f"daedalon:{item_id}" for item_id in cls.selector_ids}
         cls.resolved: dict[tuple[str, str], frozenset[str]] = {}
 
-    def members(self, tag: str, visiting: tuple[str, ...] = (), kind: str = "items") -> frozenset[str]:
+    def members(self, tag: str, visiting: tuple[str, ...] = (), kind: str = "item") -> frozenset[str]:
         self.assertIn(tag, self.tags[kind], f"Missing {kind} tag: {tag}")
         self.assertNotIn(tag, visiting, f"Cyclic tag reference: {(*visiting, tag)}")
         key = (kind, tag)
@@ -44,7 +44,7 @@ class SearchTagSafetyTests(unittest.TestCase):
                 self.assertTrue(value.startswith("#daedalon:"), (tag, value))
                 values.update(self.members(value.removeprefix("#daedalon:"), (*visiting, tag), kind))
             else:
-                self.assertIn(value, self.public_refs if kind == "items" else self.block_refs, (tag, value))
+                self.assertIn(value, self.public_refs if kind == "item" else self.block_refs, (tag, value))
                 values.add(value)
         result = frozenset(values)
         self.resolved[key] = result
@@ -56,9 +56,9 @@ class SearchTagSafetyTests(unittest.TestCase):
         self.assertEqual(5306, len(self.public_refs))
         self.assertEqual(self.block_refs, self.members("daedalon_blocks"))
         self.assertEqual(self.public_refs, self.members("daedalon_items"))
-        for name in self.tags["blocks"]:
-            self.assertEqual(self.members(name, kind="blocks"), self.members(name) & self.block_refs, name)
-        for name, tag in self.tags["items"].items():
+        for name in self.tags["block"]:
+            self.assertEqual(self.members(name, kind="block"), self.members(name) & self.block_refs, name)
+        for name, tag in self.tags["item"].items():
             with self.subTest(tag=name):
                 self.assertIs(tag["replace"], False)
                 self.assertEqual(len(tag["values"]), len(set(tag["values"])))
@@ -100,10 +100,10 @@ class SearchTagSafetyTests(unittest.TestCase):
         self.assertEqual(stone, self.members("rock"))
         self.assertEqual(metal, self.members("metallic"))
         self.assertEqual(metal, self.members("bronze") | self.members("silver"))
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             for name, expected in (("stone", stone), ("metal", metal)):
                 shared = load_json(DAEDALON_DATA / f"../material/tags/{kind}/{name}.json")
-                self.assertEqual(expected if kind == "items" else expected & self.block_refs,
+                self.assertEqual(expected if kind == "item" else expected & self.block_refs,
                                  set(shared["values"]), (kind, name))
         # Glaux is one named bronze character, rather than a material family.
         self.assertIn("daedalon:glaux", self.members("bronze"))
@@ -134,7 +134,7 @@ class SearchTagSafetyTests(unittest.TestCase):
         self.assertEqual(54, len(expected))
         for tag in ("entasis", "column_shaft", "reeded"):
             self.assertEqual(expected, self.members(tag))
-            self.assertEqual(expected, self.members(tag, kind="blocks"))
+            self.assertEqual(expected, self.members(tag, kind="block"))
 
     def test_practical_shape_synonyms_resolve_to_the_intended_families(self) -> None:
         for alias, source in {
@@ -184,8 +184,8 @@ class SearchTagSafetyTests(unittest.TestCase):
         self.assertEqual(expected, self.members("sculpture"))
         self.assertTrue(self.members("bust") <= self.members("statue"))
         self.assertTrue(self.selector_refs <= self.members("statue"))
-        self.assertEqual(expected & self.block_refs, self.members("statue", kind="blocks"))
-        self.assertFalse(self.selector_refs & self.members("statue", kind="blocks"))
+        self.assertEqual(expected & self.block_refs, self.members("statue", kind="block"))
+        self.assertFalse(self.selector_refs & self.members("statue", kind="block"))
 
     def test_greek_and_roman_names_find_every_finish_of_the_same_subject(self) -> None:
         # Independent identity table: aliases must not leak into other gods.
@@ -282,7 +282,7 @@ class SearchTagSafetyTests(unittest.TestCase):
         )
         self.assertEqual(270, len(supported))
         self.assertEqual(supported, self.members("fountain_plinth"))
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             with self.subTest(kind=kind):
                 louterion = self.members("louterion_basin", kind=kind)
                 self.assertEqual(louterion, self.members("louterion", kind=kind))

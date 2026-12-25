@@ -41,7 +41,7 @@ class MetalDecorSafetyTests(unittest.TestCase):
                     load_json(DAEDALON_ASSETS / f"models/item/{ids[0]}.json"),
                     load_json(DAEDALON_ASSETS / f"models/item/{block_id}.json"),
                 )
-                loot = load_json(DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json")
+                loot = load_json(DAEDALON_DATA / f"loot_table/blocks/{block_id}.json")
                 self.assertEqual(f"daedalon:{block_id}", loot["pools"][0]["entries"][0]["name"])
                 for locale, entries in languages.items():
                     label = entries[f"block.daedalon.{block_id}"]
@@ -51,15 +51,15 @@ class MetalDecorSafetyTests(unittest.TestCase):
         self.assertTrue(metal_ids <= set(all_block_ids()))
 
     def test_metal_tags_exclude_stone_and_fountain_plinths(self) -> None:
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             tags = DAEDALON_DATA / f"tags/{kind}"
             bronze = set(load_json(tags / "bronze.json")["values"])
             silver = set(load_json(tags / "silver.json")["values"])
-            self.assertEqual(81 if kind == "items" else 80, len(bronze))
+            self.assertEqual(81 if kind == "item" else 80, len(bronze))
             self.assertIn("daedalon:glaux", bronze)
-            self.assertEqual(77 if kind == "items" else 76, len(silver))
-            self.assertEqual(kind == "items", "daedalon:bronze_olympian_god_statue" in bronze)
-            self.assertEqual(kind == "items", "daedalon:silver_olympian_god_statue" in silver)
+            self.assertEqual(77 if kind == "item" else 76, len(silver))
+            self.assertEqual(kind == "item", "daedalon:bronze_olympian_god_statue" in bronze)
+            self.assertEqual(kind == "item", "daedalon:silver_olympian_god_statue" in silver)
             self.assertEqual(bronze | silver, set(load_json(DAEDALON_DATA / f"../material/tags/{kind}/metal.json")["values"]))
             self.assertTrue((bronze | silver).isdisjoint(load_json(DAEDALON_DATA / f"../material/tags/{kind}/stone.json")["values"]))
             self.assertFalse((tags / "gold.json").exists())

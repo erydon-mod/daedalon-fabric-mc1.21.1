@@ -86,17 +86,17 @@ class DaedalonStoneFinishLabelsPackTest {
         assertTrue(textures.isEmpty());
         for (String namespace : List.of("erydon", "daedalon", "minecraft")) {
             for (String suffix : List.of("", "_s", "_n")) {
-                assertNull(pack.open(ResourceType.CLIENT_RESOURCES, new Identifier(namespace,
+                assertNull(pack.open(ResourceType.CLIENT_RESOURCES, Identifier.of(namespace,
                         "textures/block/glacium_block" + suffix + ".png")));
             }
         }
-        assertNull(pack.open(ResourceType.SERVER_DATA, new Identifier("daedalon", "lang/en_us.json")));
-        assertNull(pack.open(ResourceType.CLIENT_RESOURCES, new Identifier("erydon", "lang/en_us.json")));
+        assertNull(pack.open(ResourceType.SERVER_DATA, Identifier.of("daedalon", "lang/en_us.json")));
+        assertNull(pack.open(ResourceType.CLIENT_RESOURCES, Identifier.of("erydon", "lang/en_us.json")));
     }
 
     private static JsonObject labels(ResourcePack pack, String language) throws Exception {
         try (var stream = pack.open(ResourceType.CLIENT_RESOURCES,
-                new Identifier("daedalon", "lang/" + language + ".json")).get()) {
+                Identifier.of("daedalon", "lang/" + language + ".json")).get()) {
             return JsonParser.parseString(new String(stream.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
         }
     }

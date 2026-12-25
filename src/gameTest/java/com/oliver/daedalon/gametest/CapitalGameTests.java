@@ -39,7 +39,8 @@ public final class CapitalGameTests {
         private boolean sneaking;
         private Text message;
         WarningPlayer(MinecraftServer server,ServerWorld world) {
-            super(server,world,new GameProfile(java.util.UUID.randomUUID(),"capital-warning"));
+            super(server, world, new GameProfile(java.util.UUID.randomUUID(), "capital-warning"),
+                    net.minecraft.network.packet.c2s.common.SyncedClientOptions.createDefault());
         }
         @Override public boolean isCreativeLevelTwoOp() { return true; }
         @Override public boolean isSneaking() { return sneaking; }
@@ -55,20 +56,20 @@ public final class CapitalGameTests {
         BlockPos anchor=context.getAbsolutePos(new BlockPos(2,2,2));
         var player=new WarningPlayer(world.getServer(),world);
         var stick=Items.DEBUG_STICK.getDefaultStack();
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"size");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"size");
         player.held=stick;
         var hit=new BlockHitResult(Vec3d.ofCenter(anchor),Direction.UP,anchor,false);
         var usage=new ItemUsageContext(player,Hand.MAIN_HAND,hit);
         int checked=0;
         for(var style:CapitalBlock.Style.values()) {
-            var capital=(CapitalBlock)Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon","aganite_"+style.name().toLowerCase(java.util.Locale.ROOT)+"_capital"));
+            var capital=(CapitalBlock)Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon","aganite_"+style.name().toLowerCase(java.util.Locale.ROOT)+"_capital"));
             for(int y=0;y<2;y++) for(int x=0;x<2;x++) for(int z=0;z<2;z++) {
                 if(x+y+z==0) continue;
                 world.setBlockState(anchor,capital.getDefaultState(),Block.NOTIFY_ALL);
                 BlockPos obstruction=anchor.add(x,y,z);
                 world.setBlockState(obstruction,Blocks.STONE.getDefaultState(),Block.NOTIFY_ALL);
                 player.held=ItemStack.EMPTY; player.sneaking=true; player.message=null;
-                context.assertTrue(capital.onUse(world.getBlockState(anchor),world,anchor,player,Hand.MAIN_HAND,hit).isAccepted(),
+                context.assertTrue(capital.onUseWithItem(player.getMainHandStack(), world.getBlockState(anchor),world,anchor,player,Hand.MAIN_HAND,hit).isAccepted(),
                         "A capital must grow beside existing construction");
                 context.assertTrue(player.message==null && world.getBlockState(anchor).get(CapitalBlock.SIZE)==CapitalBlock.Size.DOUBLE
                         && world.getBlockState(obstruction).isOf(Blocks.STONE),"Empty-hand growth changed the neighbour or warned");
@@ -84,7 +85,7 @@ public final class CapitalGameTests {
                                 "Every unobstructed capital cell must retain its owner");
                 }
                 player.held=ItemStack.EMPTY; player.sneaking=true; player.message=null;
-                capital.onUse(world.getBlockState(anchor),world,anchor,player,Hand.MAIN_HAND,hit);
+                capital.onUseWithItem(player.getMainHandStack(), world.getBlockState(anchor),world,anchor,player,Hand.MAIN_HAND,hit);
                 context.assertTrue(world.getBlockState(anchor).get(CapitalBlock.SIZE)==CapitalBlock.Size.STANDARD
                         && world.getBlockState(obstruction).isOf(Blocks.STONE) && player.message==null,
                         "Shrinking must preserve construction and remain silent");
@@ -108,7 +109,7 @@ public final class CapitalGameTests {
         player.setStackInHand(Hand.MAIN_HAND,stick);
         int checked=0;
         for (var style:CapitalBlock.Style.values()) {
-            var capital=(CapitalBlock)Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon","aganite_"+style.name().toLowerCase(java.util.Locale.ROOT)+"_capital"));
+            var capital=(CapitalBlock)Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon","aganite_"+style.name().toLowerCase(java.util.Locale.ROOT)+"_capital"));
             for (int y=0;y<2;y++) for (int x=0;x<2;x++) for (int z=0;z<2;z++)
                 for (var offset:java.util.List.of(CapitalPartBlock.X,CapitalPartBlock.Y,CapitalPartBlock.Z)) {
                     world.setBlockState(anchor,capital.getDefaultState().with(CapitalBlock.SIZE,CapitalBlock.Size.DOUBLE),Block.NOTIFY_ALL);
@@ -119,11 +120,11 @@ public final class CapitalGameTests {
                         context.assertTrue(anchor.equals(CapitalPartBlock.resolveAnchorPos(world,clicked,world.getBlockState(clicked))),"Corrupt offsets must resolve the same capital");
                         context.assertTrue(!world.getBlockState(clicked).getOutlineShape(world,clicked).isEmpty(),"A corrupt helper must remain selectable");
                     }
-                    stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,offset.getName());
-                    stick.getOrCreateSubNbt("DebugProperty").putString("daedalon:capital_part",offset.getName());
+                    TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,offset.getName());
+                    TestComponents.debug(stick, "daedalon:capital_part",offset.getName());
                     for (String selected:java.util.List.of("size","capital_orientation","size","capital_orientation","size")) {
                         Items.DEBUG_STICK.canMine(world.getBlockState(clicked),world,clicked,player);
-                        context.assertTrue(selected.equals(stick.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)),"Left-click selection must expose only Size and Orientation");
+                        context.assertTrue(selected.equals(TestComponents.data(stick).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)),"Left-click selection must expose only Size and Orientation");
                     }
                     var usage=new ItemUsageContext(player,Hand.MAIN_HAND,new BlockHitResult(Vec3d.ofCenter(clicked),Direction.UP,clicked,false));
                     Items.DEBUG_STICK.useOnBlock(usage);
@@ -152,18 +153,18 @@ public final class CapitalGameTests {
         player.setStackInHand(Hand.MAIN_HAND,stick);
         int checked=0;
         for(var style:CapitalBlock.Style.values()) {
-            var capital=(CapitalBlock)Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon","aganite_"+style.name().toLowerCase(java.util.Locale.ROOT)+"_capital"));
+            var capital=(CapitalBlock)Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon","aganite_"+style.name().toLowerCase(java.util.Locale.ROOT)+"_capital"));
             BlockState large=capital.getDefaultState().with(CapitalBlock.SIZE,CapitalBlock.Size.DOUBLE);
             world.setBlockState(anchor,large,Block.NOTIFY_ALL);
             for(int y=0;y<2;y++) for(int x=0;x<2;x++) for(int z=0;z<2;z++) {
                 BlockPos clicked=anchor.add(x,y,z);
                 var usage=new ItemUsageContext(player,Hand.MAIN_HAND,new BlockHitResult(Vec3d.ofCenter(clicked),Direction.UP,clicked,false));
-                stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"capital_orientation");
+                TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"capital_orientation");
                 Items.DEBUG_STICK.useOnBlock(usage);
                 context.assertTrue(capital.orientation(world.getBlockState(anchor))==CapitalOrientation.DIAGONAL,"Every capital cell must edit its anchor orientation");
                 player.setSneaking(true); Items.DEBUG_STICK.useOnBlock(usage); player.setSneaking(false);
                 context.assertTrue(capital.orientation(world.getBlockState(anchor))==CapitalOrientation.STRAIGHT,"Reverse cycle must work from the same cell");
-                stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"size");
+                TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"size");
                 Items.DEBUG_STICK.useOnBlock(usage);
                 context.assertTrue(world.getBlockState(anchor).get(CapitalBlock.SIZE)==CapitalBlock.Size.STANDARD,"Every capital cell must shrink its anchor");
                 for(int py=0;py<2;py++) for(int px=0;px<2;px++) for(int pz=0;pz<2;pz++) {
@@ -206,7 +207,7 @@ public final class CapitalGameTests {
             var restoredLegacy = BlockState.CODEC.parse(NbtOps.INSTANCE, legacy).result().orElseThrow();
             context.assertTrue(restoredLegacy == original, "Legacy saves without orientation must remain straight");
             world.setBlockState(pos, original, Block.NOTIFY_ALL);
-            stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "capital_orientation");
+            TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "capital_orientation");
             for (int step = 1; step <= variants; step++) {
                 Items.DEBUG_STICK.useOnBlock(usage);
                 BlockState current = world.getBlockState(pos);
@@ -239,7 +240,7 @@ public final class CapitalGameTests {
         BlockPos anchor = support.up();
         world.setBlockState(support, Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
         var player = context.createMockCreativeServerPlayerInWorld();
-        var capital = (CapitalBlock) Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_greek_ionic_capital"));
+        var capital = (CapitalBlock) Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_greek_ionic_capital"));
         var hit = new BlockHitResult(Vec3d.ofBottomCenter(anchor), Direction.UP, support, false);
         Direction[] fronts = {Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST};
         CapitalOrientation[] turns = {CapitalOrientation.STRAIGHT, CapitalOrientation.STRAIGHT_90,
@@ -263,7 +264,7 @@ public final class CapitalGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, tickLimit = 200)
     public void doubleCapitalOccupiesAndReleasesEightCells(TestContext context) {
         var world = context.getWorld();
-        Block block = Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_tuscan_capital"));
+        Block block = Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_tuscan_capital"));
         BlockPos anchor = context.getAbsolutePos(new BlockPos(2, 2, 2));
         BlockState large = block.getDefaultState().with(CapitalBlock.SIZE, CapitalBlock.Size.DOUBLE);
         world.setBlockState(anchor, large, Block.NOTIFY_ALL);
@@ -293,7 +294,7 @@ public final class CapitalGameTests {
         var world = context.getWorld();
         BlockPos support = context.getAbsolutePos(new BlockPos(2, 2, 2));
         BlockPos anchor = support.up();
-        Block capitalBlock = Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_tuscan_capital"));
+        Block capitalBlock = Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_tuscan_capital"));
         var player = context.createMockCreativeServerPlayerInWorld();
         player.changeGameMode(GameMode.CREATIVE);
         for (int x = 0; x < 2; x++) for (int z = 0; z < 2; z++)
@@ -375,7 +376,7 @@ public final class CapitalGameTests {
     public void transitionsRefreshWhenAnySupportCellChangesAndStayOffCircularColumns(TestContext context) {
         var world = context.getWorld();
         BlockPos anchor = context.getAbsolutePos(new BlockPos(2, 2, 2));
-        var capital = (CapitalBlock) Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_tuscan_capital"));
+        var capital = (CapitalBlock) Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_tuscan_capital"));
         for (int x = 0; x < 2; x++) for (int z = 0; z < 2; z++)
             world.setBlockState(anchor.add(x, -1, z), LargeColumnFixture.SQUARE.getDefaultState(), Block.NOTIFY_ALL);
         world.setBlockState(anchor, capital.getDefaultState().with(CapitalBlock.SIZE, CapitalBlock.Size.DOUBLE), Block.NOTIFY_ALL);
@@ -405,10 +406,10 @@ public final class CapitalGameTests {
         if (!hasRealErydon(context)) { context.complete(); return; }
         var world = context.getWorld();
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 4, 3));
-        var capital = (CapitalBlock) Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_tuscan_capital"));
+        var capital = (CapitalBlock) Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_tuscan_capital"));
         var player = new WarningPlayer(world.getServer(), world);
         for (String form : java.util.List.of("square", "gothic")) {
-            Block column = Registries.BLOCK.get(new net.minecraft.util.Identifier("erydon", "aganite_column_" + form));
+            Block column = Registries.BLOCK.get(net.minecraft.util.Identifier.of("erydon", "aganite_column_" + form));
             context.assertTrue(!column.getDefaultState().isAir(), "The real ERYDON column must be installed");
             world.setBlockState(anchor.down(2), column.getDefaultState(), Block.NOTIFY_ALL);
             world.setBlockState(anchor.down(), column.getDefaultState(), Block.NOTIFY_ALL);
@@ -449,12 +450,12 @@ public final class CapitalGameTests {
                 && capability.getAsBoolean();
         var world = context.getWorld();
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 4, 3));
-        var capital = (CapitalBlock) Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_greek_ionic_capital"));
+        var capital = (CapitalBlock) Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_greek_ionic_capital"));
         var ready = capital.getDefaultState().with(CapitalBlock.IONIC_ORIENTATION, CapitalOrientation.STRAIGHT_180);
         var player = new WarningPlayer(world.getServer(), world);
         player.sneaking = true;
         for (String form : java.util.List.of("square", "gothic")) {
-            Block column = Registries.BLOCK.get(new net.minecraft.util.Identifier("erydon", "aganite_column_" + form));
+            Block column = Registries.BLOCK.get(net.minecraft.util.Identifier.of("erydon", "aganite_column_" + form));
             var straight = form.equals("square") ? CapitalTransition.SQUARE_SHAFT : CapitalTransition.GOTHIC_SHAFT;
             var diagonal = form.equals("square") ? CapitalTransition.SQUARE_SHAFT_DIAGONAL : CapitalTransition.GOTHIC_SHAFT_DIAGONAL;
             var shaft = withNamed(column.getDefaultState(), "capital", "none");
@@ -493,10 +494,10 @@ public final class CapitalGameTests {
         if (!hasRealErydon(context)) { context.complete(); return; }
         var world = context.getWorld();
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 4, 3));
-        var capital = (CapitalBlock) Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_tuscan_capital"));
+        var capital = (CapitalBlock) Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_tuscan_capital"));
         var player = new WarningPlayer(world.getServer(), world);
         for (String form : java.util.List.of("square", "gothic")) {
-            Block column = Registries.BLOCK.get(new net.minecraft.util.Identifier("erydon", "aganite_column_" + form));
+            Block column = Registries.BLOCK.get(net.minecraft.util.Identifier.of("erydon", "aganite_column_" + form));
             CapitalTransition head = form.equals("square") ? CapitalTransition.SQUARE : CapitalTransition.GOTHIC;
             CapitalTransition shaft = form.equals("square") ? CapitalTransition.SQUARE_SHAFT : CapitalTransition.GOTHIC_SHAFT;
             for (int x = 0; x < 2; x++) for (int z = 0; z < 2; z++) {
@@ -527,7 +528,7 @@ public final class CapitalGameTests {
     }
 
     private static void clickColumn(Block column, ServerWorld world, BlockPos pos, WarningPlayer player) {
-        column.onUse(world.getBlockState(pos), world, pos, player, Hand.MAIN_HAND,
+        world.getBlockState(pos).onUseWithItem(player.getMainHandStack(), world, player, Hand.MAIN_HAND,
                 new BlockHitResult(new Vec3d(pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ()), Direction.NORTH, pos, false));
     }
 
@@ -535,7 +536,7 @@ public final class CapitalGameTests {
     public void pilasterTracksStructuralFacing(TestContext context) {
         var world = context.getWorld();
         BlockPos pos = context.getAbsolutePos(new BlockPos(2, 2, 2));
-        var block = (CapitalBlock) Registries.BLOCK.get(new net.minecraft.util.Identifier("daedalon", "aganite_greek_ionic_capital"));
+        var block = (CapitalBlock) Registries.BLOCK.get(net.minecraft.util.Identifier.of("daedalon", "aganite_greek_ionic_capital"));
         var standard = block.getDefaultState().with(block.orientationProperty(), CapitalOrientation.DIAGONAL);
         var fit = CapitalBlock.SUPPORT;
         var face = net.minecraft.state.property.Properties.HORIZONTAL_FACING;

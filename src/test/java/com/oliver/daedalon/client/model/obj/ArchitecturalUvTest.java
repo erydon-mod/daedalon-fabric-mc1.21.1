@@ -20,7 +20,7 @@ final class ArchitecturalUvTest {
                 "capital_roman_composite", "capital_tuscan", "corbel_baroque", "corbel_corinthian", "corbel_georgian",
                 "corbel_ionic", "corbel_renaissance", "byzantine_panel", "corinthian_panel", "georgian_panel",
                 "gothic_panel", "renaissance_panel", "byzantine_frieze", "corinthian_frieze", "gothic_frieze", "ionic_frieze")) {
-            var definition = ObjMeshDefinition.load(resources, new Identifier("daedalon", "models/mesh/" + model + ".json"));
+            var definition = ObjMeshDefinition.load(resources, Identifier.of("daedalon", "models/mesh/" + model + ".json"));
             var data = ObjMeshParser.parse(resources, definition);
             var positions = MeshTestResources.transformed(definition, data);
             double span = Math.max(ObjMeshData.Bounds.of(positions).largestSpan(), definition.boxProjectionSpan());

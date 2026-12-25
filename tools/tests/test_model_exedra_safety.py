@@ -62,7 +62,7 @@ class ExedraSafetyTests(unittest.TestCase):
                     expected = f'daedalon:mesh/{block_id}' if width == 3 else f'daedalon:mesh/internal/{block_id}_{width}m'
                     self.assertEqual({'model': expected}, variants[f'width={width},facing={facing}'])
             self.assertEqual('daedalon:block/mesh/exedra_display', load_json(DAEDALON_ASSETS / f'models/item/{block_id}.json')['parent'])
-            loot = load_json(DAEDALON_DATA / f'loot_tables/blocks/{block_id}.json')
+            loot = load_json(DAEDALON_DATA / f'loot_table/blocks/{block_id}.json')
             self.assertEqual(f'daedalon:{block_id}', loot['pools'][0]['entries'][0]['name'])
             for language in languages:
                 self.assertIn('Exedra', language[f'block.daedalon.{block_id}'])

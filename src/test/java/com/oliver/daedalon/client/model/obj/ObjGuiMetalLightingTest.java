@@ -8,11 +8,11 @@ import static org.junit.jupiter.api.Assertions.*;
 final class ObjGuiMetalLightingTest {
     @Test void onlyAuthoredMetalMaterialsReceiveReflections() {
         for (String texture : new String[]{"block/bronze", "block/silver", "block/urn_diota_bronze_handles"}) {
-            assertTrue(ObjGuiMetalLighting.isMetalTexture(new Identifier("daedalon", texture)));
+            assertTrue(ObjGuiMetalLighting.isMetalTexture(Identifier.of("daedalon", texture)));
         }
-        assertFalse(ObjGuiMetalLighting.isMetalTexture(new Identifier("daedalon", "block/statue_spartan_promachos_glacium")));
-        assertFalse(ObjGuiMetalLighting.isMetalTexture(new Identifier("daedalon", "block/white")));
-        assertFalse(ObjGuiMetalLighting.isMetalTexture(new Identifier("other", "block/silver")));
+        assertFalse(ObjGuiMetalLighting.isMetalTexture(Identifier.of("daedalon", "block/statue_spartan_promachos_glacium")));
+        assertFalse(ObjGuiMetalLighting.isMetalTexture(Identifier.of("daedalon", "block/white")));
+        assertFalse(ObjGuiMetalLighting.isMetalTexture(Identifier.of("other", "block/silver")));
     }
 
     @Test void reflectionsFollowSurfaceDirectionAndRemainBoundedAcrossTheHemisphere() {

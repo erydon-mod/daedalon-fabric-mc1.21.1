@@ -31,8 +31,8 @@ public final class LanternSurfaceLaunchProbe implements PreLaunchEntrypoint {
             SharedConstants.createGameVersion();
             Bootstrap.initialize();
             if (RendererAccess.INSTANCE.getRenderer() == null) {
-                RendererAccess.INSTANCE.registerRenderer(FabricLoader.getInstance().isModLoaded("indium")
-                        ? (Renderer) Class.forName("link.infra.indium.renderer.IndiumRenderer").getField("INSTANCE").get(null)
+                RendererAccess.INSTANCE.registerRenderer(FabricLoader.getInstance().isModLoaded("sodium")
+                        ? (Renderer) Class.forName("net.caffeinemc.mods.sodium.client.render.frapi.SodiumRenderer").getField("INSTANCE").get(null)
                         : IndigoRenderer.INSTANCE);
             }
             System.out.println("Testing lanterns with " + RendererAccess.INSTANCE.getRenderer().getClass().getName());
@@ -46,11 +46,11 @@ public final class LanternSurfaceLaunchProbe implements PreLaunchEntrypoint {
 
     private static void check(LanternBlock.Style style) throws Exception {
         var resources = MeshTestResources.packaged();
-        var id = new Identifier("daedalon", "models/mesh/lantern_" + style.id() + ".json");
+        var id = Identifier.of("daedalon", "models/mesh/lantern_" + style.id() + ".json");
         var definition = ObjMeshDefinition.load(resources, id);
         var mesh = ObjMeshParser.parse(resources, definition);
         var baked = ObjMeshBakedModel.bakeGeometry(definition, mesh, WorldTexturePhase.blockSurface());
-        var block = Registry.register(Registries.BLOCK, new Identifier("daedalon", "probe_" + style.id()),
+        var block = Registry.register(Registries.BLOCK, Identifier.of("daedalon", "probe_" + style.id()),
                 new LanternBlock(Block.Settings.copy(Blocks.STONE), style));
         var names = baked.materialNames();
         var renderer = RendererAccess.INSTANCE.getRenderer();

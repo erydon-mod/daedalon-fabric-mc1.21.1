@@ -65,7 +65,7 @@ final class CatalogueUvReviewTest {
     }
 
     private static Map<String, Stats> measure(ResourceManager resources, String name) throws Exception {
-        var id = new Identifier("daedalon", "models/mesh/" + name + ".json");
+        var id = Identifier.of("daedalon", "models/mesh/" + name + ".json");
         var definition = ObjMeshDefinition.load(resources, id);
         var mesh = ObjMeshParser.parse(resources, definition);
         var positions = MeshTestResources.transformed(definition, mesh);

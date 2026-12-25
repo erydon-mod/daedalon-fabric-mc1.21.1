@@ -15,7 +15,7 @@ public final class GpuDetailsGate implements IMixinConfigPlugin {
         var loader = FabricLoader.getInstance();
         enabled = Boolean.getBoolean("daedalon.bench") && Boolean.getBoolean("daedalon.bench.gpuDetails")
                 && Files.isRegularFile(loader.getGameDir().resolve("DAEDALON_BENCHMARK_DISPOSABLE"))
-                && exact("sodium", "0.5.13+mc1.20.1") && exact("iris", "1.7.6+mc1.20.1")
+                && exact("sodium", "0.6.13+mc1.21.1") && exact("iris", "1.8.8+mc1.21.1")
                 && (exact("erydon_frame_recorder", "1.1.1") || exact("erydon_frame_recorder", "1.1.2"));
     }
     private static boolean exact(String id, String version) {

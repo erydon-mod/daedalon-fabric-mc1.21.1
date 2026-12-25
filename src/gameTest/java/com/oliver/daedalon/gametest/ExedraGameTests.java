@@ -42,7 +42,7 @@ public final class ExedraGameTests {
         for (DecorMaterial material : DecorMaterial.values()) {
             for (boolean aged : new boolean[]{false, true}) {
                 String id = material.id() + (aged ? "_aged" : "") + "_exedra";
-                Block block = Registries.BLOCK.get(new Identifier("daedalon", id));
+                Block block = Registries.BLOCK.get(Identifier.of("daedalon", id));
                 context.assertTrue(block instanceof ExedraBlock, "Missing exedra " + id);
                 context.assertTrue(block.getDefaultState().get(ExedraBlock.WIDTH) == 3, "Default must be 3m");
                 context.assertTrue(block.getStateManager().getStates().size() == 24, "Width, facing and diagonal orientation states are needed");
@@ -68,11 +68,11 @@ public final class ExedraGameTests {
                 }
             }
         }
-        Block block = Registries.BLOCK.get(new Identifier("daedalon", "aganite_exedra"));
+        Block block = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_exedra"));
         world.setBlockState(anchor, block.getDefaultState(), Block.NOTIFY_ALL);
         BlockHitResult hit = new BlockHitResult(Vec3d.ofCenter(anchor), Direction.UP, anchor, false);
         // A remembered control absent on this furniture must select width first.
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "offset");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "offset");
         int expectedWidth = 3;
         for (int i = 0; i < 36; i++) {
             Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
@@ -84,7 +84,7 @@ public final class ExedraGameTests {
         context.assertTrue(world.getBlockState(anchor).get(ExedraBlock.WIDTH) == 2, "Sneak must reverse width cycle");
         player.setSneaking(false);
         Items.DEBUG_STICK.canMine(world.getBlockState(anchor), world, anchor, player);
-        context.assertTrue("facing".equals(stick.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)), "Left click must select facing");
+        context.assertTrue("facing".equals(TestComponents.data(stick).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)), "Left click must select facing");
         Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
         context.assertTrue(world.getBlockState(anchor).get(ExedraBlock.FACING) == Direction.SOUTH
                 && world.getBlockState(anchor).get(ExedraBlock.ORIENTATION) == DecorOrientation.DIAGONAL,

@@ -54,7 +54,7 @@ class HedraSafetyTests(unittest.TestCase):
                     expected = f'daedalon:mesh/{block_id}' if width == 3 else f'daedalon:mesh/internal/{block_id}_{width}m'
                     self.assertEqual({'model': expected}, variants[f'width={width},facing={facing}'])
             self.assertEqual('daedalon:block/mesh/hedra_display', load_json(DAEDALON_ASSETS / f'models/item/{block_id}.json')['parent'])
-            self.assertEqual(f'daedalon:{block_id}', load_json(DAEDALON_DATA / f'loot_tables/blocks/{block_id}.json')['pools'][0]['entries'][0]['name'])
+            self.assertEqual(f'daedalon:{block_id}', load_json(DAEDALON_DATA / f'loot_table/blocks/{block_id}.json')['pools'][0]['entries'][0]['name'])
             for language in languages:
                 self.assertIn('Hedra', language[f'block.daedalon.{block_id}'])
         for kind in ('blocks', 'items'):

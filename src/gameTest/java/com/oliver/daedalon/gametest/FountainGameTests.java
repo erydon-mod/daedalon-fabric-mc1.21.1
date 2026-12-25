@@ -54,7 +54,7 @@ public final class FountainGameTests {
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 2, 3));
         for (String name : new String[]{"aganite_louterion_basin", "aganite_aged_louterion_basin",
                 "aganite_pege_fountain", "aganite_aged_pege_fountain"}) {
-            Identifier id = new Identifier("daedalon", name);
+            Identifier id = Identifier.of("daedalon", name);
             LouterionBasinBlock basin = (LouterionBasinBlock) Registries.BLOCK.get(id);
             BlockState dry = basin.getDefaultState();
             var savedWithoutProperties = new NbtCompound();
@@ -77,7 +77,7 @@ public final class FountainGameTests {
                     "A saved waterlogged Louterion from before sizing must stay wet and small");
             world.setBlockState(anchor, dry, Block.NOTIFY_ALL);
 
-            context.assertTrue(basin.tryDrainFluid(world, anchor, dry).isEmpty(), "A dry Louterion cannot supply a bucket");
+            context.assertTrue(basin.tryDrainFluid(null, world, anchor, dry).isEmpty(), "A dry Louterion cannot supply a bucket");
             context.assertTrue(!basin.tryFillWithFluid(world, anchor, dry, Fluids.LAVA.getDefaultState()),
                     "A Louterion only accepts water");
             context.assertTrue(basin.tryFillWithFluid(world, anchor, dry, Fluids.WATER.getStill(false)),
@@ -90,7 +90,7 @@ public final class FountainGameTests {
                     "A filled Louterion must survive a saved state round trip");
             context.assertTrue(!basin.tryFillWithFluid(world, anchor, wet, Fluids.WATER.getStill(false)),
                     "A filled Louterion cannot take a second water bucket");
-            context.assertTrue(basin.tryDrainFluid(world, anchor, wet).isOf(Items.WATER_BUCKET)
+            context.assertTrue(basin.tryDrainFluid(null, world, anchor, wet).isOf(Items.WATER_BUCKET)
                             && world.getBlockState(anchor) == dry,
                     "Draining must return one water bucket and leave the Louterion in place");
             world.setBlockState(anchor, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
@@ -102,7 +102,7 @@ public final class FountainGameTests {
     public void pegeKeepsBothBowlsFilledWhenResized(TestContext context) {
         ServerWorld world = context.getWorld();
         BlockPos owner = context.getAbsolutePos(new BlockPos(3, 2, 3));
-        var pege = (LouterionBasinBlock) Registries.BLOCK.get(new Identifier("daedalon", "aganite_pege_fountain"));
+        var pege = (LouterionBasinBlock) Registries.BLOCK.get(Identifier.of("daedalon", "aganite_pege_fountain"));
         BlockState small = pege.getDefaultState();
         BlockState large = small.with(LouterionBasinBlock.SIZE, TwoSizeDecorBlock.Size.LARGE);
         var wet = large.with(LouterionBasinBlock.WATERLOGGED, true);
@@ -119,7 +119,7 @@ public final class FountainGameTests {
         BlockState smallWet = wet.with(LouterionBasinBlock.SIZE, TwoSizeDecorBlock.Size.SMALL);
         world.setBlockState(owner, smallWet, Block.NOTIFY_ALL);
         context.assertTrue(world.getBlockState(rim).isAir()
-                        && pege.tryDrainFluid(world, owner, smallWet).isOf(Items.WATER_BUCKET)
+                        && pege.tryDrainFluid(null, world, owner, smallWet).isOf(Items.WATER_BUCKET)
                         && world.getBlockState(owner) == small,
                 "Shrinking Pege must release its rim and retain one bucket of water");
         world.setBlockState(owner, Blocks.AIR.getDefaultState(), Block.NOTIFY_ALL);
@@ -131,7 +131,7 @@ public final class FountainGameTests {
         ServerWorld world = context.getWorld();
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 2, 3));
         BlockPos upper = anchor.up();
-        LouterionBasinBlock basin = (LouterionBasinBlock) Registries.BLOCK.get(new Identifier("daedalon", "aganite_louterion_basin"));
+        LouterionBasinBlock basin = (LouterionBasinBlock) Registries.BLOCK.get(Identifier.of("daedalon", "aganite_louterion_basin"));
         BlockState small = basin.getDefaultState().with(LouterionBasinBlock.WATERLOGGED, true);
         BlockState large = small.with(LouterionBasinBlock.SIZE, TwoSizeDecorBlock.Size.LARGE);
         var catalogueStacks = ModItems.catalogueStacks(basin.asItem());
@@ -147,7 +147,7 @@ public final class FountainGameTests {
         world.getServer().getPlayerManager().getOpList().add(new OperatorEntry(player.getGameProfile(), 4, false));
         player.changeGameMode(GameMode.CREATIVE);
         ItemStack stick = Items.DEBUG_STICK.getDefaultStack();
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "size");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "size");
         player.setStackInHand(Hand.MAIN_HAND, stick);
         var lowerHit = new BlockHitResult(Vec3d.ofCenter(anchor), Direction.EAST, anchor, false);
 
@@ -171,14 +171,14 @@ public final class FountainGameTests {
         context.assertTrue(world.getBlockState(anchor) == large && world.getFluidState(anchor).isEmpty(),
                 "Resize must keep the water contained in the same block");
         ItemStack pickedLarge = basin.getPickStack(world, anchor, large);
-        context.assertTrue(ItemStack.canCombine(pickedLarge, largeStack)
-                        && ItemStack.canCombine(basin.getPickStack(world, anchor, small), normalStack),
+        context.assertTrue(ItemStack.areItemsAndComponentsEqual(pickedLarge, largeStack)
+                        && ItemStack.areItemsAndComponentsEqual(basin.getPickStack(world, anchor, small), normalStack),
                 "Pick Block must copy the size using the normal dry catalogue item");
         Box smallBox = LouterionBasinBlock.fullCollisionShape(small).getBoundingBox();
         Box largeBox = LouterionBasinBlock.fullCollisionShape(large).getBoundingBox();
-        context.assertTrue(Math.abs(largeBox.getXLength() - 2 * smallBox.getXLength()) < 1.0E-6
-                        && Math.abs(largeBox.getYLength() - 2 * smallBox.getYLength()) < 1.0E-6
-                        && Math.abs(largeBox.getZLength() - 2 * smallBox.getZLength()) < 1.0E-6
+        context.assertTrue(Math.abs(largeBox.getLengthX() - 2 * smallBox.getLengthX()) < 1.0E-6
+                        && Math.abs(largeBox.getLengthY() - 2 * smallBox.getLengthY()) < 1.0E-6
+                        && Math.abs(largeBox.getLengthZ() - 2 * smallBox.getLengthZ()) < 1.0E-6
                         && DecorPreviewBounds.bounds(large).equals(largeBox),
                 "Large must double all three dimensions and Axiom must see the full placed shape");
         Vec3d bowlCenter = Vec3d.ofCenter(anchor).add(0.0D, 1.36D, 0.0D);
@@ -217,7 +217,7 @@ public final class FountainGameTests {
 
         context.assertTrue(NbtHelper.toBlockState(Registries.BLOCK.getReadOnlyWrapper(), NbtHelper.fromBlockState(large)) == large,
                 "Water and tall size must survive a save round trip together");
-        context.assertTrue(rimBlock.tryDrainFluid(world, upperHit.getBlockPos(), rim).isOf(Items.WATER_BUCKET)
+        context.assertTrue(rimBlock.tryDrainFluid(null, world, upperHit.getBlockPos(), rim).isOf(Items.WATER_BUCKET)
                         && LouterionBasinBlock.isLarge(world.getBlockState(anchor)),
                 "Draining a tall basin from its rim must preserve its size");
         context.assertTrue(world.raycast(downRay).getPos().y < waterHit.getPos().y - 0.05D,
@@ -234,7 +234,7 @@ public final class FountainGameTests {
     public void missingOldLouterionPartsRecoverWithoutReplacingBlocks(TestContext context) {
         ServerWorld world = context.getWorld();
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 2, 3));
-        LouterionBasinBlock basin = (LouterionBasinBlock) Registries.BLOCK.get(new Identifier("daedalon", "aganite_louterion_basin"));
+        LouterionBasinBlock basin = (LouterionBasinBlock) Registries.BLOCK.get(Identifier.of("daedalon", "aganite_louterion_basin"));
         BlockState largeWet = basin.getDefaultState().with(LouterionBasinBlock.SIZE, TwoSizeDecorBlock.Size.LARGE)
                 .with(LouterionBasinBlock.WATERLOGGED, true);
         BlockState loaded = NbtHelper.toBlockState(Registries.BLOCK.getReadOnlyWrapper(), NbtHelper.fromBlockState(largeWet));
@@ -247,7 +247,7 @@ public final class FountainGameTests {
         context.assertTrue(world.getBlockState(anchor) == largeWet && world.getBlockState(anchor.up()).isAir(),
                 "Fixture must represent a saved Large, filled basin that predates part cells");
 
-        context.assertTrue(basin.tryDrainFluid(world, anchor, loaded).isOf(Items.WATER_BUCKET),
+        context.assertTrue(basin.tryDrainFluid(null, world, anchor, loaded).isOf(Items.WATER_BUCKET),
                 "An obstructed old Large basin must still give up its water");
         BlockState dry = world.getBlockState(anchor);
         context.assertTrue(dry == largeWet.with(LouterionBasinBlock.WATERLOGGED, false)
@@ -289,12 +289,12 @@ public final class FountainGameTests {
 
         for (FountainBasinBlock.Style style : FountainBasinBlock.Style.values()) {
             for (FountainBasinBlock.Size size : FountainBasinBlock.Size.values()) {
-                BlockState state = Registries.BLOCK.get(new Identifier("daedalon", "aganite_" + style.idSuffix()))
+                BlockState state = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_" + style.idSuffix()))
                         .getDefaultState().with(FountainBasinBlock.SIZE, size);
                 world.setBlockState(anchor, state, Block.NOTIFY_ALL);
                 FountainBasinBlockEntity basin = (FountainBasinBlockEntity) world.getBlockEntity(anchor);
                 context.assertTrue(basin != null, "Placed basin must have its controller");
-                BlockState plinth = Registries.BLOCK.get(new Identifier("daedalon", "aganite_astragalos_plinth"))
+                BlockState plinth = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_astragalos_plinth"))
                         .getDefaultState().with(PlinthBlock.SIZE, PlinthBlock.Size.LARGE);
                 context.assertTrue(basin.addPlinthUse(plinth) == FountainBasinBlockEntity.AdditionResult.PLINTH_ADDED,
                         "Plinth placement failed for " + style + " " + size);
@@ -317,7 +317,7 @@ public final class FountainGameTests {
                 }
                 BlockHitResult hit = new BlockHitResult(Vec3d.ofCenter(rim), Direction.UP, rim, false);
 
-                stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
+                TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
                 long start = System.nanoTime();
                 for (int toggle = 0; toggle < 64; toggle++) {
                     Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
@@ -335,10 +335,10 @@ public final class FountainGameTests {
 
                 // Waterlogged is last, so ordinary left-click wraps to the primary Basin Size control.
                 Items.DEBUG_STICK.canMine(world.getBlockState(rim), world, rim, player);
-                context.assertTrue("basin_size".equals(stick.getOrCreateNbt()
+                context.assertTrue("basin_size".equals(TestComponents.data(stick)
                         .getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)), "Waterlogged selection must wrap to Basin Size");
                 for (String control : new String[]{"plinth_size", "tiers", "basin_size"}) {
-                    stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, control);
+                    TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, control);
                     Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
                 }
                 context.assertTrue(basin.bowlCount() == 0, "Tier control must cycle independently to none");
@@ -350,15 +350,15 @@ public final class FountainGameTests {
                 Waterloggable proxy = (Waterloggable) world.getBlockState(rim).getBlock();
                 context.assertTrue(proxy.tryFillWithFluid(world, rim, world.getBlockState(rim), Fluids.WATER.getDefaultState()),
                         "Bucket filling through a rim cell must reach the basin");
-                context.assertTrue(proxy.tryDrainFluid(world, rim, world.getBlockState(rim)).isOf(Items.WATER_BUCKET),
+                context.assertTrue(proxy.tryDrainFluid(null, world, rim, world.getBlockState(rim)).isOf(Items.WATER_BUCKET),
                         "Bucket draining through a rim cell must reach the basin");
                 context.assertTrue(world.getFluidState(rim).isEmpty(), "Proxy cells must not create outside water");
 
                 // Loading saved component data must neither erase it nor rebuild the world.
-                var saved = basin.createNbt();
-                basin.readNbt(saved);
-                context.assertTrue(saved.equals(basin.createNbt()), "Component data must survive an NBT round trip");
-                stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
+                var saved = basin.createNbt(world.getRegistryManager());
+                basin.readNbt(saved, world.getRegistryManager());
+                context.assertTrue(saved.equals(basin.createNbt(world.getRegistryManager())), "Component data must survive an NBT round trip");
+                TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
                 Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, hit));
                 context.assertTrue(world.getBlockState(anchor).get(FountainBasinBlock.WATERLOGGED),
                         "The loaded fountain must remain editable");
@@ -377,11 +377,11 @@ public final class FountainGameTests {
         player.changeGameMode(GameMode.CREATIVE);
         player.networkHandler.onTeleportConfirm(new TeleportConfirmC2SPacket(1));
         ItemStack stick = Items.DEBUG_STICK.getDefaultStack();
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "waterlogged");
         player.setStackInHand(Hand.MAIN_HAND, stick);
         int sequence = 0;
         for (FountainBasinBlock.Style style : FountainBasinBlock.Style.values()) {
-            BlockState state = Registries.BLOCK.get(new Identifier("daedalon", "aganite_" + style.idSuffix()))
+            BlockState state = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_" + style.idSuffix()))
                     .getDefaultState().with(FountainBasinBlock.SIZE, FountainBasinBlock.Size.LARGE);
             world.setBlockState(anchor, state, Block.NOTIFY_ALL);
             player.setPosition(anchor.getX() + 7.0, anchor.getY() - 1.1, anchor.getZ() + 0.5);

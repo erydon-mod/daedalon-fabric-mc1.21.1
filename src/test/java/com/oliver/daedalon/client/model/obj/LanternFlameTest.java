@@ -8,11 +8,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class LanternFlameTest {
     @Test void fixedFlameTextureCannotBeConfusedWithPanesStoneOrHardware() {
-        assertTrue(LanternFlame.isFlameTexture(new Identifier("daedalon","block/lantern_flame")));
+        assertTrue(LanternFlame.isFlameTexture(Identifier.of("daedalon","block/lantern_flame")));
         assertFalse(LanternFlame.isFlameTexture(LanternGlazing.TEXTURE));
         assertFalse(LanternFlame.isFlameTexture(LanternGlazing.LEAD_TEXTURE));
-        assertFalse(LanternFlame.isFlameTexture(new Identifier("daedalon","block/bronze")));
-        assertFalse(LanternFlame.isFlameTexture(new Identifier("daedalon","block/latmion_block")));
+        assertFalse(LanternFlame.isFlameTexture(Identifier.of("daedalon","block/bronze")));
+        assertFalse(LanternFlame.isFlameTexture(Identifier.of("daedalon","block/latmion_block")));
         assertFalse(LanternFlame.isFlameTexture(null));
         assertFalse(LanternGlazing.isGlazingTexture(LanternFlame.TEXTURE));
     }

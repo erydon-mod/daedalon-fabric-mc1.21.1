@@ -123,7 +123,7 @@ class OlympianCompletionSafetyTests(unittest.TestCase):
                 for block_id in ids:
                     self.assertTrue((DAEDALON_ASSETS / f"blockstates/{block_id}.json").is_file())
                     self.assertTrue((DAEDALON_ASSETS / f"models/item/{block_id}.json").is_file())
-                for kind in ("blocks", "items"):
+                for kind in ("block", "item"):
                     refs = load_json(DAEDALON_DATA / f"tags/{kind}/{subject}_{form}.json")["values"]
                     self.assertEqual({f"daedalon:{block_id}" for block_id in ids}, set(refs))
 

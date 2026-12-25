@@ -46,7 +46,7 @@ public final class DecorOverhangGameTests {
         var world = context.getWorld();
         var base = context.getAbsolutePos(new BlockPos(4, 26, 4));
         var owner = new BlockPos((base.getX() & ~15) + 15, base.getY(), base.getZ());
-        var bench = Registries.BLOCK.get(new Identifier("daedalon", "aganite_hedra")).getDefaultState()
+        var bench = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_hedra")).getDefaultState()
                 .with(BenchBlock.FACING, Direction.SOUTH).with(BenchBlock.WIDTH, 4);
         var chunk = world.getWorldChunk(owner);
         world.setBlockState(owner, bench, FLAGS);
@@ -85,7 +85,7 @@ public final class DecorOverhangGameTests {
         var world=context.getWorld();
         var player=context.createMockCreativeServerPlayerInWorld();
         BlockPos centre=context.getAbsolutePos(new BlockPos(3,14,3));
-        var bench=Registries.BLOCK.get(new Identifier("daedalon","aganite_hedra")).getDefaultState()
+        var bench=Registries.BLOCK.get(Identifier.of("daedalon","aganite_hedra")).getDefaultState()
                 .with(BenchBlock.FACING,Direction.SOUTH).with(BenchBlock.WIDTH,4);
         var west=centre.west();
         var east=centre.east();
@@ -162,7 +162,7 @@ public final class DecorOverhangGameTests {
         var player=context.createMockCreativeServerPlayerInWorld();
         var base=context.getAbsolutePos(new BlockPos(4,16,4));
         var owner=new BlockPos(((base.getX()>>4)<<4)+15,base.getY(),base.getZ());
-        var state=Registries.BLOCK.get(new Identifier("daedalon","aganite_louterion_basin")).getDefaultState()
+        var state=Registries.BLOCK.get(Identifier.of("daedalon","aganite_louterion_basin")).getDefaultState()
                 .with(LouterionBasinBlock.SIZE,TwoSizeDecorBlock.Size.LARGE);
         var cell=owner.east().up();
         world.setBlockState(cell,Blocks.OAK_SLAB.getDefaultState(),FLAGS);
@@ -181,7 +181,7 @@ public final class DecorOverhangGameTests {
         context.assertTrue(outline!=null && outline.getPos().squaredDistanceTo(physical.getPos())<1e-9,"Highlight stayed at the clipped controller");
         context.assertFalse(world.isSpaceEmpty(null,Box.of(inner,.001,.001,.001)),"Rim lost collision over the foreign cell");
         // A player can reach the visible rim even when the registered centre is outside vanilla's distance.
-        double reach=Math.sqrt(net.minecraft.server.network.ServerPlayNetworkHandler.MAX_BREAK_SQUARED_DISTANCE);
+        double reach=player.getBlockInteractionRange()+1.0;
         var eyes=selected.getPos().add(0,reach-.2,0);
         world.getServer().getPlayerManager().getOpList().add(new net.minecraft.server.OperatorEntry(player.getGameProfile(),4,false));
         player.changeGameMode(net.minecraft.world.GameMode.CREATIVE);

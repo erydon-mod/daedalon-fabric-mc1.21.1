@@ -45,7 +45,8 @@ public final class FinialGameTests {
         private ItemStack held=ItemStack.EMPTY;
         private Text message;
         WarningPlayer(MinecraftServer server,ServerWorld world) {
-            super(server,world,new GameProfile(java.util.UUID.randomUUID(),"finial-warning"));
+            super(server, world, new GameProfile(java.util.UUID.randomUUID(), "finial-warning"),
+                    net.minecraft.network.packet.c2s.common.SyncedClientOptions.createDefault());
         }
         @Override public boolean isCreativeLevelTwoOp() { return true; }
         @Override public boolean isSneaking() { return false; }
@@ -75,11 +76,11 @@ public final class FinialGameTests {
                     context.assertTrue(Math.abs(box.maxY-fit.bodyY()-(size==TwoSizeDecorBlock.Size.SMALL ? 1 : 2))<1e-6,
                             "Finial ornament must retain its upright height: "+state);
                     context.assertTrue(DecorPreviewBounds.bounds(state).equals(box),"Axiom preview bounds differ from saved collision");
-                    var rotated=FinialSupport.fit(block.rotate(state,BlockRotation.CLOCKWISE_90),finial.style());
+                    var rotated=FinialSupport.fit(state.rotate(BlockRotation.CLOCKWISE_90),finial.style());
                     context.assertTrue(Math.abs(rotated.centreX()-(1-fit.centreZ()))<1e-6
                             && Math.abs(rotated.centreZ()-fit.centreX())<1e-6,"Copied finial fit did not rotate");
                     for(var mirror:new BlockMirror[]{BlockMirror.LEFT_RIGHT,BlockMirror.FRONT_BACK}) {
-                        var reflected=FinialSupport.fit(block.mirror(state,mirror),finial.style());
+                        var reflected=FinialSupport.fit(state.mirror(mirror),finial.style());
                         context.assertTrue(Math.abs(reflected.centreX()-(mirror==BlockMirror.FRONT_BACK ? 1-fit.centreX() : fit.centreX()))<1e-6
                                 && Math.abs(reflected.centreZ()-(mirror==BlockMirror.LEFT_RIGHT ? 1-fit.centreZ() : fit.centreZ()))<1e-6,
                                 "Copied finial fit did not mirror: "+state+" / "+mirror);
@@ -97,7 +98,7 @@ public final class FinialGameTests {
         int minBoxes = Integer.MAX_VALUE, maxBoxes = 0, maxEdges = 0;
         for(var style:FixedDecorBlock.Style.values()) {
             if(!style.isFinial()) continue;
-            var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_"+style.idSuffix()));
+            var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_"+style.idSuffix()));
             for(var size:TwoSizeDecorBlock.Size.values()) for(var profile:FinialSupport.Profile.values())
                 for(Direction facing:Direction.Type.HORIZONTAL) {
                     var state=finial.getDefaultState().with(TwoSizeDecorBlock.SIZE,size)
@@ -182,7 +183,7 @@ public final class FinialGameTests {
             world.setBlockState(support.add(x,y,z),Blocks.AIR.getDefaultState(),Block.NOTIFY_LISTENERS);
         for(var style:FixedDecorBlock.Style.values()) {
             if(!style.isFinial()) continue;
-            var block=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_"+style.idSuffix()));
+            var block=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_"+style.idSuffix()));
             for(var copingBlock:java.util.List.of(FinialCopingFixture.BLOCK,FinialCopingFixture.GRAND))
             for(var size:TwoSizeDecorBlock.Size.values()) for(var surface:FinialCopingFixture.Surface.values())
                 for(Direction facing:Direction.Type.HORIZONTAL) for(boolean offset:new boolean[]{false,true}) {
@@ -192,7 +193,7 @@ public final class FinialGameTests {
                             .with(FinialCopingFixture.OFFSET,offset).with(Properties.HORIZONTAL_FACING,facing);
                     world.setBlockState(support,coping,Block.NOTIFY_ALL);
                     var stack=block.asItem().getDefaultStack();
-                    stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
+                    TestComponents.state(stack, "size",size.asString());
                     player.setStackInHand(Hand.MAIN_HAND,stack);
                     var hit=new BlockHitResult(Vec3d.ofCenter(support),Direction.NORTH,support,false);
                     var result=stack.useOnBlock(new ItemUsageContext(player,Hand.MAIN_HAND,hit));
@@ -218,7 +219,7 @@ public final class FinialGameTests {
 
     @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE,tickLimit=1200)
     public void installedErydonCopingAcceptsFirstUseFromActualOutlineHits(TestContext context) throws ReflectiveOperationException {
-        var ordinary=new Identifier("erydon","aganite_coping_georgian");
+        var ordinary=Identifier.of("erydon","aganite_coping_georgian");
         if(!Registries.BLOCK.containsId(ordinary)) {
             context.assertTrue(!Boolean.getBoolean("daedalon.test.requireErydon"),"Requested real ERYDON integration but its coping is not installed");
             System.out.println("DAEDALON_ERYDON_FINIAL_INTEGRATION unavailable (standalone fixture run)");
@@ -231,10 +232,10 @@ public final class FinialGameTests {
         player.setPosition(Vec3d.ofCenter(owner.add(8,6,8)));
         for(int y=-3;y<=5;y++) for(int x=-4;x<=4;x++) for(int z=-4;z<=4;z++)
             world.setBlockState(support.add(x,y,z),Blocks.AIR.getDefaultState(),Block.NOTIFY_LISTENERS);
-        var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_sphaira_finial"));
+        var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_sphaira_finial"));
         int cases=0;
         for(String path:new String[]{"aganite_coping_georgian","aganite_coping_georgian_grand"}) {
-            var id=new Identifier("erydon",path);
+            var id=Identifier.of("erydon",path);
             context.assertTrue(Registries.BLOCK.containsId(id),"Real grand coping is missing from the integration runtime");
             var copingBlock=Registries.BLOCK.get(id);
             context.assertTrue(copingBlock.getClass().getName().equals("com.oliver.erydon.block.CopingBlock"),"Integration must exercise the real ERYDON implementation");
@@ -256,7 +257,7 @@ public final class FinialGameTests {
                 for(var size:TwoSizeDecorBlock.Size.values()) for(Direction approach:Direction.values()) {
                     world.removeBlock(owner,false);
                     var stack=finial.asItem().getDefaultStack();
-                    stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
+                    TestComponents.state(stack, "size",size.asString());
                     player.setStackInHand(Hand.MAIN_HAND,stack);
                     Vec3d start=centre.add(approach.getOffsetX()*4,approach.getOffsetY()*4,approach.getOffsetZ()*4);
                     var hit=outline.raycast(start,centre,support);
@@ -302,11 +303,11 @@ public final class FinialGameTests {
         BlockPos support=context.getAbsolutePos(new BlockPos(4,5,4)),owner=support.up();
         for(int y=-3;y<=5;y++) for(int x=-4;x<=4;x++) for(int z=-4;z<=4;z++)
             world.setBlockState(support.add(x,y,z),Blocks.AIR.getDefaultState(),Block.NOTIFY_LISTENERS);
-        var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_sphaira_finial"));
+        var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_sphaira_finial"));
         int sequence=0,placements=0,invalid=0;
         var copings=new java.util.ArrayList<Block>(java.util.List.of(FinialCopingFixture.BLOCK,FinialCopingFixture.GRAND));
         for(String path:new String[]{"aganite_coping_georgian","aganite_coping_georgian_grand"}) {
-            var id=new Identifier("erydon",path);
+            var id=Identifier.of("erydon",path);
             if(Registries.BLOCK.containsId(id)) copings.add(Registries.BLOCK.get(id));
         }
         for(var copingBlock:copings)
@@ -323,7 +324,7 @@ public final class FinialGameTests {
                 for(var size:TwoSizeDecorBlock.Size.values()) for(var hand:Hand.values()) {
                     world.removeBlock(owner,false);
                     var stack=finial.asItem().getDefaultStack();
-                    stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
+                    TestComponents.state(stack, "size",size.asString());
                     player.setStackInHand(Hand.MAIN_HAND,ItemStack.EMPTY);
                     player.setStackInHand(Hand.OFF_HAND,ItemStack.EMPTY);
                     player.setStackInHand(hand,stack);
@@ -388,12 +389,12 @@ public final class FinialGameTests {
         int checked=0,loweredRays=0;
         for(var style:FixedDecorBlock.Style.values()) {
             if(!style.isFinial()) continue;
-            var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_"+style.idSuffix()));
+            var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_"+style.idSuffix()));
             for(var size:TwoSizeDecorBlock.Size.values()) for(var supportState:supports) for(Direction face:Direction.values()) {
                 world.removeBlock(owner,false);
                 world.setBlockState(support,supportState,Block.NOTIFY_ALL);
                 var stack=finial.asItem().getDefaultStack();
-                stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
+                TestComponents.state(stack, "size",size.asString());
                 player.setStackInHand(Hand.MAIN_HAND,stack);
                 var hit=new BlockHitResult(Vec3d.ofCenter(support),face,support,false);
                 var result=stack.useOnBlock(new ItemUsageContext(player,Hand.MAIN_HAND,hit));
@@ -470,7 +471,7 @@ public final class FinialGameTests {
             net.minecraft.block.BlockState bottom,net.minecraft.block.BlockState multiface) {
         var world=context.getWorld();
         BlockPos owner=support.east().up();
-        var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_sphaira_finial"));
+        var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_sphaira_finial"));
         var large=finial.getDefaultState().with(TwoSizeDecorBlock.SIZE,TwoSizeDecorBlock.Size.LARGE)
                 .with(FinialBlock.SUPPORT,FinialSupport.Profile.HALF_HEIGHT);
         world.setBlockState(support,multiface,Block.NOTIFY_ALL);
@@ -505,12 +506,12 @@ public final class FinialGameTests {
         var world=context.getWorld();
         var player=context.createMockCreativeServerPlayerInWorld();
         BlockPos support=context.getAbsolutePos(new BlockPos(4,3,4)),owner=support.up();
-        var block=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_sphaira_finial"));
+        var block=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_sphaira_finial"));
         var coping=FinialCopingFixture.BLOCK.getDefaultState().with(FinialCopingFixture.SURFACE,FinialCopingFixture.Surface.FLAT);
         world.setBlockState(support,coping,Block.NOTIFY_ALL);
         world.setBlockState(owner.up(),Blocks.STONE.getDefaultState(),Block.NOTIFY_ALL);
         var stack=block.asItem().getDefaultStack();
-        stack.getOrCreateSubNbt("BlockStateTag").putString("size","large");
+        TestComponents.state(stack, "size","large");
         player.setStackInHand(Hand.MAIN_HAND,stack);
         var hit=new BlockHitResult(Vec3d.ofCenter(support),Direction.UP,support,false);
         context.assertTrue(stack.useOnBlock(new ItemUsageContext(player,Hand.MAIN_HAND,hit)).isAccepted()
@@ -540,7 +541,7 @@ public final class FinialGameTests {
         int checked=0;
         for(var style:FixedDecorBlock.Style.values()) {
             if(!style.isFinial()) continue;
-            var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_"+style.idSuffix()));
+            var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_"+style.idSuffix()));
             for(var size:TwoSizeDecorBlock.Size.values()) for(var entry:FinialCopingFixture.SLOPES.entrySet())
                 for(Direction facing:Direction.Type.HORIZONTAL) for(boolean offset:new boolean[]{false,true}) {
                     if(offset && entry.getKey()!=FinialSupport.Profile.STEEP_UPPER) continue;
@@ -551,7 +552,7 @@ public final class FinialGameTests {
                     if(offset) world.setBlockState(support.up(),FinialCopingFixture.SLOPES.get(FinialSupport.Profile.STEEP_LOWER)
                             .getDefaultState().with(Properties.BLOCK_HALF,BlockHalf.BOTTOM).with(Properties.HORIZONTAL_FACING,facing),Block.NOTIFY_ALL);
                     var stack=finial.asItem().getDefaultStack();
-                    stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
+                    TestComponents.state(stack, "size",size.asString());
                     player.setStackInHand(Hand.MAIN_HAND,stack);
                     var hit=new BlockHitResult(Vec3d.ofCenter(support),Direction.NORTH,support,false);
                     context.assertTrue(stack.useOnBlock(new ItemUsageContext(player,Hand.MAIN_HAND,hit)).isAccepted(),
@@ -567,7 +568,7 @@ public final class FinialGameTests {
                 }
         }
         context.assertTrue(checked==240,"Cover all five styles, both sizes, three gradients/positions and four facings");
-        var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_sphaira_finial"));
+        var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_sphaira_finial"));
         world.setBlockState(support,FinialCopingFixture.corner(FinialCopingFixture.SLOPES.get(FinialSupport.Profile.SLOPE)),Block.NOTIFY_ALL);
         context.assertTrue(FinialSupportPlacement.fitted(finial.getDefaultState(),world,support).get(FinialBlock.SUPPORT)==FinialSupport.Profile.NONE,
                 "A non-planar slope corner must never be assigned a straight inclined base");
@@ -581,14 +582,14 @@ public final class FinialGameTests {
         BlockPos support=context.getAbsolutePos(new BlockPos(4,3,4)),owner=support.up();
         var player=new WarningPlayer(world.getServer(),world);
         var stick=Items.DEBUG_STICK.getDefaultStack();
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"size");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"size");
         player.held=stick;
         var usage=new ItemUsageContext(player,Hand.MAIN_HAND,new BlockHitResult(Vec3d.ofCenter(owner),Direction.UP,owner,false));
         world.setBlockState(support,FinialCopingFixture.BLOCK.getDefaultState().with(FinialCopingFixture.SURFACE,FinialCopingFixture.Surface.FLAT),Block.NOTIFY_ALL);
         int checked=0;
         for(var style:FixedDecorBlock.Style.values()) {
             if(!style.isFinial()) continue;
-            var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_"+style.idSuffix()));
+            var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_"+style.idSuffix()));
             var small=FinialSupportPlacement.fitted(finial.getDefaultState(),world,support);
             world.setBlockState(owner,small,Block.NOTIFY_ALL);
             world.setBlockState(owner.up(),Blocks.STONE.getDefaultState(),Block.NOTIFY_ALL);
@@ -614,7 +615,7 @@ public final class FinialGameTests {
         var world=context.getWorld();
         var base=context.getAbsolutePos(new BlockPos(4,12,4));
         BlockPos owner=new BlockPos((base.getX()>>4)*16+16,base.getY(),base.getZ());
-        var finial=(FinialBlock)Registries.BLOCK.get(new Identifier("daedalon","bronze_sphaira_finial"));
+        var finial=(FinialBlock)Registries.BLOCK.get(Identifier.of("daedalon","bronze_sphaira_finial"));
         for(var profile:new FinialSupport.Profile[]{FinialSupport.Profile.COPING_SHALLOW_NARROW_RIGHT,
                 FinialSupport.Profile.COPING_STEEP_UPPER_OFFSET}) {
             var large=finial.getDefaultState().with(TwoSizeDecorBlock.SIZE,TwoSizeDecorBlock.Size.LARGE)

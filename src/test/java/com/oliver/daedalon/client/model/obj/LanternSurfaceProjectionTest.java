@@ -42,7 +42,7 @@ final class LanternSurfaceProjectionTest {
         for (var resources : List.of(MeshTestResources.packaged(), MeshTestResources.reference())) {
             Set<String> groups = new HashSet<>();
             for (String model : List.of("georgian", "gothic", "byzantine", "suspension")) {
-                var id = new Identifier("daedalon", "models/mesh/lantern_" + model + ".json");
+                var id = Identifier.of("daedalon", "models/mesh/lantern_" + model + ".json");
                 var definition = ObjMeshDefinition.load(resources, id);
                 var mesh = ObjMeshParser.parse(resources, definition);
                 var positions = MeshTestResources.transformed(definition, mesh);

@@ -138,7 +138,7 @@ class FriezeSafetyChecks:
             for block_id in ids: self.assertIn(f'block.daedalon.{block_id}',values)
         for block_id in ids:
             self.assertEqual({'variants':{'':{'model':f'daedalon:mesh/{block_id}'}}},load_json(DAEDALON_ASSETS/f'blockstates/{block_id}.json'))
-            self.assertTrue((DAEDALON_DATA/f'loot_tables/blocks/{block_id}.json').exists())
+            self.assertTrue((DAEDALON_DATA/f'loot_table/blocks/{block_id}.json').exists())
         for kind in ('blocks','items'):
             for term in ('frieze','entablature','wall_relief',*self.search_terms):
                 self.assertIn('#daedalon:'+self.family,load_json(DAEDALON_DATA/f'tags/{kind}/{term}.json')['values'])

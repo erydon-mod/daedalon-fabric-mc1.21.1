@@ -14,7 +14,7 @@ final class LanternStoneLightingTest {
     @Test void onlyStoneBeyondTheChamberIsShielded() throws Exception {
         var resources = MeshTestResources.packaged();
         for (String style : List.of("georgian", "gothic", "byzantine", "suspension")) {
-            var id = new Identifier("daedalon", "models/mesh/lantern_" + style + ".json");
+            var id = Identifier.of("daedalon", "models/mesh/lantern_" + style + ".json");
             var data = ObjMeshParser.parse(resources, ObjMeshDefinition.load(resources, id));
             var exterior = LanternStoneLighting.exterior(data);
             for (int i = exterior.nextSetBit(0); i >= 0; i = exterior.nextSetBit(i + 1)) {

@@ -105,7 +105,7 @@ final class MeshTestResources {
     }
 
     private static ResourceManager resources(boolean packaged) {
-        var pack = new DirectoryResourcePack("Daedalon mesh test", Path.of("src/main/resources"), true);
+        var pack = new DirectoryResourcePack(com.oliver.daedalon.client.TestResourcePacks.info("Daedalon mesh test"), Path.of("src/main/resources"));
         return (ResourceManager) Proxy.newProxyInstance(ResourceManager.class.getClassLoader(),
                 new Class<?>[]{ResourceManager.class}, (proxy, method, args) -> {
                     if (!method.getName().equals("getResource")) throw new AssertionError(method);

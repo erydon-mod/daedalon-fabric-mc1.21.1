@@ -190,14 +190,14 @@ public final class ObeliskSizeGameTests {
         world.setBlockState(anchor.down(), Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
         ServerPlayerEntity player = operator(context);
         ItemStack stack = requireObelisk("aganite_obeliskos_monument").asItem().getDefaultStack();
-        stack.getOrCreateSubNbt("BlockStateTag").putString("size", "large");
+        TestComponents.state(stack, "size", "large");
         player.setStackInHand(Hand.MAIN_HAND, stack);
         BlockPos obstruction = anchor.up(4);
         world.setBlockState(obstruction, Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
         ItemUsageContext use = new ItemUsageContext(player, Hand.MAIN_HAND, new BlockHitResult(
                 Vec3d.ofCenter(anchor.down()).add(0, .5, 0), Direction.UP, anchor.down(), false));
         for (String name : new String[]{"large", "extra_large"}) {
-            stack.getOrCreateSubNbt("BlockStateTag").putString("size", name);
+            TestComponents.state(stack, "size", name);
             context.assertTrue(stack.getItem().useOnBlock(use).isAccepted()
                             && world.getBlockState(anchor).get(SizedDecorBlock.SIZE) == SizedDecorBlock.Size.LARGE
                             && world.getBlockState(obstruction).isOf(Blocks.STONE),
@@ -368,11 +368,11 @@ public final class ObeliskSizeGameTests {
     }
 
     private static double volume(net.minecraft.util.shape.VoxelShape shape) {
-        return shape.getBoundingBoxes().stream().mapToDouble(box -> box.getXLength() * box.getYLength() * box.getZLength()).sum();
+        return shape.getBoundingBoxes().stream().mapToDouble(box -> box.getLengthX() * box.getLengthY() * box.getLengthZ()).sum();
     }
 
     private static SizedDecorBlock requireObelisk(String path) {
-        return (SizedDecorBlock) ModBlocks.blocksById().get(new net.minecraft.util.Identifier("daedalon", path));
+        return (SizedDecorBlock) ModBlocks.blocksById().get(net.minecraft.util.Identifier.of("daedalon", path));
     }
     private static ServerPlayerEntity operator(TestContext context) {
         var player = context.createMockCreativeServerPlayerInWorld();
@@ -384,7 +384,7 @@ public final class ObeliskSizeGameTests {
         editControl(player, pos, "size");
     }
     private static void editControl(ServerPlayerEntity player, BlockPos pos, String name) {
-        player.getMainHandStack().getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, name);
+        TestComponents.put(player.getMainHandStack(), DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, name);
         Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND,
                 new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false)));
     }

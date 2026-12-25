@@ -48,7 +48,7 @@ class MonopterosSafetyTests(unittest.TestCase):
                 target=f'daedalon:mesh/{block_id}' if d==6 else f'daedalon:mesh/internal/{block_id}_{d}m'
                 self.assertEqual({'model':target},variants[f'diameter={d}'])
             self.assertEqual('daedalon:block/mesh/monopteros_display',load_json(DAEDALON_ASSETS/f'models/item/{block_id}.json')['parent'])
-            self.assertEqual(f'daedalon:{block_id}',load_json(DAEDALON_DATA/f'loot_tables/blocks/{block_id}.json')['pools'][0]['entries'][0]['name'])
+            self.assertEqual(f'daedalon:{block_id}',load_json(DAEDALON_DATA/f'loot_table/blocks/{block_id}.json')['pools'][0]['entries'][0]['name'])
             for lang in ('en_us','de_de','es_es'):
                 self.assertIn(f'block.daedalon.{block_id}',load_json(DAEDALON_ASSETS/f'lang/{lang}.json'))
         for kind in ('items','blocks'):

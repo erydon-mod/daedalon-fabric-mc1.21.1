@@ -82,18 +82,17 @@ final class FountainRippleGeometryTest {
         List<Integer> color;
         int light;
 
-        @Override public VertexConsumer vertex(double x, double y, double z) {
+        @Override public VertexConsumer vertex(float x, float y, float z) {
             this.x = x; this.y = y; this.z = z; return this;
         }
         @Override public VertexConsumer color(int r, int g, int b, int a) {
             color = List.of(r, g, b, a); return this;
         }
         @Override public VertexConsumer texture(float u, float v) { this.u = u; this.v = v; return this; }
-        @Override public VertexConsumer light(int u, int v) { light = u | (v << 16); return this; }
+        @Override public VertexConsumer light(int u, int v) { light = u | (v << 16);
+            vertices.add(new Vertex(x, y, z, this.u, this.v, color, light));
+            return this; }
         @Override public VertexConsumer overlay(int u, int v) { return this; }
         @Override public VertexConsumer normal(float x, float y, float z) { return this; }
-        @Override public void next() { vertices.add(new Vertex(x, y, z, u, v, color, light)); }
-        @Override public void fixedColor(int r, int g, int b, int a) { fail("No global color state changes"); }
-        @Override public void unfixColor() { fail("No global color state changes"); }
     }
 }

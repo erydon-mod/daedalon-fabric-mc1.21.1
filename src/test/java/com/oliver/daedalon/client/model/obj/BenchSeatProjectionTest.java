@@ -21,7 +21,7 @@ final class BenchSeatProjectionTest {
                                                            boolean packaged) throws Exception {
         var resources = packaged ? MeshTestResources.packaged() : MeshTestResources.reference();
         for (String size : List.of("2m", "3m", "4m", "item")) {
-            var id = new Identifier("daedalon", "models/mesh/" + model + "_" + size + ".json");
+            var id = Identifier.of("daedalon", "models/mesh/" + model + "_" + size + ".json");
             var definition = ObjMeshDefinition.load(resources, id);
             if (packaged) {
                 var expected = Path.of("src/main/optimized-meshes", model + "_" + size + ".obj");

@@ -40,7 +40,7 @@ public final class DecorPreviewGameTests {
                                     && box.maxX == full.maxX && box.maxY == full.maxY && box.maxZ == full.maxZ,
                             "Every obelisk preview must retain its complete body bounds");
                     if (state.get(SizedDecorBlock.SIZE) == SizedDecorBlock.Size.LARGE) {
-                        context.assertTrue(box.getYLength() == 5 && box.getXLength() > 1,
+                        context.assertTrue(box.getLengthY() == 5 && box.getLengthX() > 1,
                                 "Large previews must include the five-block height and scaled overhang");
                     }
                 }

@@ -279,10 +279,10 @@ class LanternSafetyTests(unittest.TestCase):
             for block_id in ids:
                 self.assertEqual({"variants": {"": {"model": f"daedalon:mesh/{block_id}"}}}, load_json(DAEDALON_ASSETS / f"blockstates/{block_id}.json"))
                 self.assertEqual("daedalon:block/mesh/lantern_display", load_json(DAEDALON_ASSETS / f"models/item/{block_id}.json")["parent"])
-                self.assertEqual(f"daedalon:{block_id}", load_json(DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json")["pools"][0]["entries"][0]["name"])
+                self.assertEqual(f"daedalon:{block_id}", load_json(DAEDALON_DATA / f"loot_table/blocks/{block_id}.json")["pools"][0]["entries"][0]["name"])
                 for language in languages.values():
                     self.assertTrue(language[f"block.daedalon.{block_id}"].strip())
-            for kind in ("blocks", "items"):
+            for kind in ("block", "item"):
                 root = DAEDALON_DATA / f"tags/{kind}"
                 self.assertEqual({f"daedalon:{name}" for name in ids}, set(load_json(root / f"{family}.json")["values"]))
                 for name in ("lantern", "pier", "wall_lantern", "hanging_lantern", "gas_burner", "glazing", "chain"):
@@ -292,7 +292,7 @@ class LanternSafetyTests(unittest.TestCase):
                 self.assertTrue(language[f"tooltip.daedalon.lantern.{key}"].strip())
         for helper in ("lantern_part", "lantern_chain"):
             self.assertFalse((DAEDALON_ASSETS / f"models/item/{helper}.json").exists())
-            self.assertFalse((DAEDALON_DATA / f"loot_tables/blocks/{helper}.json").exists())
+            self.assertFalse((DAEDALON_DATA / f"loot_table/blocks/{helper}.json").exists())
 
     def test_gas_flames_are_tiny_separate_uv_mapped_components_on_every_nozzle(self):
         for style, mesh in self.meshes.items():

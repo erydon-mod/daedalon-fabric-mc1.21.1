@@ -18,7 +18,8 @@ import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.Item;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.text.TranslatableTextContent;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
@@ -43,7 +44,7 @@ public final class MetalDecorGameTests {
             String suffix = path.substring("aganite_".length());
             for (ArchitecturalFinish finish : ArchitecturalFinish.values()) {
                 if (stone instanceof PanelBlock && !finish.supportsPanel()) continue;
-                Identifier id = new Identifier("daedalon", finish.id() + "_" + suffix);
+                Identifier id = Identifier.of("daedalon", finish.id() + "_" + suffix);
                 Block block = Registries.BLOCK.get(id);
                 context.assertTrue(stone.getClass() == block.getClass(), "Finish changed block type: " + id);
                 context.assertTrue(stone.getStateManager().getProperties().equals(block.getStateManager().getProperties()),
@@ -52,9 +53,9 @@ public final class MetalDecorGameTests {
                         "Finish changed state variants: " + id);
                 context.assertTrue(Registries.ITEM.get(id) == block.asItem(), "Missing finish item: " + id);
                 context.assertTrue(block.getDefaultState().isIn(TagKey.of(RegistryKeys.BLOCK,
-                        new Identifier("daedalon", finish.id()))), "Missing finish search tag: " + id);
+                        Identifier.of("daedalon", finish.id()))), "Missing finish search tag: " + id);
                 boolean metal = block.getDefaultState().isIn(TagKey.of(RegistryKeys.BLOCK,
-                        new Identifier("material", "metal")));
+                        Identifier.of("material", "metal")));
                 context.assertTrue(metal == (finish == ArchitecturalFinish.BRONZE || finish == ArchitecturalFinish.SILVER), "Wrong finish material: " + id);
                 count++;
             }
@@ -74,7 +75,7 @@ public final class MetalDecorGameTests {
             count++;
             String metal = path.substring(0, path.indexOf('_'));
             String suffix = path.substring(path.indexOf('_') + 1);
-            Identifier stoneId = new Identifier("daedalon", suffix.equals("spartan_promachos_statue")
+            Identifier stoneId = Identifier.of("daedalon", suffix.equals("spartan_promachos_statue")
                     ? "statue_spartan_promachos_aganite" : "aganite_" + suffix);
             Block stone = Registries.BLOCK.get(stoneId);
             context.assertTrue(stone.getClass() == block.getClass(), "Block type changed for " + id);
@@ -83,15 +84,15 @@ public final class MetalDecorGameTests {
             context.assertTrue(stone.getStateManager().getStates().size() == block.getStateManager().getStates().size(),
                     "State variants changed for " + id);
             context.assertTrue(Registries.ITEM.get(id) == block.asItem(), "Missing matching block item for " + id);
-            context.assertTrue(block.getDefaultState().isIn(TagKey.of(RegistryKeys.BLOCK, new Identifier("daedalon", metal))),
+            context.assertTrue(block.getDefaultState().isIn(TagKey.of(RegistryKeys.BLOCK, Identifier.of("daedalon", metal))),
                     "Missing metal search tag for " + id);
-            context.assertTrue(!block.getDefaultState().isIn(TagKey.of(RegistryKeys.BLOCK, new Identifier("material", "stone"))),
+            context.assertTrue(!block.getDefaultState().isIn(TagKey.of(RegistryKeys.BLOCK, Identifier.of("material", "stone"))),
                     "Metal classified as stone: " + id);
             if (block instanceof PlinthBlock plinth) {
                 context.assertTrue(!plinth.supportsFountains(), "Metal plinth must stay decorative: " + id);
                 var stack = block.asItem().getDefaultStack();
                 context.assertTrue(PlinthSearchVocabulary.terms(stack).isEmpty(), "Decorative plinth has fountain aliases: " + id);
-                context.assertTrue(stack.getTooltip(null, TooltipContext.BASIC).stream().noneMatch(line ->
+                context.assertTrue(stack.getTooltip(Item.TooltipContext.DEFAULT, null, TooltipType.BASIC).stream().noneMatch(line ->
                                 line.getContent() instanceof TranslatableTextContent text
                                         && text.getKey().startsWith("tooltip.daedalon.plinth.fountain")),
                         "Decorative plinth has fountain instructions: " + id);
@@ -105,13 +106,13 @@ public final class MetalDecorGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void metalPlinthsCannotBecomeFountainAttachments(TestContext context) {
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 2, 3));
-        Block basinBlock = Registries.BLOCK.get(new Identifier("daedalon", "aganite_gothic_fountain_basin"));
+        Block basinBlock = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_gothic_fountain_basin"));
         context.getWorld().setBlockState(anchor, basinBlock.getDefaultState(), Block.NOTIFY_ALL);
         FountainBasinBlockEntity basin = (FountainBasinBlockEntity) context.getWorld().getBlockEntity(anchor);
         var player = context.createMockCreativeServerPlayerInWorld();
         for (PlinthBlock.Style style : PlinthBlock.Style.values()) {
             for (DecorMetal metal : DecorMetal.values()) {
-                Block plinth = Registries.BLOCK.get(new Identifier("daedalon", metal.id() + "_" + style.styleId() + "_plinth"));
+                Block plinth = Registries.BLOCK.get(Identifier.of("daedalon", metal.id() + "_" + style.styleId() + "_plinth"));
                 context.assertTrue(basin.addPlinthUse(plinth.getDefaultState()) == FountainBasinBlockEntity.AdditionResult.BLOCKED,
                         "Metal plinth accepted by fountain: " + style + " " + metal);
                 player.setStackInHand(Hand.MAIN_HAND, new ItemStack(plinth));

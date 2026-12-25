@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit;
 public final class BenchmarkClient implements ClientModInitializer {
     public static final String WORLD = "Daedalon Showcase";
     private static final Gson JSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Identifier FIXTURE = new Identifier("daedalon_bench", "status");
+    private static final Identifier FIXTURE = Identifier.of("daedalon_bench", "status");
     private static final long SECOND = TimeUnit.SECONDS.toNanos(1);
     private static final int ROUTE_TICKS = 800;
     private static final double ROUTE_LENGTH = 132.0;

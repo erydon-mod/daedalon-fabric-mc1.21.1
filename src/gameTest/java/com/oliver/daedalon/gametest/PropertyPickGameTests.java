@@ -146,7 +146,7 @@ public final class PropertyPickGameTests {
         BlockState helper = world.getBlockState(src.down());
         test.assertTrue(helper.getBlock() instanceof LanternPartBlock, "Wall lantern needs a lower helper");
         ItemStack plain = DaedalonBlockPick.pick(world, src.down(), helper, false);
-        test.assertTrue(plain.isOf(mounted.getBlock().asItem()) && !plain.hasNbt(), "Middle pick should be a plain lantern");
+        test.assertTrue(plain.isOf(mounted.getBlock().asItem()) && plain.getComponentChanges().isEmpty(), "Middle pick should be a plain lantern");
         ItemStack copy = DaedalonBlockPick.pick(world, src.down(), helper, true);
         world.setBlockState(dst.down(), Blocks.OBSIDIAN.getDefaultState());
         test.assertTrue(place(world, dst, copy.copy()) && world.getBlockState(dst) == mounted,
@@ -177,7 +177,7 @@ public final class PropertyPickGameTests {
                 .filter(p -> FountainBasinPartBlock.isOwnedBy(world.getBlockState(p), p, src))
                 .findFirst().orElseThrow().toImmutable();
         ItemStack plain = DaedalonBlockPick.pick(world, rim, world.getBlockState(rim), false);
-        test.assertTrue(!plain.hasNbt() && plain.isOf(basin.getBlock().asItem()), "Plain pick from rim must give a clean basin");
+        test.assertTrue(plain.getComponentChanges().isEmpty() && plain.isOf(basin.getBlock().asItem()), "Plain pick from rim must give a clean basin");
         ItemStack copy = DaedalonBlockPick.pick(world, rim, world.getBlockState(rim), true);
         BlockPos highest = BlockPos.stream(src, src.up(16)).filter(p -> FountainBasinPartBlock.isOwnedBy(world.getBlockState(p), p, src))
                 .map(BlockPos::toImmutable).max(java.util.Comparator.comparingInt(BlockPos::getY)).orElseThrow();
@@ -198,7 +198,7 @@ public final class PropertyPickGameTests {
     }
 
     private static BlockState state(String id) {
-        return Registries.BLOCK.get(new Identifier("daedalon", id)).getDefaultState();
+        return Registries.BLOCK.get(Identifier.of("daedalon", id)).getDefaultState();
     }
 
     private static boolean place(ServerWorld world, BlockPos pos, ItemStack stack) {

@@ -61,14 +61,14 @@ class GeorgianGreekFountainCollectionSafetyTests(unittest.TestCase):
                         )["parent"],
                     )
                     self.assertFalse(
-                        (DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json").exists()
+                        (DAEDALON_DATA / f"loot_table/blocks/{block_id}.json").exists()
                     )
                     for language in languages.values():
                         self.assertIn(f"block.daedalon.{block_id}", language)
 
                 references = {f"daedalon:{block_id}" for block_id in ids}
                 family_reference = f"#daedalon:{family}"
-                for kind in ("blocks", "items"):
+                for kind in ("block", "item"):
                     tag_root = DAEDALON_DATA / f"tags/{kind}"
                     self.assertEqual(
                         references,
@@ -111,12 +111,12 @@ class GeorgianGreekFountainCollectionSafetyTests(unittest.TestCase):
                         (DAEDALON_ASSETS / f"models/item/{block_id}.json").exists()
                     )
                     self.assertFalse(
-                        (DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json").exists()
+                        (DAEDALON_DATA / f"loot_table/blocks/{block_id}.json").exists()
                     )
                     for language in languages.values():
                         self.assertNotIn(f"block.daedalon.{block_id}", language)
 
-            for kind in ("blocks", "items"):
+            for kind in ("block", "item"):
                 self.assertFalse(
                     (
                         DAEDALON_DATA

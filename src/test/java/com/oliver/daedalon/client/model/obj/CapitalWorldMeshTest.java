@@ -187,11 +187,11 @@ final class CapitalWorldMeshTest {
     private static Source source(String style, ResourceManager resources) throws Exception {
         String base = "models/mesh/capital_" + style;
         com.google.gson.JsonObject document;
-        try (var json = resources.getResource(new Identifier("daedalon", base + ".json")).orElseThrow().getReader()) {
+        try (var json = resources.getResource(Identifier.of("daedalon", base + ".json")).orElseThrow().getReader()) {
             document = JsonParser.parseReader(json).getAsJsonObject();
         }
         List<float[]> points = new ArrayList<>(); List<int[]> triangles = new ArrayList<>();
-        try (BufferedReader input = resources.getResource(new Identifier("daedalon", base + ".obj")).orElseThrow().getReader()) {
+        try (BufferedReader input = resources.getResource(Identifier.of("daedalon", base + ".obj")).orElseThrow().getReader()) {
             for (String line; (line = input.readLine()) != null;) {
                 String[] fields = line.strip().split("\\s+");
                 if (fields[0].equals("v")) points.add(new float[]{Float.parseFloat(fields[1]), Float.parseFloat(fields[2]), Float.parseFloat(fields[3])});

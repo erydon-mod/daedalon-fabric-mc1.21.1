@@ -106,7 +106,7 @@ public final class LanternGameTests {
     public void allStonesAndAgedFinishesShareTheirStyleAndOnlyPublicControls(TestContext context) {
         int count=0;
         for (var style:LanternBlock.Style.values()) for (var material:DecorMaterial.values()) for (boolean aged:new boolean[]{false,true}) {
-            Block block=Registries.BLOCK.get(new Identifier("daedalon",material.id()+(aged?"_aged":"")+"_"+style.id()+"_lantern"));
+            Block block=Registries.BLOCK.get(Identifier.of("daedalon",material.id()+(aged?"_aged":"")+"_"+style.id()+"_lantern"));
             context.assertTrue(block instanceof LanternBlock,"Missing lantern finish");
             context.assertTrue(((LanternBlock)block).style()==style,"Style profile must be shared by all stone variants");
             context.assertTrue(block.getDefaultState().get(LanternBlock.SIZE)==LanternBlock.Size.LARGE,"Default body must be one metre high");
@@ -131,7 +131,7 @@ public final class LanternGameTests {
         for (var style:LanternBlock.Style.values()) {
             LanternBlock block=lantern(style);
             for (var size:LanternBlock.Size.values()) for (Direction side:Direction.values()) for (float yaw:new float[]{0,90,180,270}) for (float pitch:new float[]{-89,89}) {
-                ItemStack stack=block.asItem().getDefaultStack();stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
+                ItemStack stack=block.asItem().getDefaultStack();TestComponents.state(stack, "size",size.asString());
                 player.setStackInHand(Hand.MAIN_HAND,stack);player.setYaw(yaw);player.setPitch(pitch);
                 var hit=new BlockHitResult(Vec3d.ofCenter(support).add(Vec3d.of(side.getVector()).multiply(.5)),side,support,false);
                 var state=block.getPlacementState(new ItemPlacementContext(new ItemUsageContext(player,Hand.MAIN_HAND,hit)));
@@ -141,8 +141,8 @@ public final class LanternGameTests {
                 context.assertTrue(state.get(LanternBlock.SIZE)==size,"Explicit size was lost");
             }
             BlockState sample=block.getDefaultState().with(LanternBlock.SIZE,LanternBlock.Size.SMALL).with(LanternBlock.MOUNT,LanternBlock.Mount.WALL).with(LanternBlock.FACING,Direction.EAST).with(LanternBlock.LIT,false).with(LanternBlock.BRIGHTNESS,LanternBlock.Brightness.LOW);
-            ItemStack picked=block.getPickStack(world,support,sample);var pickedTag=picked.getSubNbt("BlockStateTag");
-            context.assertTrue(pickedTag!=null && "small".equals(pickedTag.getString("size")) && "false".equals(pickedTag.getString("lit")) && "low".equals(pickedTag.getString("brightness")) && !pickedTag.contains("mount") && !pickedTag.contains("facing"),"Pick block should preserve size and lighting, while each new clicked face chooses mounting afresh");
+            ItemStack picked=block.getPickStack(world,support,sample);var pickedTag=TestComponents.state(picked);
+            context.assertTrue(pickedTag!=null && "small".equals(pickedTag.get("size")) && "false".equals(pickedTag.get("lit")) && "low".equals(pickedTag.get("brightness")) && !pickedTag.containsKey("mount") && !pickedTag.containsKey("facing"),"Pick block should preserve size and lighting, while each new clicked face chooses mounting afresh");
             player.setStackInHand(Hand.MAIN_HAND,picked);
             var replaced=block.getPlacementState(new ItemPlacementContext(use(player,support,Direction.UP)));
             context.assertTrue(replaced!=null && replaced.get(LanternBlock.SIZE)==LanternBlock.Size.SMALL && replaced.get(LanternBlock.MOUNT)==LanternBlock.Mount.PIER,"Picked wall lantern did not become a pier lantern on a top face");
@@ -215,7 +215,7 @@ public final class LanternGameTests {
         for (var size:LanternBlock.Size.values()) {
             BlockState state=block.getDefaultState().with(LanternBlock.MOUNT,LanternBlock.Mount.HANGING).with(LanternBlock.SIZE,size);
             world.setBlockState(anchor,state,Block.NOTIFY_ALL);
-            ItemStack stack=new ItemStack(block.asItem(),3);stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
+            ItemStack stack=new ItemStack(block.asItem(),3);TestComponents.state(stack, "size",size.asString());
             player.setStackInHand(Hand.MAIN_HAND,stack);
             BlockPos hit=anchor.down();
             var result=stack.useOnBlock(use(player,hit,Direction.DOWN));
@@ -292,7 +292,7 @@ public final class LanternGameTests {
         held.useOnBlock(use(player,top.down(),Direction.DOWN));
         held.useOnBlock(use(player,top.down(2),Direction.DOWN));
         BlockPos owner=top.down(2);
-        var second=(LanternBlock)Registries.BLOCK.get(new Identifier("daedalon","glacium_aged_gothic_lantern"));
+        var second=(LanternBlock)Registries.BLOCK.get(Identifier.of("daedalon","glacium_aged_gothic_lantern"));
         BlockState next=second.getDefaultState().with(LanternBlock.MOUNT,LanternBlock.Mount.HANGING).with(LanternBlock.CANOPY,false).with(LanternBlock.FACING,Direction.WEST).with(LanternBlock.LIT,false).with(LanternBlock.BRIGHTNESS,LanternBlock.Brightness.LOW);
         world.setBlockState(owner,next,Block.NOTIFY_ALL);
         context.assertTrue(world.getBlockState(owner)==next,"Palette replacement lost the requested design/material state");
@@ -326,7 +326,7 @@ public final class LanternGameTests {
         ItemStack stick=net.minecraft.item.Items.DEBUG_STICK.getDefaultStack();player.setStackInHand(Hand.MAIN_HAND,stick);
         context.runAtTick(5,()->{
             context.assertTrue(world.getLightLevel(LightType.BLOCK,pos)==15 && world.getLightLevel(LightType.BLOCK,pos.up())==14,"Default full lantern must illuminate its surroundings through the vanilla block-light engine");
-            stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"light");
+            TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"light");
             stick.useOnBlock(use(player,pos,Direction.UP));
             context.assertTrue(LanternBlock.light(world.getBlockState(pos))==LanternBlock.Light.OFF,"Bright must cycle to Off");
         });
@@ -366,9 +366,9 @@ public final class LanternGameTests {
             BlockPos support=context.getAbsolutePos(new BlockPos(140+index++*4,16,140));
             world.setBlockState(support,Blocks.STONE.getDefaultState(),Block.NOTIFY_ALL);
             LanternBlock block=lantern(style);ItemStack stack=block.asItem().getDefaultStack();
-            stack.getOrCreateSubNbt("BlockStateTag").putString("size",size.asString());
-            stack.getOrCreateSubNbt("BlockStateTag").putString("mount","pier");
-            stack.getOrCreateSubNbt("BlockStateTag").putString("facing","north");
+            TestComponents.state(stack, "size",size.asString());
+            TestComponents.state(stack, "mount","pier");
+            TestComponents.state(stack, "facing","north");
             player.setStackInHand(Hand.MAIN_HAND,stack);player.setYaw(127);player.setPitch(-83);
             Vec3d point=Vec3d.ofCenter(support).add(Vec3d.of(side.getVector()).multiply(.5));
             var result=stack.useOnBlock(new ItemUsageContext(player,Hand.MAIN_HAND,new BlockHitResult(point,side,support,false)));
@@ -604,7 +604,7 @@ public final class LanternGameTests {
         var world=context.getWorld();var player=context.createMockCreativeServerPlayerInWorld();
         world.getServer().getPlayerManager().getOpList().add(new OperatorEntry(player.getGameProfile(),4,false));
         ItemStack stick=net.minecraft.item.Items.DEBUG_STICK.getDefaultStack();player.setStackInHand(Hand.MAIN_HAND,stick);
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"mount");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"mount");
         int sample=0;
         for(var style:LanternBlock.Style.values()) for(var size:LanternBlock.Size.values()) {
             BlockPos owner=context.getAbsolutePos(new BlockPos(200+sample++*4,40,200));
@@ -646,7 +646,7 @@ public final class LanternGameTests {
         item.useOnBlock(use(player,top.down(),Direction.DOWN));
         BlockPos owner=top.down(2);
         ItemStack stick=net.minecraft.item.Items.DEBUG_STICK.getDefaultStack();player.setStackInHand(Hand.MAIN_HAND,stick);
-        stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"mount");
+        TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT,"mount");
         stick.useOnBlock(use(player,top,Direction.DOWN));
         BlockState seated=world.getBlockState(owner);
         context.assertTrue(seated.getBlock()==block && seated.get(LanternBlock.MOUNT)==LanternBlock.Mount.PIER,
@@ -701,7 +701,7 @@ public final class LanternGameTests {
         return view;
     }
 
-    private static LanternBlock lantern(LanternBlock.Style style) { return (LanternBlock)Registries.BLOCK.get(new Identifier("daedalon","aganite_"+style.id()+"_lantern")); }
+    private static LanternBlock lantern(LanternBlock.Style style) { return (LanternBlock)Registries.BLOCK.get(Identifier.of("daedalon","aganite_"+style.id()+"_lantern")); }
     private static ItemUsageContext use(ServerPlayerEntity player,BlockPos hit,Direction side) {
         return new ItemUsageContext(player,Hand.MAIN_HAND,new BlockHitResult(Vec3d.ofCenter(hit),side,hit,false));
     }

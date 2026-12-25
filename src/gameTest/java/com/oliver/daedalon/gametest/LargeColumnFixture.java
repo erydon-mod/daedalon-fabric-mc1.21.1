@@ -26,22 +26,22 @@ public final class LargeColumnFixture implements ModInitializer {
 
     @Override public void onInitialize() {
         BLOCK = Registry.register(Registries.BLOCK,
-                new Identifier("erydon", "test_column_circular_double"),
+                Identifier.of("erydon", "test_column_circular_double"),
                 new Block(AbstractBlock.Settings.create().strength(1.5F)) {
                     @Override protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
                         builder.add(X, Z, SECTION);
                     }
                 });
-        PILASTER = Registry.register(Registries.BLOCK, new Identifier("erydon", "test_column_circular_pilaster"),
+        PILASTER = Registry.register(Registries.BLOCK, Identifier.of("erydon", "test_column_circular_pilaster"),
                 new FixtureColumn() {
                     @Override protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
                         super.appendProperties(builder);
                         builder.add(net.minecraft.state.property.Properties.HORIZONTAL_FACING);
                     }
                 });
-        SQUARE = Registry.register(Registries.BLOCK, new Identifier("erydon", "test_column_square"),
+        SQUARE = Registry.register(Registries.BLOCK, Identifier.of("erydon", "test_column_square"),
                 new FixtureColumn());
-        GOTHIC = Registry.register(Registries.BLOCK, new Identifier("erydon", "test_column_gothic"),
+        GOTHIC = Registry.register(Registries.BLOCK, Identifier.of("erydon", "test_column_gothic"),
                 new FixtureColumn());
     }
 

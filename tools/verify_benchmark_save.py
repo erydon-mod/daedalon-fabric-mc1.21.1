@@ -1,4 +1,4 @@
-"""Verify a saved Minecraft 1.20.1 benchmark world against its gallery CSV and Daedalon JAR.
+"""Verify a saved Minecraft 1.21.1 benchmark world against its gallery CSV and Daedalon JAR.
 
 Usage: python tools/verify_benchmark_save.py WORLD coverage.csv daedalon.jar
 Requires nbtlib. Read the overworld after a save-all flush or clean shutdown.

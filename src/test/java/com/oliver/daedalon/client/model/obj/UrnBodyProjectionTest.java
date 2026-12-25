@@ -14,7 +14,7 @@ final class UrnBodyProjectionTest {
             "kalyx,3", "pelike,0", "pithos,0", "stamnos,0", "rhabdos,2", "salpinx,1.6"})
     void packagedVesselKeepsDistortionWithinItsMeasuredAreaBudget(String style, double maxPercent) throws Exception {
         var resources = MeshTestResources.packaged();
-        var definition = ObjMeshDefinition.load(resources, new Identifier("daedalon", "models/mesh/urn_" + style + ".json"));
+        var definition = ObjMeshDefinition.load(resources, Identifier.of("daedalon", "models/mesh/urn_" + style + ".json"));
         assertTrue(definition.forceUvProjection());
         var mesh = ObjMeshParser.parse(resources, definition);
         var p = MeshTestResources.transformed(definition, mesh);

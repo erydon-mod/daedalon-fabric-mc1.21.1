@@ -16,7 +16,7 @@ final class ObjGuiIconLanternTextureTest {
         for (var texture : List.of("daedalon:block/bronze", "daedalon:block/silver",
                 "daedalon:block/statue_spartan_promachos_aganite", "minecraft:block/glass",
                 "other:block/lantern_glazing", "daedalon:block/lantern_glazing_s"))
-            assertFalse(ObjGuiIconCache.allowsTransparentSource(new Identifier(texture)), texture);
+            assertFalse(ObjGuiIconCache.allowsTransparentSource(Identifier.of(texture)), texture);
     }
 
     @Test void actualLanternSourcesKeepTheirAlphaAndColourInTheRasterSampler() throws Exception {

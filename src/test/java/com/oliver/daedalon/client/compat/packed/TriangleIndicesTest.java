@@ -21,7 +21,7 @@ class TriangleIndicesTest {
 
     @Test
     void checksAllShaderInputsAndOriginalTriangleOrder() {
-        for (int stride : new int[] {20, 40}) {
+        for (int stride : new int[] {20, 24, 28, 32, 36, 40}) {
             var data = ByteBuffer.allocate(3 * 4 * stride).order(ByteOrder.nativeOrder());
             int[] records = {1, 2, 3, 3, 4, 5, 6, 4, 7, 8, 7, 9};
             for (int v = 0; v < records.length; v++) data.putInt((v + 1) * stride - 4, records[v]);

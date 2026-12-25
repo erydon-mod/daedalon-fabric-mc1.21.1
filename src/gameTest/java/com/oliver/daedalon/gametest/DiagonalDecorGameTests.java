@@ -51,7 +51,7 @@ public final class DiagonalDecorGameTests {
                 new BlockHitResult(Vec3d.ofCenter(anchor), Direction.UP, anchor, false));
         var profiles = Collections.newSetFromMap(new IdentityHashMap<StatueBlock.Profile, Boolean>());
         var blocks = new java.util.ArrayList<Block>();
-        blocks.add(Registries.BLOCK.get(new Identifier("daedalon", "aganite_exedra")));
+        blocks.add(Registries.BLOCK.get(Identifier.of("daedalon", "aganite_exedra")));
         for (var block : Registries.BLOCK) {
             if (block instanceof StatueBlock statue && profiles.add(statue.statueProfile())) blocks.add(block);
         }
@@ -66,7 +66,7 @@ public final class DiagonalDecorGameTests {
                     "Only one rotation control may appear: " + block + " / " + controlNames);
             world.setBlockState(anchor, initial, Block.NOTIFY_ALL);
             // A stick that remembered the former separate half-step control must recover here.
-            stick.getOrCreateNbt().putString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "orientation");
+            TestComponents.put(stick, DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT, "orientation");
             player.setSneaking(false);
             for (int step = 1; step <= 8; step++) {
                 context.assertTrue(Items.DEBUG_STICK.useOnBlock(usage).isAccepted(), "Orientation edit was not handled");
@@ -80,7 +80,7 @@ public final class DiagonalDecorGameTests {
                 edits++;
             }
             context.assertTrue(world.getBlockState(anchor) == initial, "Eight right-clicks must restore the original pose");
-            context.assertTrue(stick.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("facing"),
+            context.assertTrue(TestComponents.data(stick).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("facing"),
                     "The combined control must retain the existing remembered facing name");
             player.setSneaking(true);
             for (int step = 1; step <= 8; step++) {
@@ -94,7 +94,7 @@ public final class DiagonalDecorGameTests {
             context.assertTrue(world.getBlockState(anchor) == initial, "Eight reverse edits must restore the original pose");
             player.setSneaking(false);
             Items.DEBUG_STICK.canMine(world.getBlockState(anchor), world, anchor, player);
-            context.assertTrue(stick.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)
+            context.assertTrue(TestComponents.data(stick).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT)
                             .equals(block instanceof ExedraBlock ? "width" : "size"),
                     "Selecting the next control must not expose a second orientation attribute");
             world.removeBlock(anchor, false);
@@ -281,7 +281,7 @@ public final class DiagonalDecorGameTests {
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void exedraHasEightCachedPosesAtEveryWidthWithoutChangingHeight(TestContext context) {
-        var block = Registries.BLOCK.get(new Identifier("daedalon", "aganite_exedra"));
+        var block = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_exedra"));
         for (int width = 2; width <= 4; width++) {
             for (Direction facing : FACINGS) {
                 var straight = block.getDefaultState().with(ExedraBlock.WIDTH, width).with(ExedraBlock.FACING, facing);
@@ -291,7 +291,7 @@ public final class DiagonalDecorGameTests {
                 near(context, 1, shape.getMax(Direction.Axis.Y), "Exedra height must remain one metre");
                 context.assertTrue(shape(context, diagonal) == shape, "Exedra diagonal shape must be cached");
                 checkTransforms(context, diagonal);
-                Block other = Registries.BLOCK.get(new Identifier("daedalon", "aganite_aged_exedra"));
+                Block other = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_aged_exedra"));
                 context.assertTrue(shape(context, other.getDefaultState().with(ExedraBlock.WIDTH, width)
                         .with(ExedraBlock.FACING, facing).with(ExedraBlock.ORIENTATION, DecorOrientation.DIAGONAL)) == shape,
                         "Exedra materials must share diagonal geometry");

@@ -36,8 +36,8 @@ public final class MonopterosGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "monopteros_lighting", tickLimit = 160)
     public void roofBlocksLanternLightAndTheOpenUndersideStaysLit(TestContext context) {
         var world = context.getWorld();
-        var dome = Registries.BLOCK.get(new Identifier("daedalon", "aganite_monopteros_dome"));
-        var lantern = Registries.BLOCK.get(new Identifier("daedalon", "aganite_georgian_lantern"))
+        var dome = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_monopteros_dome"));
+        var lantern = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_georgian_lantern"))
                 .getDefaultState().with(LanternBlock.SIZE, LanternBlock.Size.SMALL);
         var fixtures = new ArrayList<DomeLightFixture>();
         BlockPos start = context.getAbsolutePos(new BlockPos(104, 40, 104));
@@ -96,7 +96,7 @@ public final class MonopterosGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, batchId = "monopteros_lighting", tickLimit = 160)
     public void savedRoofPartsUpgradeAndResizeWithoutLeavingOldLight(TestContext context) {
         var world = context.getWorld();
-        var dome = Registries.BLOCK.get(new Identifier("daedalon", "aganite_monopteros_dome"));
+        var dome = Registries.BLOCK.get(Identifier.of("daedalon", "aganite_monopteros_dome"));
         BlockPos nearby = context.getAbsolutePos(new BlockPos(176, 40, 220));
         BlockPos anchor = new BlockPos(nearby.getX() | 15, nearby.getY(), nearby.getZ());
         var fixture = new DomeLightFixture(anchor, MonopterosBlock.Diameter.SIX);
@@ -168,7 +168,7 @@ public final class MonopterosGameTests {
         var world=context.getWorld();
         BlockPos anchor=context.getAbsolutePos(new BlockPos(140,10,140));
         BlockPos staleCell=anchor.add(0,1,3);
-        Block dome=Registries.BLOCK.get(new Identifier("daedalon","glacium_aged_monopteros_dome"));
+        Block dome=Registries.BLOCK.get(Identifier.of("daedalon","glacium_aged_monopteros_dome"));
         BlockState domeState=dome.getDefaultState().with(MonopterosBlock.DIAMETER,MonopterosBlock.Diameter.SIX);
 
         // The distant fixture is outside the structure reset. A previous failed run can leave the owner here.
@@ -204,7 +204,7 @@ public final class MonopterosGameTests {
         BlockPos anchor=context.getAbsolutePos(new BlockPos(110,10,110));
         var player=context.createMockCreativeServerPlayerInWorld();
         player.setPosition(Vec3d.ofCenter(anchor.add(12,8,12)));
-        Block dome=Registries.BLOCK.get(new Identifier("daedalon","bronze_monopteros_dome"));
+        Block dome=Registries.BLOCK.get(Identifier.of("daedalon","bronze_monopteros_dome"));
         String[] crowns={"minecraft:stone","daedalon:bronze_balanos_finial","daedalon:bronze_kynara_finial",
                 "daedalon:bronze_phlox_finial","daedalon:bronze_sphaira_finial","daedalon:bronze_strobilos_finial"};
         for (var size:MonopterosBlock.Diameter.values()) {
@@ -218,10 +218,10 @@ public final class MonopterosGameTests {
                         RaycastContext.ShapeType.OUTLINE,RaycastContext.FluidHandling.NONE,player));
                 context.assertTrue(hit.getSide()==Direction.UP && hit.getBlockPos().equals(target.down()),"Crown ray must hit the highest occupied block's top: "+size);
                 context.assertTrue(Math.abs(hit.getPos().y-crown.y)<1e-6,"Crown shape must end exactly at the integer mesh height");
-                Block block=Registries.BLOCK.get(new Identifier(id));
+                Block block=Registries.BLOCK.get(Identifier.of(id));
                 context.assertTrue(block!=Blocks.AIR,"Missing crown block: "+id);
                 ItemStack stack=block.asItem().getDefaultStack();
-                stack.getOrCreateSubNbt("BlockStateTag").putString("size",finialSize);
+                TestComponents.state(stack, "size",finialSize);
                 player.setStackInHand(Hand.MAIN_HAND,stack);
                 var result=stack.useOnBlock(new ItemUsageContext(player,Hand.MAIN_HAND,hit));
                 context.assertTrue(result.isAccepted() && world.getBlockState(target).isOf(block),"Normal placement must replace the old ornament cell with "+id);
@@ -246,11 +246,11 @@ public final class MonopterosGameTests {
         ItemStack stick=Items.DEBUG_STICK.getDefaultStack();
         player.setStackInHand(Hand.MAIN_HAND,stick);
         for (DecorMaterial material:DecorMaterial.values()) for (boolean aged:new boolean[]{false,true}) {
-            Block b=Registries.BLOCK.get(new Identifier("daedalon",material.id()+(aged?"_aged":"")+"_monopteros_dome"));
+            Block b=Registries.BLOCK.get(Identifier.of("daedalon",material.id()+(aged?"_aged":"")+"_monopteros_dome"));
             context.assertTrue(b instanceof MonopterosBlock,"Missing stone dome");
             context.assertTrue(b.getStateManager().getStates().size()==3,"Only three diameter states are needed");
         }
-        Block block=Registries.BLOCK.get(new Identifier("daedalon","bronze_monopteros_dome"));
+        Block block=Registries.BLOCK.get(Identifier.of("daedalon","bronze_monopteros_dome"));
         context.assertTrue(block instanceof MonopterosBlock,"Missing bronze dome");
         context.assertTrue(block.getDefaultState().get(MonopterosBlock.DIAMETER)==MonopterosBlock.Diameter.SIX,"Default diameter must be 6m");
         for (var size:MonopterosBlock.Diameter.values()) {

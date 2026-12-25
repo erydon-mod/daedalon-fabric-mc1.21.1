@@ -1,4 +1,4 @@
-"""Build the opt-in all-block FPS gallery datapack for a fresh, disposable 1.20.1 flat world.
+"""Build the opt-in all-block FPS gallery datapack for a fresh, disposable 1.21.1 flat world.
 
 Run: python tools/generate_fps_fixture.py --output build/fps-fixture --jar PATH_TO_DAEDALON
 Put daedalon_bench.zip in the fresh world's datapacks directory before first load.
@@ -163,10 +163,10 @@ def generate(output: Path, jar: Path | None):
     files = {}
 
     def function(name, commands):
-        files[f"data/{NS}/functions/{name}.mcfunction"] = "\n".join(commands) + "\n"
+        files[f"data/{NS}/function/{name}.mcfunction"] = "\n".join(commands) + "\n"
 
-    files["pack.mcmeta"] = json.dumps({"pack": {"pack_format": 15, "description": "Daedalon FPS gallery (fresh flat test world only)"}})
-    files["data/minecraft/tags/functions/load.json"] = json.dumps({"values": [NS + ":load"]})
+    files["pack.mcmeta"] = json.dumps({"pack": {"pack_format": 48, "description": "Daedalon FPS gallery (fresh flat test world only)"}})
+    files["data/minecraft/tags/function/load.json"] = json.dumps({"values": [NS + ":load"]})
     bounds = f"0 0 {WIDTH-1} {depth-1}"
     control = f"{CONTROL_MARKER[0]} {CONTROL_MARKER[2]}"
     function("load", [

@@ -3,9 +3,7 @@ package com.oliver.daedalon.client.texturealias;
 import net.minecraft.resource.ResourcePack;
 import net.minecraft.resource.ResourcePackCompatibility;
 import net.minecraft.resource.ResourcePackProfile;
-import net.minecraft.resource.ResourcePackSource;
 import net.minecraft.resource.ResourceType;
-import net.minecraft.resource.featuretoggle.FeatureSet;
 import net.minecraft.text.Text;
 import net.minecraft.text.TranslatableTextContent;
 
@@ -104,9 +102,7 @@ public final class CollectionPackProfileLaunchChecks {
     }
 
     private static ResourcePackProfile profile(String id, java.util.function.Supplier<ResourcePack> factory) {
-        return ResourcePackProfile.of(id, Text.literal(id), false, ignored -> factory.get(),
-                new ResourcePackProfile.Metadata(Text.literal("Fixture description"), 15, FeatureSet.empty()),
-                ResourceType.CLIENT_RESOURCES, ResourcePackProfile.InsertionPosition.TOP, false, ResourcePackSource.NONE);
+        return com.oliver.daedalon.client.TestResourcePacks.profile(id, factory, "Fixture description");
     }
 
     private static void require(boolean value, String message) { if (!value) throw new AssertionError(message); }

@@ -33,7 +33,7 @@ import net.minecraft.world.GameMode;
 public final class GlauxGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void singleBronzeRegistrationHasNoSizeOrMaterialStates(TestContext context) {
-        context.assertTrue(Registries.BLOCK.get(new Identifier("daedalon", "glaux")) == GlauxRegistry.BLOCK, "Glaux must be registered on a dedicated server");
+        context.assertTrue(Registries.BLOCK.get(Identifier.of("daedalon", "glaux")) == GlauxRegistry.BLOCK, "Glaux must be registered on a dedicated server");
         context.assertTrue(GlauxRegistry.BLOCK.getStateManager().getStates().size() == 8, "Only four facings and two internal halves are allowed");
         context.assertTrue(com.oliver.daedalon.registry.ModItems.catalogueItems().stream().filter(item -> item == GlauxRegistry.ITEM).count() == 1,
                 "Creative and browser catalogue must contain exactly one Glaux");
@@ -184,7 +184,7 @@ public final class GlauxGameTests {
         player.setStackInHand(Hand.MAIN_HAND, stick);
         context.assertTrue(com.oliver.daedalon.item.DaedalonDebugProperties.ordered(context.getWorld().getBlockState(upper)).equals(java.util.List.of(GlauxBlock.FACING)), "Only Facing is a player control");
         Items.DEBUG_STICK.canMine(context.getWorld().getBlockState(upper), context.getWorld(), upper, player);
-        context.assertTrue(stick.getOrCreateNbt().getString(com.oliver.daedalon.item.DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("facing"), "A stick must not select the internal half");
+        context.assertTrue(TestComponents.data(stick).getString(com.oliver.daedalon.item.DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("facing"), "A stick must not select the internal half");
         Direction original = context.getWorld().getBlockState(lower).get(GlauxBlock.FACING);
         Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND, new BlockHitResult(Vec3d.ofCenter(upper), Direction.UP, upper, false)));
         var bottom = context.getWorld().getBlockState(lower);
@@ -197,7 +197,7 @@ public final class GlauxGameTests {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void blockEntityDoesNotPersistConversationOrIdentity(TestContext context) {
         BlockPos lower = fixture(context, 2);
-        var data = context.getWorld().getBlockEntity(lower).createNbt();
+        var data = context.getWorld().getBlockEntity(lower).createNbt(context.getWorld().getRegistryManager());
         context.assertTrue(data.isEmpty(), "Cosmetic/client conversation must not be saved in the world");
         context.complete();
     }
@@ -215,10 +215,12 @@ public final class GlauxGameTests {
         // TestContext's creative server-player subclass hardcodes isCreative()
         // to true, even after changeGameMode. Use a real survival player here.
         var world = context.getWorld();
-        var player = new net.minecraft.server.network.ServerPlayerEntity(world.getServer(), world,
-                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "GlauxSurvival"));
-        world.getServer().getPlayerManager().onPlayerConnect(
-                new net.minecraft.network.ClientConnection(net.minecraft.network.NetworkSide.SERVERBOUND), player);
+        var profile = new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "GlauxSurvival");
+        var data = net.minecraft.server.network.ConnectedClientData.createDefault(profile, false);
+        var player = new net.minecraft.server.network.ServerPlayerEntity(world.getServer(), world, profile, data.syncedOptions());
+        var connection = new net.minecraft.network.ClientConnection(net.minecraft.network.NetworkSide.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        world.getServer().getPlayerManager().onPlayerConnect(connection, player, data);
         player.changeGameMode(GameMode.SURVIVAL);
         context.assertTrue(!player.isCreative(), "The survival fixture must exercise the actual survival drop path");
         return player;

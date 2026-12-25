@@ -19,7 +19,7 @@ final class DaedalonGroupRepresentativeTest {
     void everyRealDesignUsesItsFreshGlaciumMemberWithoutChangingMembershipOrOtherOrder() throws Exception {
         DaedalonSearchIndex index = bundledIndex();
         List<String> registryOrder;
-        try (var input = getClass().getResourceAsStream("/data/daedalon/tags/items/daedalon_items.json")) {
+        try (var input = getClass().getResourceAsStream("/data/daedalon/tags/item/daedalon_items.json")) {
             assertNotNull(input);
             var root = JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
             registryOrder = new ArrayList<>();

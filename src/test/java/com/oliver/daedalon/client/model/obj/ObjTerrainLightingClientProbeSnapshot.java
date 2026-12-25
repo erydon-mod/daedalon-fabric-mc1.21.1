@@ -1,6 +1,6 @@
 package com.oliver.daedalon.client.model.obj;
 
-import me.jellysquid.mods.sodium.client.world.WorldSlice;
+import net.caffeinemc.mods.sodium.client.world.LevelSlice;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.math.BlockBox;
 import net.minecraft.util.math.BlockPos;
@@ -17,15 +17,15 @@ final class ObjTerrainLightingClientProbeSnapshot {
         if (!FabricLoader.getInstance().isModLoaded("sodium")) {
             return false;
         }
-        require(DecorLightView.class.isAssignableFrom(WorldSlice.class), "Sodium did not apply the decor light mixin");
+        require(DecorLightView.class.isAssignableFrom(LevelSlice.class), "Sodium did not apply the decor light mixin");
 
         try {
             // Use a private snapshot so this works at the title screen without touching a world.
-            WorldSlice slice = new WorldSlice(null);
+            LevelSlice slice = new LevelSlice(null);
             var origin = new BlockPos(-64, -32, -48);
-            field("originX").setInt(slice, origin.getX());
-            field("originY").setInt(slice, origin.getY());
-            field("originZ").setInt(slice, origin.getZ());
+            field("originBlockX").setInt(slice, origin.getX());
+            field("originBlockY").setInt(slice, origin.getY());
+            field("originBlockZ").setInt(slice, origin.getZ());
             field("volume").set(slice, new BlockBox(origin.getX() + 14, origin.getY() + 14, origin.getZ() + 14,
                     origin.getX() + 33, origin.getY() + 33, origin.getZ() + 33));
 
@@ -34,7 +34,7 @@ final class ObjTerrainLightingClientProbeSnapshot {
             require(view.daedalon$packedLight(sample) == -1, "Uninitialized snapshot must be unavailable");
 
             var arrays = (ChunkNibbleArray[][]) field("lightArrays").get(slice);
-            ChunkNibbleArray[] section = arrays[WorldSlice.getLocalSectionIndex(2, 0, 1)];
+            ChunkNibbleArray[] section = arrays[LevelSlice.getLocalSectionIndex(2, 0, 1)];
             ChunkNibbleArray block = new ChunkNibbleArray();
             ChunkNibbleArray sky = new ChunkNibbleArray();
             block.set(3, 4, 9, 7);
@@ -59,7 +59,7 @@ final class ObjTerrainLightingClientProbeSnapshot {
     }
 
     private static Field field(String name) throws NoSuchFieldException {
-        Field field = WorldSlice.class.getDeclaredField(name);
+        Field field = LevelSlice.class.getDeclaredField(name);
         field.setAccessible(true);
         return field;
     }

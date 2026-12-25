@@ -1,4 +1,4 @@
-"""Provision and launch a private Minecraft 1.20.1 Fabric FPS benchmark on Windows.
+"""Provision and launch a private Minecraft 1.21.1 Fabric FPS benchmark on Windows.
 
 Python 3.11+ and nbtlib are required. Use --help for the three commands. The
 benchmark stays in build/performance-benchmark and uses a fresh local world.
@@ -86,8 +86,8 @@ def write_world(folder, datapack):
     )}
     rules.update(spawnRadius=String("0"), randomTickSpeed=String("0"))
     level = Compound({
-        "LevelName": String(WORLD), "version": Int(19133), "DataVersion": Int(3465),
-        "Version": parse_nbt('{Id:3465,Name:"1.20.1",Series:"main",Snapshot:0b}'),
+        "LevelName": String(WORLD), "version": Int(19133), "DataVersion": Int(3955),
+        "Version": parse_nbt('{Id:3955,Name:"1.21.1",Series:"main",Snapshot:0b}'),
         "WorldGenSettings": Compound({"seed": Long(20261126), "bonus_chest": Byte(0),
                                      "generate_features": Byte(0), "dimensions": dimensions}),
         "enabled_features": List[String](["minecraft:vanilla"]),
@@ -148,12 +148,12 @@ def copy_profile(profile, dest):
 
 
 def launch_arguments(options, profile, install):
-    game = install / "versions" / "1.20.1" / "1.20.1.jar"
+    game = install / "versions" / "1.21.1" / "1.21.1.jar"
     vanilla = json.loads(game.with_suffix(".json").read_text("utf-8"))
     profile_meta = json.loads((profile / "minecraftinstance.json").read_text("utf-8"))
     loader = profile_meta["baseModLoader"]
-    if profile_meta["gameVersion"] != "1.20.1" or not loader["name"].startswith("fabric-"):
-        raise ValueError("A Fabric Minecraft 1.20.1 CurseForge profile is required")
+    if profile_meta["gameVersion"] != "1.21.1" or not loader["name"].startswith("fabric-"):
+        raise ValueError("A Fabric Minecraft 1.21.1 CurseForge profile is required")
 
     def coordinate(name):
         group, artifact, version = name.split(":")
@@ -173,14 +173,14 @@ def launch_arguments(options, profile, install):
             paths.append(install / "libraries" / entry["downloads"]["artifact"]["path"])
     for section in ("common", "client"):
         paths.extend(coordinate(lib["name"]) for lib in fabric["libraries"][section])
-    paths.extend([loader_jar, coordinate("net.fabricmc:intermediary:1.20.1"), game])
+    paths.extend([loader_jar, coordinate("net.fabricmc:intermediary:1.21.1"), game])
     for path in [options.java, *paths]:
         if not path.is_file():
             raise FileNotFoundError(path)
     return [
         *options.jvm_arg, "-Dfile.encoding=UTF-8", "-Ddaedalon.bench=true",
         "-Dfabric.gameJarPath=" + game.as_posix(), "-classpath", os.pathsep.join(p.as_posix() for p in paths),
-        fabric["mainClass"]["client"], "--gameDir", CLIENT.as_posix(), "--version", "1.20.1", "--assetsDir",
+        fabric["mainClass"]["client"], "--gameDir", CLIENT.as_posix(), "--version", "1.21.1", "--assetsDir",
         (install / "assets").as_posix(), "--assetIndex", vanilla["assetIndex"]["id"],
         "--username", "DaedalonTest", "--uuid", "3a2793a8a903567ab1734f7d9e448bf9", "--accessToken", "0",
         "--userType", "legacy", "--width", str(options.width), "--height", str(options.height),

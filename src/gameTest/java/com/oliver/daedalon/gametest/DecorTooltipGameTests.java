@@ -4,7 +4,7 @@ import com.oliver.daedalon.block.FriezeBlock;
 import com.oliver.daedalon.block.PlinthBlock;
 import com.oliver.daedalon.registry.ModItems;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
@@ -23,7 +23,7 @@ public final class DecorTooltipGameTests {
             if (!id.getNamespace().equals("daedalon")) continue;
             for (var stack : ModItems.catalogueStacks(item)) {
                 var keys = new HashSet<String>();
-                for (var line : stack.getTooltip(null, TooltipContext.BASIC)) {
+                for (var line : stack.getTooltip(Item.TooltipContext.DEFAULT, null, TooltipType.BASIC)) {
                     if (line.getContent() instanceof TranslatableTextContent text
                             && text.getKey().startsWith("tooltip.daedalon.")) {
                         context.assertTrue(keys.add(text.getKey()), "Duplicate hint on " + id);

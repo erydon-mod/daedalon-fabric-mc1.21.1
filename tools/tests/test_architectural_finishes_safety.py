@@ -27,11 +27,11 @@ class ArchitecturalFinishesSafetyTests(unittest.TestCase):
                 self.assertEqual({"variants": {"": {"model": f"daedalon:mesh/{block_id}"}}},
                                  load_json(DAEDALON_ASSETS / f"blockstates/{block_id}.json"))
                 self.assertEqual(stone_item, load_json(DAEDALON_ASSETS / f"models/item/{block_id}.json"))
-                loot = load_json(DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json")
+                loot = load_json(DAEDALON_DATA / f"loot_table/blocks/{block_id}.json")
                 self.assertEqual(f"daedalon:{block_id}", loot["pools"][0]["entries"][0]["name"])
                 for entries in languages.values():
                     self.assertIn(f"block.daedalon.{block_id}", entries)
-                for kind in ("blocks", "items"):
+                for kind in ("block", "item"):
                     ref = f"daedalon:{block_id}"
                     self.assertIn(ref, load_json(DAEDALON_DATA / f"tags/{kind}/{finish}.json")["values"])
                     metal = load_json(DAEDALON_DATA / f"../material/tags/{kind}/metal.json")["values"]
@@ -42,9 +42,9 @@ class ArchitecturalFinishesSafetyTests(unittest.TestCase):
         self.assertEqual({"gothic_wall_panel", "corinthian_wall_panel", "byzantine_wall_panel",
                           "georgian_wall_panel", "renaissance_wall_panel"}, set(GENERATOR.PANEL_FAMILIES))
         metal = {kind: set(load_json(DAEDALON_DATA / f"../material/tags/{kind}/metal.json")["values"])
-                 for kind in ("blocks", "items")}
+                 for kind in ("block", "item")}
         stone = {kind: set(load_json(DAEDALON_DATA / f"../material/tags/{kind}/stone.json")["values"])
-                 for kind in ("blocks", "items")}
+                 for kind in ("block", "item")}
         for family, (mesh, *_labels) in GENERATOR.PANEL_FAMILIES.items():
             with self.subTest(family=family):
                 white_item = load_json(DAEDALON_ASSETS / f"models/item/white_{family}.json")
@@ -56,7 +56,7 @@ class ArchitecturalFinishesSafetyTests(unittest.TestCase):
                     state = load_json(DAEDALON_ASSETS / f"blockstates/{block_id}.json")
                     self.assertEqual({"variants": {"": {"model": "daedalon:mesh/" + block_id}}}, state)
                     self.assertEqual(white_item, load_json(DAEDALON_ASSETS / f"models/item/{block_id}.json"))
-                    for kind in ("blocks", "items"):
+                    for kind in ("block", "item"):
                         self.assertIn(ref, stone[kind])
                         self.assertNotIn(ref, metal[kind])
                     self.assertFalse(list((DAEDALON_ASSETS / "textures/block").glob(block_id + "*.png")),
@@ -94,10 +94,10 @@ class ArchitecturalFinishesSafetyTests(unittest.TestCase):
                 targets.extend((
                     resources / f"assets/daedalon/blockstates/gold_{family}.json",
                     resources / f"assets/daedalon/models/item/gold_{family}.json",
-                    resources / f"data/daedalon/loot_tables/blocks/gold_{family}.json",
+                    resources / f"data/daedalon/loot_table/blocks/gold_{family}.json",
                 ))
             targets.extend(resources / f"assets/daedalon/textures/block/{name}" for name in ("gold.png", "gold_s.png"))
-            targets.extend(resources / f"data/daedalon/tags/{kind}/gold.json" for kind in ("blocks", "items"))
+            targets.extend(resources / f"data/daedalon/tags/{kind}/gold.json" for kind in ("block", "item"))
             preserved = [resources / f"assets/daedalon/textures/block/{name}" for name in ("white.png", "bronze.png", "silver.png")]
             preserved.append(resources / "assets/daedalon/blockstates/gold_unrelated_family.json")
             preserved.append(resources / "assets/daedalon/blockstates/gold_corinthian_wall_panel.json")

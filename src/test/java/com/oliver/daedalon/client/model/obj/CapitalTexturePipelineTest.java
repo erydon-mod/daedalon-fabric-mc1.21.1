@@ -72,7 +72,7 @@ final class CapitalTexturePipelineTest {
         constructor.setAccessible(true);
         // createArchitecturalVariants -> variant(material + "_block") uses blockSurface.
         return (RenderContext.QuadTransform) constructor.newInstance(List.of(sprite), List.of(true),
-                WorldTexturePhase.blockSurface(), 0, false, List.of(new net.minecraft.util.Identifier("daedalon", "block/test_stone")));
+                WorldTexturePhase.blockSurface(), 0, false, List.of(net.minecraft.util.Identifier.of("daedalon", "block/test_stone")));
     }
 
     private static Sprite spriteSentinel() throws Exception {

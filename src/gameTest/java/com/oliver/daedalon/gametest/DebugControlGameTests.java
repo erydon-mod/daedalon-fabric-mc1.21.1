@@ -86,29 +86,29 @@ public final class DebugControlGameTests {
         var usage = new ItemUsageContext(player, Hand.MAIN_HAND,
                 new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false));
         Items.DEBUG_STICK.canMine(original, world, pos, player);
-        context.assertTrue(stick.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("size"),
+        context.assertTrue(TestComponents.data(stick).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("size"),
                 "A fresh left-click must select the primary Size control");
         context.assertTrue(world.getBlockState(pos) == original, "Selecting a control must preserve every state value");
         Items.DEBUG_STICK.useOnBlock(usage);
         context.assertTrue(world.getBlockState(pos) == original.with(UrnBlock.SIZE, UrnBlock.UrnSize.LARGE),
                 "Size must cycle medium to large through the real debug-stick entry point");
         Items.DEBUG_STICK.canMine(world.getBlockState(pos), world, pos, player);
-        context.assertTrue(stick.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("offset"),
+        context.assertTrue(TestComponents.data(stick).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("offset"),
                 "The next selected setting must be Offset");
         Items.DEBUG_STICK.useOnBlock(usage);
         context.assertTrue(world.getBlockState(pos).get(UrnBlock.OFFSET), "Offset false must cycle to true");
 
         var legacy = Items.DEBUG_STICK.getDefaultStack();
         String id = Registries.BLOCK.getId(urn).toString();
-        legacy.getOrCreateSubNbt("DebugProperty").putString(id, "facing");
+        TestComponents.debug(legacy, id, "facing");
         player.setStackInHand(Hand.MAIN_HAND, legacy);
         BlockState before = world.getBlockState(pos);
         Items.DEBUG_STICK.useOnBlock(new ItemUsageContext(player, Hand.MAIN_HAND,
                 new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false)));
         context.assertTrue(world.getBlockState(pos) == before.with(UrnBlock.FACING, Direction.EAST),
                 "A legacy per-block Facing selection must remain selected and cycle north to east");
-        context.assertTrue(legacy.getOrCreateNbt().getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("facing")
-                        && legacy.getSubNbt("DebugProperty").getString(id).equals("facing"),
+        context.assertTrue(TestComponents.data(legacy).getString(DaedalonDebugProperties.REMEMBERED_PROPERTY_NBT).equals("facing")
+                        && TestComponents.selected(legacy, id).equals("facing"),
                 "Both current shared and legacy vanilla selections must remain readable");
         world.removeBlock(pos, false);
         context.complete();
@@ -127,7 +127,7 @@ public final class DebugControlGameTests {
                     .filter(candidate -> candidate instanceof FriezeBlock frieze && frieze.style() == style)
                     .findFirst().orElseThrow();
             var stick = Items.DEBUG_STICK.getDefaultStack();
-            stick.getOrCreateSubNbt("DebugProperty").putString(
+            TestComponents.debug(stick,
                     Registries.BLOCK.getId(block).toString(), FriezeBlock.MANUAL_CORNER.getName());
             player.setStackInHand(Hand.MAIN_HAND, stick);
             var usage = new ItemUsageContext(player, Hand.MAIN_HAND,

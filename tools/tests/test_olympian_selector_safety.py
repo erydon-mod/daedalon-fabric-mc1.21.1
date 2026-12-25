@@ -19,14 +19,14 @@ class OlympianSelectorSafetyTests(unittest.TestCase):
                 self.assertEqual({"parent": "daedalon:item/olympian_god"},
                                  load_json(DAEDALON_ASSETS / f"models/item/{name}.json"))
                 self.assertFalse((DAEDALON_ASSETS / f"blockstates/{name}.json").exists())
-                self.assertFalse((DAEDALON_DATA / f"loot_tables/blocks/{name}.json").exists())
+                self.assertFalse((DAEDALON_DATA / f"loot_table/blocks/{name}.json").exists())
                 for locale, lang in languages.items():
                     self.assertIn(f"item.daedalon.{name}", lang)
                     self.assertNotIn(f"block.daedalon.{name}", lang)
-        tag = load_json(DAEDALON_DATA / "tags/items/olympian_god_statue.json")
+        tag = load_json(DAEDALON_DATA / "tags/item/olympian_god_statue.json")
         self.assertEqual({f"daedalon:{name}" for name in expected}, set(tag["values"]))
         self.assertIs(tag["replace"], False)
-        self.assertFalse((DAEDALON_DATA / "tags/blocks/olympian_god_statue.json").exists())
+        self.assertFalse((DAEDALON_DATA / "tags/block/olympian_god_statue.json").exists())
 
     def test_creative_image_uses_the_shared_item_only_medallion(self) -> None:
         model = load_json(DAEDALON_ASSETS / "models/item/olympian_god.json")
@@ -51,4 +51,4 @@ class OlympianSelectorSafetyTests(unittest.TestCase):
         self.assertEqual({"textures": {"particle": "daedalon:block/aganite_block"}, "elements": []},
                          load_json(DAEDALON_ASSETS / "models/block/internal/obeliskos_part.json"))
         self.assertFalse((DAEDALON_ASSETS / "models/item/obeliskos_part.json").exists())
-        self.assertFalse((DAEDALON_DATA / "loot_tables/blocks/obeliskos_part.json").exists())
+        self.assertFalse((DAEDALON_DATA / "loot_table/blocks/obeliskos_part.json").exists())

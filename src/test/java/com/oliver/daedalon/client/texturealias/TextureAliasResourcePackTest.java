@@ -302,7 +302,7 @@ class TextureAliasResourcePackTest {
     }
 
     @Test
-    void fabricGroupRemainsOutermostAndHigherChildAliasWins() throws Exception {
+    void higherModPackAliasWinsOverLowerPhysical() throws Exception {
         TextureAliasTestSupport.FakeModPack lower =
                 new TextureAliasTestSupport.FakeModPack("lower-mod");
         lower.put(ALIAS, "lower-physical");
@@ -312,16 +312,12 @@ class TextureAliasResourcePackTest {
 
         List<ModResourcePack> children =
                 TextureAliasResourcePack.wrapAllModPacks(List.of(lower, higher), NAMESPACE);
-        TextureAliasTestSupport.FakeGroupPack group =
-                new TextureAliasTestSupport.FakeGroupPack(children.toArray(ResourcePack[]::new));
-
-        assertSame(group, TextureAliasResourcePack.wrap(group, NAMESPACE));
         try (LifecycledResourceManagerImpl manager =
-                     new LifecycledResourceManagerImpl(ResourceType.CLIENT_RESOURCES, List.of(group))) {
+                     new LifecycledResourceManagerImpl(ResourceType.CLIENT_RESOURCES, new java.util.ArrayList<>(children))) {
             assertWinner(
                     manager.getResource(ALIAS).orElseThrow(),
                     "higher-canonical",
-                    "fake-group"
+                    "higher-mod"
             );
         }
         assertEquals(1, lower.closeCount());
@@ -329,7 +325,7 @@ class TextureAliasResourcePackTest {
     }
 
     @Test
-    void fabricGroupHigherChildPhysicalWinsOverLowerAlias() throws Exception {
+    void higherModPackPhysicalWinsOverLowerAlias() throws Exception {
         TextureAliasTestSupport.FakeModPack lower =
                 new TextureAliasTestSupport.FakeModPack("lower-mod");
         populateSingleAlias(lower, NAMESPACE, ALIAS_PATH, "lower-canonical");
@@ -339,15 +335,12 @@ class TextureAliasResourcePackTest {
 
         List<ModResourcePack> children =
                 TextureAliasResourcePack.wrapAllModPacks(List.of(lower, higher), NAMESPACE);
-        TextureAliasTestSupport.FakeGroupPack group =
-                new TextureAliasTestSupport.FakeGroupPack(children.toArray(ResourcePack[]::new));
-
         try (LifecycledResourceManagerImpl manager =
-                     new LifecycledResourceManagerImpl(ResourceType.CLIENT_RESOURCES, List.of(group))) {
+                     new LifecycledResourceManagerImpl(ResourceType.CLIENT_RESOURCES, new java.util.ArrayList<>(children))) {
             assertWinner(
                     manager.getResource(ALIAS).orElseThrow(),
                     "higher-physical",
-                    "fake-group"
+                    "higher-mod"
             );
         }
         assertEquals(1, lower.closeCount());
@@ -467,7 +460,7 @@ class TextureAliasResourcePackTest {
     ) throws IOException {
         assertNotNull(resource);
         assertArrayEquals(bytes(expectedContents), read(resource));
-        assertEquals(expectedPackName, resource.getResourcePackName());
+        assertEquals(expectedPackName, resource.getPackId());
     }
 
     private static byte[] read(Resource resource) throws IOException {

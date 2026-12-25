@@ -82,7 +82,7 @@ class ZeusStatueSafetyTests(unittest.TestCase):
             self.assertEqual(
                 f"daedalon:{block_id}",
                 load_json(
-                    DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json"
+                    DAEDALON_DATA / f"loot_table/blocks/{block_id}.json"
                 )["pools"][0]["entries"][0]["name"],
             )
             self.assertTrue(
@@ -92,7 +92,7 @@ class ZeusStatueSafetyTests(unittest.TestCase):
                 )
             )
 
-        block_tags = DAEDALON_DATA / "tags/blocks"
+        block_tags = DAEDALON_DATA / "tags/block"
         self.assertEqual(
             expected_refs,
             set(load_json(block_tags / "zeus_statue.json")["values"]),

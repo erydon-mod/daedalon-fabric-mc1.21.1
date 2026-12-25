@@ -73,7 +73,7 @@ class SpartanPromachosSafetyTests(unittest.TestCase):
 
     def test_blockstates_items_loot_languages_and_tags_are_complete(self) -> None:
         expected_refs = {f"daedalon:{block_id}" for block_id in self.block_ids}
-        tag_root = DAEDALON_DATA / "tags/blocks"
+        tag_root = DAEDALON_DATA / "tags/block"
         self.assertTrue(
             expected_refs <= set(load_json(tag_root / "statue.json")["values"])
         )
@@ -110,7 +110,7 @@ class SpartanPromachosSafetyTests(unittest.TestCase):
                 item["parent"],
             )
             loot = load_json(
-                DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json"
+                DAEDALON_DATA / f"loot_table/blocks/{block_id}.json"
             )
             self.assertEqual(
                 f"daedalon:{block_id}",

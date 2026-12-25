@@ -1,7 +1,6 @@
 package com.oliver.daedalon.client.texturealias;
 
 import net.fabricmc.fabric.api.resource.ModResourcePack;
-import net.fabricmc.fabric.impl.resource.loader.GroupResourcePack;
 import net.fabricmc.loader.api.metadata.ModMetadata;
 import net.minecraft.resource.InputSupplier;
 import net.minecraft.resource.ResourcePack;
@@ -90,7 +89,7 @@ final class TextureAliasTestSupport {
     }
 
     static Identifier id(String namespace, String path) {
-        return new Identifier(namespace, path);
+        return Identifier.of(namespace, path);
     }
 
     static byte[] bytes(String value) {
@@ -260,8 +259,8 @@ final class TextureAliasTestSupport {
         }
 
         @Override
-        public String getName() {
-            return name;
+        public net.minecraft.resource.ResourcePackInfo getInfo() {
+            return com.oliver.daedalon.client.TestResourcePacks.info(name);
         }
 
         @Override
@@ -274,6 +273,9 @@ final class TextureAliasTestSupport {
         FakeModPack(String name) {
             super(name);
         }
+
+        @Override
+        public ModResourcePack createOverlay(String overlay) { return null; }
 
         @Override
         public ModMetadata getFabricModMetadata() {
@@ -306,27 +308,6 @@ final class TextureAliasTestSupport {
         @Override
         public Set<String> getNamespaces(ResourceType type) {
             return type == ResourceType.CLIENT_RESOURCES ? namespaces : Set.of();
-        }
-    }
-
-    static final class FakeGroupPack extends GroupResourcePack {
-        FakeGroupPack(ResourcePack... packs) {
-            super(ResourceType.CLIENT_RESOURCES, new ArrayList<>(List.of(packs)));
-        }
-
-        @Override
-        public InputSupplier<InputStream> openRoot(String... segments) {
-            return null;
-        }
-
-        @Override
-        public <T> T parseMetadata(ResourceMetadataReader<T> metaReader) {
-            return null;
-        }
-
-        @Override
-        public String getName() {
-            return "fake-group";
         }
     }
 

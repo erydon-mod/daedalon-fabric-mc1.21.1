@@ -18,10 +18,10 @@ class MeshVoxelRaycastTest {
             var box=mesh.getBoundingBox();
             var centre=box.getCenter();
             for(int i=0;i<100;i++) {
-                Vec3d a=centre.add((random.nextDouble()-.5)*box.getXLength()*2,
-                        (random.nextDouble()-.5)*box.getYLength()*2,(random.nextDouble()-.5)*box.getZLength()*2);
-                Vec3d b=centre.add((random.nextDouble()-.5)*box.getXLength()*2,
-                        (random.nextDouble()-.5)*box.getYLength()*2,(random.nextDouble()-.5)*box.getZLength()*2);
+                Vec3d a=centre.add((random.nextDouble()-.5)*box.getLengthX()*2,
+                        (random.nextDouble()-.5)*box.getLengthY()*2,(random.nextDouble()-.5)*box.getLengthZ()*2);
+                Vec3d b=centre.add((random.nextDouble()-.5)*box.getLengthX()*2,
+                        (random.nextDouble()-.5)*box.getLengthY()*2,(random.nextDouble()-.5)*box.getLengthZ()*2);
                 if(i%4==0)b=new Vec3d(a.x,b.y,a.z);
                 if(i<6) {
                     double x = switch(i%3) {case 0 -> box.minX; case 1 -> box.maxX; default -> centre.x;};

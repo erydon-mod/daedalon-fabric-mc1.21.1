@@ -71,7 +71,7 @@ class OlympianMedallionSafetyTests(unittest.TestCase):
                 self.assertEqual({"parent": "daedalon:item/olympian_god"},
                                  load_json(DAEDALON_ASSETS / f"models/item/{item_id}.json"))
                 self.assertFalse((DAEDALON_ASSETS / f"blockstates/{item_id}.json").exists())
-                self.assertFalse((DAEDALON_DATA / f"loot_tables/blocks/{item_id}.json").exists())
+                self.assertFalse((DAEDALON_DATA / f"loot_table/blocks/{item_id}.json").exists())
         stale = []
         GENERATOR.generate_olympian_god_items(True, stale)
         self.assertEqual([], stale)

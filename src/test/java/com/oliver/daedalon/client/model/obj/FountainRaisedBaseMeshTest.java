@@ -31,7 +31,7 @@ final class FountainRaisedBaseMeshTest {
         var resources = packaged ? MeshTestResources.packaged() : MeshTestResources.reference();
 
         for (var style : FountainBasinBlock.Style.values()) {
-            var id = new Identifier("daedalon", "models/mesh/" + style.resourceStem() + ".json");
+            var id = Identifier.of("daedalon", "models/mesh/" + style.resourceStem() + ".json");
             var definition = ObjMeshDefinition.load(resources, id);
             var data = ObjMeshParser.parse(resources, definition);
             var positions = MeshTestResources.transformed(definition, data);

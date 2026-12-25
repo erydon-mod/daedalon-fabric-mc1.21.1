@@ -157,7 +157,7 @@ final class CapitalTransitionSharedEdgeTest {
     }
 
     @Test void emittedPilasterCollarRetainsTheFlutedContactAndRoundsAboveIt() throws Exception {
-        var id=new net.minecraft.util.Identifier("daedalon","geometry/capital_pilaster.json");
+        var id=net.minecraft.util.Identifier.of("daedalon","geometry/capital_pilaster.json");
         try(var r=MeshTestResources.packaged().getResource(id).orElseThrow().getReader()) {
             var north=com.google.gson.JsonParser.parseReader(r).getAsJsonObject().getAsJsonArray("north");
             assertTrue(north.size()>3);

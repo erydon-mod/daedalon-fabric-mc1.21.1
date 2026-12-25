@@ -307,7 +307,7 @@ class CofferedPanelSafetyTests(unittest.TestCase):
                     item = load_json(DAEDALON_ASSETS / f"models/item/{block_id}.json")
                     self.assertEqual(GENERATOR.display_parent(family), item["parent"])
                     self.assertFalse((MESH_ROOT / (block_id + ".obj")).exists(), "Geometry must be shared")
-                    loot = load_json(DAEDALON_DATA / f"loot_tables/blocks/{block_id}.json")
+                    loot = load_json(DAEDALON_DATA / f"loot_table/blocks/{block_id}.json")
                     self.assertEqual(ref, loot["pools"][0]["entries"][0]["name"])
                     for locale, labels in self.languages.items():
                         name = labels[f"block.daedalon.{block_id}"]
@@ -318,7 +318,7 @@ class CofferedPanelSafetyTests(unittest.TestCase):
                     "panel", "wall_panel", "ceiling", "coffer", "coffered_ceiling",
                 }
                 self.assertTrue(terms <= set(vocabulary["families"][family]))
-                for kind in ("blocks", "items"):
+                for kind in ("block", "item"):
                     direct = load_json(DAEDALON_DATA / f"tags/{kind}/{family}.json")
                     self.assertEqual({"daedalon:" + value for value in ids}, set(direct["values"]))
                     for term in terms:

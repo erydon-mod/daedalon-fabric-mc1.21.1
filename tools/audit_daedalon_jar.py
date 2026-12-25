@@ -111,7 +111,7 @@ def validate_catalogue_resources(entries: set[str]) -> dict[str, set[str]]:
     }
     blockstates = direct_json_names("assets/daedalon/blockstates/")
     items = direct_json_names("assets/daedalon/models/item/")
-    loot = direct_json_names("data/daedalon/loot_tables/blocks/")
+    loot = direct_json_names("data/daedalon/loot_table/blocks/")
     require(blockstates == expected_blocks | {f"{name}.json" for name in INTERNAL_BLOCK_IDS},
             f"JAR must contain exactly {len(expected_blocks)} public Daedalon blockstates and the four internal assembly parts")
     require(items == expected_items,
@@ -466,12 +466,12 @@ def audit(
             "fabric.mod.json must name Oliver's restricted license",
         )
         require(
-            metadata["depends"].get("minecraft") == "1.20.1",
-            "Daedalon must target Minecraft 1.20.1",
+            metadata["depends"].get("minecraft") == "1.21.1",
+            "Daedalon must target Minecraft 1.21.1",
         )
         require(
-            metadata["depends"].get("java") == ">=17",
-            "Daedalon must target Java 17",
+            metadata["depends"].get("java") == ">=21",
+            "Daedalon must target Java 21",
         )
         require(
             metadata.get("custom", {}).get(
@@ -525,7 +525,7 @@ def audit(
         license_entries = sorted(
             entry
             for entry in entries
-            if entry.startswith("LICENSE_daedalon-fabric-mc1.20.1")
+            if entry.startswith("LICENSE_daedalon-fabric-mc1.21.1")
         )
         require(len(license_entries) == 1, "Restricted license is not packaged once")
         license_text = archive.read(license_entries[0]).decode("utf-8")
@@ -569,8 +569,8 @@ def audit(
             "familyCompatibilityGeneration": (
                 EXPECTED_FAMILY_COMPATIBILITY_GENERATION
             ),
-            "minecraft": "1.20.1",
-            "java": 17,
+            "minecraft": "1.21.1",
+            "java": 21,
         },
         "resources": {
             "blockstates": len(blockstates),

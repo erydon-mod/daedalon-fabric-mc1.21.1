@@ -73,7 +73,7 @@ public final class BlockBreakParticlesLaunchChecks {
             int urnStates = 0, mostUrnBoxes = 0, largestUrnBurst = 0;
             for (var urnStyle : com.oliver.daedalon.block.UrnBlock.UrnStyle.values()) {
                 var urn = Registry.register(Registries.BLOCK,
-                        new Identifier("daedalon", "break_budget_probe_urn_" + urnStyle.name().toLowerCase(java.util.Locale.ROOT)),
+                        Identifier.of("daedalon", "break_budget_probe_urn_" + urnStyle.name().toLowerCase(java.util.Locale.ROOT)),
                         new com.oliver.daedalon.block.UrnBlock(Block.Settings.copy(Blocks.STONE), urnStyle));
                 for (BlockState state : urn.getStateManager().getStates()) {
                     var outline = state.getOutlineShape(null, new BlockPos(10, 70, -30));
@@ -91,7 +91,7 @@ public final class BlockBreakParticlesLaunchChecks {
                     + largestUrnBurst + "; maxOutlineBoxes=" + mostUrnBoxes + "; same-owner extended/offset break events");
             var style = java.util.Arrays.stream(com.oliver.daedalon.block.FixedDecorBlock.Style.values())
                     .filter(com.oliver.daedalon.block.FixedDecorBlock.Style::isFinial).findFirst().orElseThrow();
-            var finial = Registry.register(Registries.BLOCK, new Identifier("daedalon", "break_budget_probe_finial"),
+            var finial = Registry.register(Registries.BLOCK, Identifier.of("daedalon", "break_budget_probe_finial"),
                     new com.oliver.daedalon.block.FinialBlock(Block.Settings.copy(Blocks.STONE), style));
             int states = 0;
             for (BlockState state : finial.getStateManager().getStates()) {
@@ -114,9 +114,9 @@ public final class BlockBreakParticlesLaunchChecks {
         particleWorld.set(manager, world);
         field(ParticleManager.class, "random").set(manager, Random.create(17L));
         try {
-            Block dome = Registry.register(Registries.BLOCK, new Identifier("daedalon", "hit_particle_probe_monopteros"),
+            Block dome = Registry.register(Registries.BLOCK, Identifier.of("daedalon", "hit_particle_probe_monopteros"),
                     new MonopterosBlock(Block.Settings.copy(Blocks.STONE).dynamicBounds()));
-            var part = Registry.register(Registries.BLOCK, new Identifier("daedalon", "landing_probe_part"),
+            var part = Registry.register(Registries.BLOCK, Identifier.of("daedalon", "landing_probe_part"),
                     new MonopterosPartBlock(Block.Settings.copy(Blocks.STONE)));
             BlockState helper = part.stateForOffset(new BlockPos(1, 0, 0));
             world.state = dome.getDefaultState();
@@ -147,7 +147,7 @@ public final class BlockBreakParticlesLaunchChecks {
     }
 
     private static BlockState fixture(String namespace, String name, VoxelShape shape) {
-        return Registry.register(Registries.BLOCK, new Identifier(namespace, "break_budget_probe_daedalon_" + name),
+        return Registry.register(Registries.BLOCK, Identifier.of(namespace, "break_budget_probe_daedalon_" + name),
                 new Block(Block.Settings.copy(Blocks.STONE).dynamicBounds()) {
                     @Override public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
                         return shape;

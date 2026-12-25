@@ -19,7 +19,7 @@ class OracleCatalogueIntegrationTests(unittest.TestCase):
         self.assertEqual("bronze", data["material"])
         self.assertEqual(2, data["height_metres"])
         self.assertFalse(any("glaux" in name and name != "glaux" for name in all_block_ids()))
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             root = DAEDALON_DATA / "tags" / kind
             self.assertIn("daedalon:glaux", load_json(root / "bronze.json")["values"])
             self.assertNotIn("daedalon:glaux", load_json(root / "silver.json")["values"])

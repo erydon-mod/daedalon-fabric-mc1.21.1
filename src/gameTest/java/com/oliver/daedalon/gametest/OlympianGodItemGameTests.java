@@ -12,7 +12,6 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.ScreenHandlerListener;
@@ -53,7 +52,7 @@ public final class OlympianGodItemGameTests {
             for (int placed = 0; placed < 24; placed++) {
                 clearTarget(context, anchor);
                 String subject = OlympianGodCycle.SUBJECTS.get(placed % 12);
-                Identifier targetId = new Identifier("daedalon", prefix + "_" + subject + "_statue");
+                Identifier targetId = Identifier.of("daedalon", prefix + "_" + subject + "_statue");
                 Item actualItem = Registries.ITEM.get(targetId);
                 context.assertTrue(selector.nextStatueItem(stack) == actualItem,
                         "Next target must keep its material and the approved order: " + id + " / " + placed);
@@ -67,14 +66,14 @@ public final class OlympianGodItemGameTests {
                 context.assertTrue(OlympianGodItem.nextIndex(stack) == (placed + 1) % 12 && stack.getCount() == 1,
                         "Creative must advance exactly once without consuming the selector: " + id + " / " + placed);
                 if (placed == 6) {
-                    stack = ItemStack.fromNbt(stack.writeNbt(new NbtCompound()));
+                    stack = ItemStack.fromNbt(context.getWorld().getRegistryManager(), stack.encode(context.getWorld().getRegistryManager())).orElseThrow();
                     player.setStackInHand(Hand.MAIN_HAND, stack);
                     context.assertTrue(OlympianGodItem.nextIndex(stack) == 7,
                             "Saving/reloading a partially placed set must preserve its cursor: " + id);
                 }
                 placements++;
             }
-            context.assertTrue(selector.nextStatueItem(stack) == Registries.ITEM.get(new Identifier("daedalon", prefix + "_zeus_statue")),
+            context.assertTrue(selector.nextStatueItem(stack) == Registries.ITEM.get(Identifier.of("daedalon", prefix + "_zeus_statue")),
                     "Both complete sets must wrap back to Zeus: " + id);
         }
         clearTarget(context, anchor);
@@ -111,7 +110,7 @@ public final class OlympianGodItemGameTests {
         context.assertTrue(use(second, Hand.MAIN_HAND, anchor).isAccepted()
                         && Registries.BLOCK.getId(context.getWorld().getBlockState(anchor).getBlock()).getPath().equals("glacium_zeus_statue"),
                 "The second player must still start with Zeus");
-        ItemStack restored = ItemStack.fromNbt(firstStack.writeNbt(new NbtCompound()));
+        ItemStack restored = ItemStack.fromNbt(context.getWorld().getRegistryManager(), firstStack.encode(context.getWorld().getRegistryManager())).orElseThrow();
         first.setStackInHand(Hand.MAIN_HAND, restored);
         clearTarget(context, anchor);
         context.assertTrue(use(first, Hand.MAIN_HAND, anchor).isAccepted()
@@ -139,18 +138,17 @@ public final class OlympianGodItemGameTests {
         player.changeGameMode(GameMode.SURVIVAL);
         OlympianGodItem item = selector("bronze");
         ItemStack stack = new ItemStack(item, 3);
-        stack.getOrCreateNbt().putString("SelectorMarker", "preserve-me");
-        var properties = stack.getOrCreateSubNbt(BlockItem.BLOCK_STATE_TAG_KEY);
-        properties.putString("size", "large");
-        properties.putString("offset", "true");
-        properties.putString("orientation", "diagonal");
-        properties.putString("facing", "east");
+        TestComponents.put(stack, "SelectorMarker", "preserve-me");
+        TestComponents.state(stack, "size", "large");
+        TestComponents.state(stack, "offset", "true");
+        TestComponents.state(stack, "orientation", "diagonal");
+        TestComponents.state(stack, "facing", "east");
         player.setStackInHand(Hand.MAIN_HAND, stack);
         clearTarget(context, anchor);
         world.setBlockState(anchor, Blocks.STONE.getDefaultState(), Block.NOTIFY_ALL);
-        NbtCompound beforeFailure = stack.writeNbt(new NbtCompound());
+        var beforeFailure = stack.encode(context.getWorld().getRegistryManager());
         context.assertTrue(!use(player, Hand.MAIN_HAND, anchor).isAccepted(), "Occupied placement must fail normally");
-        context.assertTrue(beforeFailure.equals(stack.writeNbt(new NbtCompound())) && stack.getCount() == 3,
+        context.assertTrue(beforeFailure.equals(stack.encode(context.getWorld().getRegistryManager())) && stack.getCount() == 3,
                 "Failed placement must leave the complete held stack and cursor untouched");
         clearTarget(context, anchor);
         context.assertTrue(use(player, Hand.MAIN_HAND, anchor).isAccepted(), "Cleared placement must accept Zeus");
@@ -158,12 +156,12 @@ public final class OlympianGodItemGameTests {
         context.assertTrue(Registries.BLOCK.getId(state.getBlock()).getPath().equals("bronze_zeus_statue")
                         && state.get(StatueBlock.SIZE) == StatueBlock.StatueSize.LARGE && state.get(StatueBlock.OFFSET)
                         && state.get(StatueBlock.ORIENTATION) == DecorOrientation.DIAGONAL && state.get(StatueBlock.FACING) == Direction.EAST,
-                "Normal BlockStateTag size, offset and eight-way pose must reach the actual statue");
+                "Normal block state component size, offset and eight-way pose must reach the actual statue");
         context.assertTrue(stack.getCount() == 2 && OlympianGodItem.nextIndex(stack) == 1,
                 "Survival must consume exactly one selector unit and advance once");
-        context.assertTrue(player.getMainHandStack() == stack && stack.getNbt().getString("SelectorMarker").equals("preserve-me"),
+        context.assertTrue(player.getMainHandStack() == stack && TestComponents.data(stack).getString("SelectorMarker").equals("preserve-me"),
                 "Delegation must not replace the held item or erase unrelated selector data");
-        stack.getOrCreateNbt().putInt(OlympianGodItem.NEXT_OLYMPIAN_NBT, Integer.MAX_VALUE);
+        TestComponents.put(stack, OlympianGodItem.NEXT_OLYMPIAN_NBT, Integer.MAX_VALUE);
         clearTarget(context, anchor);
         context.assertTrue(use(player, Hand.MAIN_HAND, anchor).isAccepted()
                         && Registries.BLOCK.getId(world.getBlockState(anchor).getBlock()).getPath().equals("bronze_zeus_statue")
@@ -178,7 +176,7 @@ public final class OlympianGodItemGameTests {
     }
 
     private static OlympianGodItem selector(String prefix) {
-        return (OlympianGodItem) Registries.ITEM.get(new Identifier("daedalon", prefix + "_" + OlympianGodItem.ID_SUFFIX));
+        return (OlympianGodItem) Registries.ITEM.get(Identifier.of("daedalon", prefix + "_" + OlympianGodItem.ID_SUFFIX));
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, tickLimit = 200)
@@ -188,17 +186,17 @@ public final class OlympianGodItemGameTests {
         var player = context.createMockCreativeServerPlayerInWorld();
         // A tool in another finish must preserve the clicked statue's finish.
         ItemStack tool = new ItemStack(selector("bronze"), 3);
-        tool.getOrCreateNbt().putInt(OlympianGodItem.NEXT_OLYMPIAN_NBT, 7);
-        tool.getOrCreateNbt().putString("Marker", "unchanged");
+        TestComponents.put(tool, OlympianGodItem.NEXT_OLYMPIAN_NBT, 7);
+        TestComponents.put(tool, "Marker", "unchanged");
         player.setStackInHand(Hand.OFF_HAND, tool);
-        NbtCompound heldBefore = tool.writeNbt(new NbtCompound());
+        var heldBefore = tool.encode(context.getWorld().getRegistryManager());
         int swaps = 0;
         int finishes = 0;
         Direction[] facings = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
         for (Item item : ModItems.olympianGodItems()) {
             String path = Registries.ITEM.getId(item).getPath();
             String prefix = path.substring(0, path.length() - ("_" + OlympianGodItem.ID_SUFFIX).length());
-            var first = Registries.BLOCK.get(new Identifier("daedalon", prefix + "_zeus_statue"));
+            var first = Registries.BLOCK.get(Identifier.of("daedalon", prefix + "_zeus_statue"));
             for (int pose = 0; pose < 8; pose++) {
                 var size = StatueBlock.StatueSize.values()[(finishes + pose) % 3];
                 Direction facing = facings[pose / 2];
@@ -219,7 +217,7 @@ public final class OlympianGodItemGameTests {
                                         && after.get(StatueBlock.OFFSET) == offset && after.get(StatueBlock.ORIENTATION) == orientation,
                                 "Swapping must retain finish, size, offset and eight-way facing: " + expected);
                         DiagonalDecorGameTests.assertRenderedFront(context, after);
-                        context.assertTrue(heldBefore.equals(tool.writeNbt(new NbtCompound())),
+                        context.assertTrue(heldBefore.equals(tool.encode(context.getWorld().getRegistryManager())),
                                 "Editing must not consume or advance the independent placement selector");
                         swaps++;
                     }
@@ -241,7 +239,7 @@ public final class OlympianGodItemGameTests {
         var player = context.createMockCreativeServerPlayerInWorld();
         ItemStack tool = selector("glacium").getDefaultStack();
         player.setStackInHand(Hand.MAIN_HAND, tool);
-        var zeus = Registries.BLOCK.get(new Identifier("daedalon", "silver_zeus_statue")).getDefaultState()
+        var zeus = Registries.BLOCK.get(Identifier.of("daedalon", "silver_zeus_statue")).getDefaultState()
                 .with(StatueBlock.SIZE, StatueBlock.StatueSize.LARGE);
         world.setBlockState(anchor, zeus, Block.NOTIFY_ALL);
         player.changeGameMode(GameMode.ADVENTURE);
@@ -259,7 +257,7 @@ public final class OlympianGodItemGameTests {
         player.setSneaking(false);
         context.assertTrue(useSide(player, Hand.MAIN_HAND, anchor).isAccepted() && world.getBlockState(anchor) == zeus,
                 "Forward editing must wrap Dionysus back to Zeus");
-        context.assertTrue(tool.getCount() == 1 && OlympianGodItem.nextIndex(tool) == 0 && tool.getNbt() == null,
+        context.assertTrue(tool.getCount() == 1 && OlympianGodItem.nextIndex(tool) == 0 && tool.getComponentChanges().isEmpty(),
                 "Survival editing must leave count and the fresh placement cursor unchanged");
         player.changeGameMode(GameMode.CREATIVE);
         // The fitted statue can end below the nominal three-block cell boundary.

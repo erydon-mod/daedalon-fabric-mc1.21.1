@@ -70,7 +70,7 @@ final class FinialTexturePipelineTest {
         Constructor<?> constructor = type.getDeclaredConstructor(List.class, List.class, WorldTexturePhase.Layout.class, int.class, boolean.class, List.class);
         constructor.setAccessible(true);
         return (RenderContext.QuadTransform) constructor.newInstance(sprites, worldPhase,
-                WorldTexturePhase.detailedSurface(), phase, false, java.util.Collections.nCopies(sprites.size(), new net.minecraft.util.Identifier("daedalon", "block/test_stone")));
+                WorldTexturePhase.detailedSurface(), phase, false, java.util.Collections.nCopies(sprites.size(), net.minecraft.util.Identifier.of("daedalon", "block/test_stone")));
     }
 
     private static float[][] cloneRows(float[][] values) {

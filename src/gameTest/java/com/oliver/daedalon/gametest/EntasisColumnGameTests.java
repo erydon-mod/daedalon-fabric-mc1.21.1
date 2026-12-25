@@ -33,7 +33,7 @@ public final class EntasisColumnGameTests {
         var expected = new HashSet<Identifier>();
         for (DecorMaterial material : DecorMaterial.values()) {
             for (String finish : List.of("", "_aged")) {
-                var id = new Identifier("daedalon", material.id() + finish + "_entasis_column");
+                var id = Identifier.of("daedalon", material.id() + finish + "_entasis_column");
                 Block block = Registries.BLOCK.get(id);
                 context.assertTrue(block instanceof EntasisColumnBlock, "Missing entasis column " + id);
                 context.assertTrue(Registries.ITEM.get(id) instanceof BlockItem item && item.getBlock() == block,
@@ -69,9 +69,9 @@ public final class EntasisColumnGameTests {
         BlockState base = world.getBlockState(bottom);
         BlockState middle = world.getBlockState(bottom.up());
         BlockState top = world.getBlockState(bottom.up(2));
-        double baseWidth = base.getOutlineShape(world, bottom).getBoundingBox().getXLength();
-        double middleWidth = middle.getOutlineShape(world, bottom.up()).getBoundingBox().getXLength();
-        double topWidth = top.getOutlineShape(world, bottom.up(2)).getBoundingBox().getXLength();
+        double baseWidth = base.getOutlineShape(world, bottom).getBoundingBox().getLengthX();
+        double middleWidth = middle.getOutlineShape(world, bottom.up()).getBoundingBox().getLengthX();
+        double topWidth = top.getOutlineShape(world, bottom.up(2)).getBoundingBox().getLengthX();
         context.assertTrue(baseWidth > middleWidth && middleWidth > topWidth && baseWidth < 1,
                 "The selection outline should follow the visible taper");
 
@@ -132,15 +132,20 @@ public final class EntasisColumnGameTests {
     }
 
     private static EntasisColumnBlock column(String blockId) {
-        return (EntasisColumnBlock) Registries.BLOCK.get(new Identifier(blockId));
+        return (EntasisColumnBlock) Registries.BLOCK.get(Identifier.of(blockId));
     }
 
     private static void setBlock(TestContext context, BlockPos pos, String block) {
         var world = context.getWorld();
         var server = world.getServer();
-        int result = server.getCommandManager().executeWithPrefix(server.getCommandSource().withWorld(world).withSilent(),
-                "setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " " + block);
-        context.assertTrue(result == 1, "Expected the setblock command to succeed at " + pos);
+        try {
+            int result = server.getCommandManager().getDispatcher().execute(
+                    "setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " " + block,
+                    server.getCommandSource().withWorld(world).withSilent());
+            context.assertTrue(result == 1, "Expected the setblock command to succeed at " + pos);
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException ex) {
+            throw new AssertionError("Could not set block at " + pos, ex);
+        }
     }
 
     private static void assertStack(TestContext context, BlockPos bottom, int height, String blockId) {

@@ -35,7 +35,7 @@ class GlauxAssetsTest(unittest.TestCase):
             self.assertFalse(definition['force_uv_projection']);self.assertFalse(definition['repair_degenerate_uvs'])
     def test_one_item_eight_facing_half_states_and_one_drop(self):
         variants=json.loads((generator.ASSETS/'blockstates/glaux.json').read_text())['variants'];self.assertEqual(8,len(variants))
-        loot=json.loads((ROOT/'src/main/resources/data/daedalon/loot_tables/blocks/glaux.json').read_text())
+        loot=json.loads((ROOT/'src/main/resources/data/daedalon/loot_table/blocks/glaux.json').read_text())
         entry=loot['pools'][0]['entries'][0];self.assertEqual('daedalon:glaux',entry['name']);self.assertEqual({'half':'lower'},entry['conditions'][0]['properties'])
     def test_rig_parts_and_neutral_beak_are_finite(self):
         rig=json.loads((generator.ASSETS/'glaux/rig.json').read_text());self.assertEqual(29,len(rig['hinges']))

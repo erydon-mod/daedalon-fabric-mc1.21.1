@@ -21,5 +21,5 @@ Use exactly three numeric parts (`n.n.x`) for all mod versions, including tests.
 For requested builds on the owner’s PC, use the local Collection guide for paths and checks. Routine validation and CI leave the live profile alone.
 
 1. Check the remapped JAR’s ID, version, Minecraft target and dependencies. Archive every verified new JAR in `Erydon Files/JARs/Deadalon`. Preserve the outgoing JAR there before replacement. Verify each copy by SHA-256 and never overwrite a different build.
-2. Install compatible test builds in CurseForge `1.20.1 v3/mods` by default with Minecraft closed, unless the owner requests a build only or another destination. Preserve other mods, worlds, settings and packs.
+2. Install compatible test builds in CurseForge `1.21.1 profile mods folder` by default with Minecraft closed, unless the owner requests a build only or another destination. Preserve other mods, worlds, settings and packs.
 3. For installs, confirm exactly one active copy. Verify the archive and any installed copy against the build’s SHA-256. Then remove this task’s staging files and duplicate JARs in `build/libs`. Keep dependencies and unrelated outputs.

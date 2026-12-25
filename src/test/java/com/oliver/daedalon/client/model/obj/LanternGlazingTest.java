@@ -22,7 +22,7 @@ class LanternGlazingTest {
         var resources = MeshTestResources.packaged();
         int rims = 0, broad = 0;
         for (String style : List.of("georgian", "gothic", "byzantine")) {
-            var definition = ObjMeshDefinition.load(resources, new Identifier("daedalon", "models/mesh/lantern_" + style + ".json"));
+            var definition = ObjMeshDefinition.load(resources, Identifier.of("daedalon", "models/mesh/lantern_" + style + ".json"));
             var mesh = ObjMeshParser.parse(resources, definition);
             var positions = MeshTestResources.transformed(definition, mesh);
             var mapper = new MeshTestResources.FaceMapper(definition, mesh, positions, WorldTexturePhase.blockSurface());
@@ -61,10 +61,10 @@ class LanternGlazingTest {
 
     @Test
     void onlyTheDedicatedPaneSpriteReceivesGlassClassification() {
-        assertTrue(LanternGlazing.isGlazingTexture(new Identifier("daedalon", "block/lantern_glazing")));
+        assertTrue(LanternGlazing.isGlazingTexture(Identifier.of("daedalon", "block/lantern_glazing")));
         assertFalse(LanternGlazing.isGlazingTexture(LanternGlazing.LEAD_TEXTURE));
-        assertFalse(LanternGlazing.isGlazingTexture(new Identifier("daedalon", "block/bronze")));
-        assertFalse(LanternGlazing.isGlazingTexture(new Identifier("daedalon", "block/latmion_block")));
+        assertFalse(LanternGlazing.isGlazingTexture(Identifier.of("daedalon", "block/bronze")));
+        assertFalse(LanternGlazing.isGlazingTexture(Identifier.of("daedalon", "block/latmion_block")));
         assertFalse(LanternGlazing.isGlazingTexture(null));
     }
 

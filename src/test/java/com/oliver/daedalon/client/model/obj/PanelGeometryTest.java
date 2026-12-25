@@ -37,7 +37,7 @@ final class PanelGeometryTest {
         int checkedModels = 0;
         for (Model model : models()) {
             var definition = ObjMeshDefinition.load(resources,
-                    new Identifier("daedalon", "models/mesh/" + model.meshName + ".json"));
+                    Identifier.of("daedalon", "models/mesh/" + model.meshName + ".json"));
             assertTrue(definition.forceUvProjection());
             assertTrue(definition.faceOrientedUvs());
             assertFalse(definition.smoothNormals(), "Preserve the measured prepared corner normals");
