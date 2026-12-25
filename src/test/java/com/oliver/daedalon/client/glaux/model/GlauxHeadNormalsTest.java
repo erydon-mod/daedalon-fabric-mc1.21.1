@@ -52,11 +52,13 @@ final class GlauxHeadNormalsTest {
                 new Class<?>[]{VertexConsumer.class}, (proxy, method, args) -> {
                     switch (method.getName()) {
                         case "vertex", "texture", "normal" -> {
+                            if (method.getName().equals("vertex")) Arrays.fill(corner, Float.NaN);
                             int offset = method.getName().equals("vertex") ? 0 : method.getName().equals("normal") ? 3 : 6;
                             for (Object arg : args) corner[offset++] = ((Number)arg).floatValue();
+                            // In 1.21.1 vertex() begins a new corner. The normal is the last emitted attribute.
+                            if (method.getName().equals("normal")) for (float f : corner) vertices.add(f);
                         }
                         case "light" -> assertEquals(0xf000f0, args[0]);
-                        case "next" -> { for (float f : corner) vertices.add(f); }
                         case "overlay", "color" -> { }
                         default -> fail(method.getName());
                     }
