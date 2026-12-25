@@ -9,7 +9,9 @@ final class FountainStreakGeometry {
     static void emit(VertexConsumer out, Quaternionf q, float x, float y, float z, float width,
                      float vx, float vy, float vz, float u0, float u1, float v0, float v1,
                      float r, float g, float b, float a, int light) {
-        float rx = 1 - 2 * (q.y*q.y + q.z*q.z), ry = 2*(q.x*q.y + q.w*q.z), rz = 2*(q.x*q.z - q.w*q.y);
+        // The 1.21 camera looks down local -Z. As in BillboardParticle, reverse local X
+        // so the quad faces the camera and keeps the original streak UV orientation.
+        float rx = 2 * (q.y*q.y + q.z*q.z) - 1, ry = -2*(q.x*q.y + q.w*q.z), rz = -2*(q.x*q.z - q.w*q.y);
         float ux = 2*(q.x*q.y - q.w*q.z), uy = 1 - 2*(q.x*q.x + q.z*q.z), uz = 2*(q.y*q.z + q.w*q.x);
         float rightMotion = vx*rx + vy*ry + vz*rz, upMotion = vx*ux + vy*uy + vz*uz;
         float speed = (float)Math.sqrt(rightMotion*rightMotion + upMotion*upMotion);

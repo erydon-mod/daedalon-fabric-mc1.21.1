@@ -1,6 +1,8 @@
 package com.oliver.daedalon.client.fountain;
 
 import net.minecraft.client.render.VertexConsumer;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -9,6 +11,28 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class FountainRippleGeometryTest {
+    @Test
+    void airborneDropsFaceTheCameraAtEveryViewingAngle() {
+        for (float yaw : new float[]{0, .7F, 1.57F, 3.14F, -1.57F}) {
+            for (float pitch : new float[]{-1.57F, -.6F, 0, .4F, 1.57F}) {
+                // Camera.setRotation in 1.21.1. Positive local Z points back at the viewer.
+                var camera = new Quaternionf().rotationYXZ((float)Math.PI - yaw, -pitch, 0);
+                var toViewer = camera.transform(new Vector3f(0, 0, 1));
+                for (float speed : new float[]{-.25F, 0, .25F}) {
+                    Capture capture = new Capture();
+                    FountainStreakGeometry.emit(capture, camera, 0, 0, 0, .04F, 0, speed, 0,
+                            0, 1, 0, 1, 1, 1, 1, .9F, 0);
+                    var a = capture.vertices.get(0);
+                    var b = capture.vertices.get(1);
+                    var c = capture.vertices.get(2);
+                    var ab = new Vector3f((float)(b.x-a.x), (float)(b.y-a.y), (float)(b.z-a.z));
+                    var ac = new Vector3f((float)(c.x-a.x), (float)(c.y-a.y), (float)(c.z-a.z));
+                    assertTrue(ab.cross(ac).dot(toViewer) > 0, "Back-facing water drops are culled");
+                }
+            }
+        }
+    }
+
     @Test
     void movingDropsStretchWithSpeedWithoutAddingQuadsOrChangingCamera() {
         for (float pitch : new float[]{0, .7F, 1.57F}) {
