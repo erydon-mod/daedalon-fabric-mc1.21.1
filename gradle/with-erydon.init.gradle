@@ -7,7 +7,7 @@ allprojects {
     if (project != rootProject) return
 
     plugins.withId('fabric-loom') {
-        def defaultJar = rootProject.file('../erydon-public/build/libs/erydon-fabric-mc1.20.1-compat2-2.0.0.jar')
+        def defaultJar = rootProject.file('../erydon-fabric-mc1.21.1/build/libs/erydon-fabric-mc1.21.1-compat2-2.1.5.jar')
         def erydonJar = providers.gradleProperty('erydonJar').map { rootProject.file(it) }.getOrElse(defaultJar)
         if (!erydonJar.isFile()) {
             throw new GradleException("ERYDON test JAR not found: ${erydonJar}. Set -PerydonJar=<path> to an existing compatible JAR.")
@@ -31,7 +31,7 @@ allprojects {
         // The existing ERYDON 2.0.0 test artifact declares this newer runtime floor.
         // Daedalon's published dependency metadata and compilation API stay unchanged.
         dependencies.add('modRuntimeOnly', rootProject.files(erydonJar))
-        dependencies.add('modRuntimeOnly', 'net.fabricmc.fabric-api:fabric-api:0.92.11+1.20.1')
+        dependencies.add('modRuntimeOnly', 'net.fabricmc.fabric-api:fabric-api:0.116.12+1.21.1')
 
         extensions.getByName('loom').runs.create('clientWithErydon') {
             client()

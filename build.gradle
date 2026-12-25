@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.6.12'
+    id 'fabric-loom' version '1.8.9'
 }
 
 group = maven_group
@@ -23,7 +23,7 @@ def textureDedupePython = providers.gradleProperty('textureDedupePython')
 def textureDedupeTool = file('tools/texture_dedupe.py')
 def textureDedupeTest = file('tools/test_texture_dedupe.py')
 def textureDedupeInventoryConfig = file('config/texture-dedupe-native.json')
-def textureDedupeSourceId = 'daedalon-native-mc1.20.1'
+def textureDedupeSourceId = 'daedalon-native-mc1.21.1'
 def textureDedupeReportDirectory =
         layout.buildDirectory.dir('reports/texture-dedupe')
 def textureDedupeInventoryJson =
@@ -51,41 +51,34 @@ repositories {
     mavenCentral()
 }
 
-// Keep Minecraft 1.20.1's LWJGL version when optional Sodium/Iris are present.
-configurations.configureEach {
-    resolutionStrategy.eachDependency { dependency ->
-        if (dependency.requested.group == 'org.lwjgl') {
-            dependency.useVersion '3.3.1'
-        }
-    }
-}
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // Fabric's GameTest entry point is supplied separately from Fabric API on 1.21.
+    modLocalRuntime fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
+    modCompileOnly fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
     // Optional settings entry point; Mod Menu is never bundled or required.
-    modCompileOnly "com.terraformersmc:modmenu:7.2.2"
-    modRuntimeOnly "com.terraformersmc:modmenu:7.2.2"
+    modCompileOnly "com.terraformersmc:modmenu:11.0.3"
+    modRuntimeOnly "com.terraformersmc:modmenu:11.0.3"
 
     // Optional rendering integrations used by the migrated OBJ renderer.
-    modCompileOnly "maven.modrinth:sodium:mc1.20.1-0.5.13-fabric"
-    modCompileOnly "maven.modrinth:indium:1.0.36+mc1.20.1"
-    modCompileOnly "maven.modrinth:iris:1.7.6+1.20.1"
-    modRuntimeOnly "maven.modrinth:sodium:mc1.20.1-0.5.13-fabric"
-    modRuntimeOnly "maven.modrinth:indium:1.0.36+mc1.20.1"
-    modRuntimeOnly "maven.modrinth:iris:1.7.6+1.20.1"
+    modCompileOnly "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
+    modCompileOnly "maven.modrinth:iris:1.8.8+1.21.1-fabric"
+    modRuntimeOnly "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
+    modRuntimeOnly "maven.modrinth:iris:1.8.8+1.21.1-fabric"
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
 
 
     // Optional item browsers: compile their search aliases without bundling them.
-    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:12.1.785"
-    modCompileOnly("mezz.jei:jei-1.20.1-fabric:15.16.2.73") {
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-fabric:16.0.799"
+    modCompileOnly("mezz.jei:jei-1.21.1-fabric:19.21.0.247") {
         transitive = false
     }
-    modCompileOnly "dev.emi:emi-fabric:1.1.22+1.20.1:api"
+    modCompileOnly "dev.emi:emi-fabric:1.1.22+1.21.1:api"
 
     // Iris runtime parser dependencies.
     runtimeOnly "org.anarres:jcpp:1.4.14"
@@ -139,7 +132,7 @@ loom {
     }
 }
 
-// Fabric API for 1.20.1 has no runtime test-name filter. Select the requested
+// Fabric API for 1.21.1 has no runtime test-name filter. Select the requested
 // test holder in the development-only metadata.
 tasks.named('processGameTestResources', ProcessResources) {
     def testHolder = friezeOnly ? 'FriezeSupportGameTests' : (glauxOnly ? 'GlauxGameTests' : '')
@@ -204,12 +197,12 @@ if (providers.gradleProperty('daedalonObjLightingChecks').map { it.toBoolean() }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 17
+    options.release = 21
     options.encoding = 'UTF-8'
 }
 
@@ -222,7 +215,7 @@ def registerClientProbe = { taskName, summary, directory, probeId, entrypoint ->
         def probeMod = probeRoot.map { it.dir('probe-mod') }
         classpath = sourceSets.test.runtimeClasspath + files(probeMod)
         mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
-        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
         maxHeapSize = '1G'
         systemProperty 'fabric.development', 'true'
         systemProperty 'fabric.remapClasspathFile', file('.gradle/loom-cache/remapClasspath.txt').absolutePath
@@ -470,4 +463,10 @@ apply from: 'gradle/branding-validation.gradle'
 
 if (providers.gradleProperty('daedalonBenchmark').map { it.toBoolean() }.getOrElse(false)) {
     apply from: 'gradle/daedalon-benchmark.gradle'
+}
+
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
 }

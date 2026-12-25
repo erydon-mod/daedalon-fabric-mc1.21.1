@@ -45,14 +45,13 @@
     }
   ],
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "fabric-api": ">=0.89.0",
-    "minecraft": "1.20.1",
-    "java": ">=17"
+    "fabricloader": ">=0.19.3",
+    "fabric-api": ">=0.116.12+1.21.1",
+    "minecraft": "1.21.1",
+    "java": ">=21"
   },
   "recommends": {
     "sodium": "*",
-    "indium": "*",
     "iris": "*"
   },
   "suggests": {
@@ -60,7 +59,7 @@
   },
   "custom": {
     "erydon:texture_alias_resolver": 1,
-    "erydon:rei_tag_loading": ["12.1.740", "12.1.785"],
+    "erydon:rei_tag_loading": ["16.0.799"],
     "erydon:family_compatibility_generation": 2,
     "modmenu": {
       "links": {
