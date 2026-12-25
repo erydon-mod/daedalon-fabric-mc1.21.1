@@ -10,6 +10,12 @@ Daedalon uses native 16x textures. The unified ERYDON Collection 32x and
 Daedalon does not require or bundle Continuity: its detailed OBJ models already
 use a built-in world-aligned repeat-phase renderer.
 
+**Changed in 1.1.8**
+
+Raised fountain bases now combine all 128 sampled strips before simplifying
+their shapes. This reduces startup work and keeps the original collision
+and outline boxes for all nine styles and sizes.
+
 **Changed in 1.1.7**
 
 Restored the menu lettering size and baseline used in 1.20.1. The new
