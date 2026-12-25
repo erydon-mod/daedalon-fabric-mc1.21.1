@@ -37,7 +37,6 @@ public final class AxiomDecorBillboards {
     private final Map<Long, Entry> entries = new ConcurrentHashMap<>();
     private final AxiomLanternChains chains = new AxiomLanternChains();
     private final AxiomLanternSupports supports = new AxiomLanternSupports();
-    private VertexConsumerProvider.Immediate buffers;
 
     public void forEachDoubleCapital(Consumer<BlockPos> action) {
         entries.forEach((packed, entry) -> {
@@ -121,7 +120,6 @@ public final class AxiomDecorBillboards {
                         float opacity, Framebuffer target) {
         if (entries.isEmpty() || opacity <= .01F) return;
         var context = (AxiomWorldRenderContextAccessor) rawContext;
-        if (buffers == null) buffers = VertexConsumerProvider.immediate(new BufferAllocator(4096));
         Matrix4f projection = new Matrix4f(RenderSystem.getProjectionMatrix());
         var sorting = RenderSystem.getVertexSorting();
         var modelView = RenderSystem.getModelViewStack();
@@ -129,7 +127,9 @@ public final class AxiomDecorBillboards {
         modelView.pushMatrix();
         modelView.identity();
         RenderSystem.applyModelViewMatrix();
-        try {
+        // Axiom may discard a region without clearing it. Release native memory after the batch.
+        try (var allocator = new BufferAllocator(4096)) {
+            var buffers = VertexConsumerProvider.immediate(allocator);
             RenderSystem.setProjectionMatrix(new Matrix4f(context.daedalon$projection()), sorting);
             if (target != null) target.beginWrite(false);
             MatrixStack matrices = new MatrixStack();
