@@ -1,5 +1,6 @@
 package com.oliver.daedalon.block;
 
+import net.minecraft.util.function.BooleanBiFunction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 
@@ -66,7 +67,12 @@ public final class FountainRaisedBaseGeometry {
             }
             if (open) boxes.add(box(left, right, lower, upper, scale));
         }
-        return VoxelShapes.union(VoxelShapes.empty(), boxes.toArray(VoxelShape[]::new)).simplify();
+        // Preserve strip order and simplify only once, after combining the entire profile.
+        VoxelShape shape = VoxelShapes.empty();
+        for (VoxelShape box : boxes) {
+            shape = VoxelShapes.combine(shape, box, BooleanBiFunction.OR);
+        }
+        return shape.simplify();
     }
 
     private static VoxelShape box(double left, double right, double lower, double upper, double scale) {
