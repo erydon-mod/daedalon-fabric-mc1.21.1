@@ -368,7 +368,8 @@ public final class FountainGameTests {
         context.complete();
     }
 
-    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, tickLimit = 100)
+    // The player's eye is at x=10. An eight-wide test puts a barrier between the eye and the rim.
+    @GameTest(templateName = "daedalon_gametest:wide", tickLimit = 100)
     public void rimHitPassesVanillaReachWithoutMovingHitToAnchor(TestContext context) {
         ServerWorld world = context.getWorld();
         BlockPos anchor = context.getAbsolutePos(new BlockPos(3, 2, 3));
@@ -389,8 +390,11 @@ public final class FountainGameTests {
             BlockHitResult hit = world.raycast(new RaycastContext(eye,
                     new Vec3d(anchor.getX() + 0.5, eye.y, anchor.getZ() + 0.5),
                     RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, player));
-            context.assertTrue(hit.getType() == HitResult.Type.BLOCK && !hit.getBlockPos().equals(anchor),
-                    "Raycast must hit a real rim cell, not the distant anchor: " + style);
+            BlockState rim = world.getBlockState(hit.getBlockPos());
+            context.assertTrue(hit.getType() == HitResult.Type.BLOCK && !hit.getBlockPos().equals(anchor)
+                            && rim.getBlock() instanceof FountainBasinPartBlock
+                            && anchor.equals(FountainBasinPartBlock.resolveAnchorPos(world, hit.getBlockPos(), rim)),
+                    "Raycast must hit the actual rim for " + style + ", hit " + rim + " at " + hit.getBlockPos());
             context.assertTrue(eye.squaredDistanceTo(Vec3d.ofCenter(anchor)) > 6.0 * 6.0,
                     "This regression must exercise an anchor beyond server interaction reach");
             context.assertTrue(eye.squaredDistanceTo(hit.getPos()) < 5.0 * 5.0,
