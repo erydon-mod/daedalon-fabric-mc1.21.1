@@ -10,6 +10,11 @@ Daedalon uses native 16x textures. The unified ERYDON Collection 32x and
 Daedalon does not require or bundle Continuity: its detailed OBJ models already
 use a built-in world-aligned repeat-phase renderer.
 
+**Changed in 1.1.7**
+
+Restored the menu lettering size and baseline used in 1.20.1. The new
+TrueType renderer measures the same Cinzel font in different units.
+
 **Changed in 1.1.6**
 
 This branch targets Minecraft 1.21.1. When upgrading from Minecraft 1.20.1,
