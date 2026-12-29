@@ -31,7 +31,7 @@ public final class CollectionResourcePackCompatibility {
     private static final Logger LOGGER =
             LoggerFactory.getLogger("ERYDON/ResourcePackCompatibility");
     private static final String OWNER_MOD_ID = "daedalon";
-    private static final int CURRENT_FAMILY_ASSET_GENERATION = 2;
+    public static final int CURRENT_FAMILY_ASSET_GENERATION = 2;
     private static final Pattern FULL_SEMANTIC_VERSION =
             Pattern.compile("(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)");
     private static final Pattern OFFICIAL_COLLECTION_NAME = Pattern.compile(

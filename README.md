@@ -5,6 +5,8 @@
 ERYDON Daedalon is ERYDON's standalone collection of detailed OBJ decor for
 Minecraft 1.21.1.
 
+Install compat3 builds of any other ERYDON family mods and Collection packs alongside this version.
+
 Daedalon uses native 16x textures. The unified ERYDON Collection 32x and
 64x resource packs support Daedalon, ERYDON, and ERYDON Themelios together.
 Daedalon does not require or bundle Continuity: its detailed OBJ models already
@@ -122,7 +124,7 @@ a JAR; the test mod is separate from production sources.
 
 To test with Daedalon and ERYDON together, run `.\run-with-erydon.bat` from
 this project, or double-click the launcher. This separate client uses current
-Daedalon source and the existing ERYDON 2.0.0 compat2 JAR; its worlds and settings
+Daedalon source and the ERYDON 2.1.8 compat3 JAR. Its worlds and settings
 live in `run-with-erydon/`. Add `-PerydonJar=<path>` to select another compatible
 ERYDON JAR. This launch does not produce a release JAR.
 

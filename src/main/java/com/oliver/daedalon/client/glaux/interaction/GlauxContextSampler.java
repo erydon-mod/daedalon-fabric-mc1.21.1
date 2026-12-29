@@ -3,6 +3,7 @@ package com.oliver.daedalon.client.glaux.interaction;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.oliver.daedalon.client.glaux.dialogue.GlauxDialogueService;
+import com.oliver.daedalon.client.texturealias.CollectionResourcePackCompatibility;
 import com.oliver.daedalon.compat.FamilyReleaseCompatibility;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
@@ -60,7 +61,7 @@ final class GlauxContextSampler {
         List<GlauxDialogueService.Pack> observed = new ArrayList<>();
         Set<String> enabled = Set.copyOf(client.getResourcePackManager().getEnabledIds());
         boolean complete = true;
-        int expected = FamilyReleaseCompatibility.currentGeneration("daedalon");
+        int expectedFamily = FamilyReleaseCompatibility.currentGeneration("daedalon");
         for (ResourcePackProfile profile : client.getResourcePackManager().getProfiles()) {
             try (ResourcePack pack = profile.createResourcePack()) {
                 // openRoot lets us read a marker even when the compatibility wrapper
@@ -80,8 +81,9 @@ final class GlauxContextSampler {
                     int resolution = marker.get("resolution").getAsInt();
                     if (resolution != 32 && resolution != 64) { complete = false; continue; }
                     Boolean compatible = marker.has("family_asset_generation") && marker.has("family_compatibility_generation")
-                            ? marker.get("family_asset_generation").getAsInt() == expected
-                            && marker.get("family_compatibility_generation").getAsInt() == expected : null;
+                            ? marker.get("family_asset_generation").getAsInt()
+                                    == CollectionResourcePackCompatibility.CURRENT_FAMILY_ASSET_GENERATION
+                            && marker.get("family_compatibility_generation").getAsInt() == expectedFamily : null;
                     observed.add(new GlauxDialogueService.Pack(resolution, true, enabled.contains(profile.getId()), compatible));
                 }
             } catch (Exception ignored) { complete = false; }

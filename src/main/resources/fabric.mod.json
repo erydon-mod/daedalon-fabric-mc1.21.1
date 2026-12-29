@@ -61,7 +61,7 @@
   "custom": {
     "erydon:texture_alias_resolver": 1,
     "erydon:rei_tag_loading": ["16.0.799"],
-    "erydon:family_compatibility_generation": 2,
+    "erydon:family_compatibility_generation": 3,
     "modmenu": {
       "links": {
         "modmenu.discord": "https://discord.gg/MaqUvVgTFm"
