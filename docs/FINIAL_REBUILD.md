@@ -35,6 +35,13 @@ Oliver's original Meshy Blender files remain unchanged and hash-checked.
 
 ## Authoring and activation
 
+**Balanos is frozen.** Its existing OBJ retains the original treatment described
+below. The rebuild command refuses this style before launching Blender or
+creating output. The retained cup includes a second acorn surface above
+Z 0.52. Before enabling a rebuild, fit the cup to the acorn with a single
+shared surface and verify the eight leaves, normals, UVs, supports and every
+placed size. Do not recreate the radial adjustment.
+
 Prepare one model as a separate pilot and inspect its front and angled previews
 before activating the next model:
 

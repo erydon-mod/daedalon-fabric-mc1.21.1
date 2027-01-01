@@ -2,6 +2,7 @@ package com.oliver.daedalon.client.compat.packed.mixin;
 
 import com.oliver.daedalon.client.compat.packed.SectionTriangles;
 import com.oliver.daedalon.client.compat.packed.TriangleDraws;
+import com.oliver.daedalon.client.compat.packed.TriangleRuns;
 import com.oliver.daedalon.client.compat.packed.TriangleStorage;
 
 import net.caffeinemc.mods.sodium.client.gl.arena.GlBufferSegment;
@@ -16,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = SectionRenderDataStorage.class, remap = false)
 abstract class SectionStorageMixin implements TriangleStorage {
-    @Unique private int[][] daedalon$sections;
+    @Unique private TriangleRuns[][] daedalon$sections;
     @Unique private int daedalon$occupied;
 
     @Override
@@ -25,10 +26,10 @@ abstract class SectionStorageMixin implements TriangleStorage {
     }
 
     @Unique
-    private void daedalon$set(int slot, int[] value) {
+    private void daedalon$set(int slot, TriangleRuns[] value) {
         if (daedalon$sections == null) {
             if (value == null) return;
-            daedalon$sections = new int[256][];
+            daedalon$sections = new TriangleRuns[256][];
         }
         if (daedalon$sections[slot] != null) daedalon$occupied--;
         daedalon$sections[slot] = value;

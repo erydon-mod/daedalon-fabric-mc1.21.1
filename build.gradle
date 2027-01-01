@@ -52,6 +52,8 @@ repositories {
 }
 
 
+def nativeOnly = providers.gradleProperty('daedalonNativeOnly').map { it.toBoolean() }.getOrElse(false)
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
@@ -62,13 +64,13 @@ dependencies {
     modCompileOnly fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
     // Optional settings entry point; Mod Menu is never bundled or required.
     modCompileOnly "com.terraformersmc:modmenu:11.0.3"
-    modRuntimeOnly "com.terraformersmc:modmenu:11.0.3"
+    if (!nativeOnly) modRuntimeOnly "com.terraformersmc:modmenu:11.0.3"
 
     // Optional rendering integrations used by the migrated OBJ renderer.
     modCompileOnly "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
     modCompileOnly "maven.modrinth:iris:1.8.8+1.21.1-fabric"
-    modRuntimeOnly "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
-    modRuntimeOnly "maven.modrinth:iris:1.8.8+1.21.1-fabric"
+    if (!nativeOnly) modRuntimeOnly "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
+    if (!nativeOnly) modRuntimeOnly "maven.modrinth:iris:1.8.8+1.21.1-fabric"
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
 
@@ -81,9 +83,9 @@ dependencies {
     modCompileOnly "dev.emi:emi-fabric:1.1.22+1.21.1:api"
 
     // Iris runtime parser dependencies.
-    runtimeOnly "org.anarres:jcpp:1.4.14"
-    runtimeOnly "org.antlr:antlr4-runtime:4.13.1"
-    runtimeOnly "io.github.douira:glsl-transformer:2.0.1"
+    if (!nativeOnly) runtimeOnly "org.anarres:jcpp:1.4.14"
+    if (!nativeOnly) runtimeOnly "org.antlr:antlr4-runtime:4.13.1"
+    if (!nativeOnly) runtimeOnly "io.github.douira:glsl-transformer:2.0.1"
 }
 
 // A separate development-only mod exercises the real server/mixin lifecycle.

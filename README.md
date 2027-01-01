@@ -12,6 +12,12 @@ Daedalon uses native 16x textures. The unified ERYDON Collection 32x and
 Daedalon does not require or bundle Continuity: its detailed OBJ models already
 use a built-in world-aligned repeat-phase renderer.
 
+### Block options
+
+In Creative, point at a decoration and press **J** to rotate the preview and try settings. **Reset** previews defaults. **Apply** submits the edited state and **Cancel** keeps the original. A multi-block decoration edits its owner after checking the affected parts. Right-click with an empty hand or a different item to cycle the primary option. Shift reverses the cycle with an empty hand.
+
+Bulk edits to entasis columns refresh surviving shaft ends on the following server ticks. Directional light follows the surface of plinths and curved OBJ details. Item views use the Collection camera angles.
+
 **Changed in 1.1.8**
 
 Raised fountain bases now combine all 128 sampled strips before simplifying

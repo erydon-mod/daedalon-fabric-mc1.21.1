@@ -4,12 +4,30 @@ import net.minecraft.util.Identifier;
 import org.junit.jupiter.api.Test;
 
 import javax.imageio.ImageIO;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 final class ObjGuiIconLanternTextureTest {
+    @Test void laurentiumStoneAndUrnSheetsRemainOpaqueWithoutAllowingCutouts() throws IOException {
+        for (String sheet : List.of("statue_spartan_promachos_laurentium", "urn_surface/laurentium_block")) {
+            for (String suffix : List.of("", "_aged")) {
+                var id = Identifier.of("daedalon", "block/" + sheet + suffix);
+                assertFalse(ObjGuiIconCache.allowsTransparentSource(id));
+                var image = ImageIO.read(Path.of("src/main/resources/assets/daedalon/textures", id.getPath() + ".png").toFile());
+                for (int y = 0; y < image.getHeight(); y++) for (int x = 0; x < image.getWidth(); x++) {
+                    int pixel = image.getRGB(x, y);
+                    assertEquals(pixel | 0xFF000000, ObjGuiIconCache.opaqueTexel(pixel, id));
+                }
+                assertEquals(0xFF345678, ObjGuiIconCache.opaqueTexel(0xFE345678, id));
+                assertThrows(IOException.class, () -> ObjGuiIconCache.opaqueTexel(0xFD345678, id));
+                assertThrows(IOException.class, () -> ObjGuiIconCache.opaqueTexel(0, id));
+            }
+        }
+    }
+
     @Test void onlyTheAuthoredLanternRolesAcceptAlphaInTheSharedIconCache() {
         for (var texture : List.of(LanternGlazing.TEXTURE, LanternGlazing.LEAD_TEXTURE, LanternFlame.TEXTURE))
             assertTrue(ObjGuiIconCache.allowsTransparentSource(texture), texture.toString());

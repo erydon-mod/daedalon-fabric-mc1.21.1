@@ -12,6 +12,7 @@
       "com.oliver.daedalon.gametest.LanternLayerFixture"
     ],
     "fabric-gametest": [
+      "com.oliver.daedalon.options.LinkedEditGameTest",
       "com.oliver.daedalon.gametest.DecorOverhangGameTests",
       "com.oliver.daedalon.gametest.DecorBuilderTargetGameTests",
       "com.oliver.daedalon.gametest.DecorCatalogueShapeGameTests",

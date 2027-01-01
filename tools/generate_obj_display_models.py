@@ -33,14 +33,27 @@ def transform(
     return result
 
 
+# A common three-quarter view for free-standing decor. The benches, dome and
+# planter face the opposite way in source space. Keep both fronts visible.
+FREESTANDING_VIEW = [30, 225, 0]
+OPPOSITE_VIEW = [30, 45, 0]
+RELIEF_VIEW = [15, 10, 0]
+
 ONE_BLOCK_DISPLAY = {
     "thirdperson_righthand": transform([75, 225, 0], [0, 2.5, 0], 0.375),
     "thirdperson_lefthand": transform([75, 45, 0], [0, 2.5, 0], 0.375),
     "firstperson_righthand": transform([0, 225, 0], [0, 0, 0], 0.4),
     "firstperson_lefthand": transform([0, 45, 0], [0, 0, 0], 0.4),
     "ground": transform(translation=[0, 3, 0], scale=0.25),
-    "gui": transform([20, 190, 0], scale=0.6),
+    "gui": transform(FREESTANDING_VIEW, scale=0.6),
     "fixed": transform([0, 180, 0], scale=0.5),
+}
+
+# A steep view hides the paired handles on the urns and the volutes on the
+# Ionic capital. Keep the shallower angle across each comparison set.
+CARVING_DISPLAY = {
+    **ONE_BLOCK_DISPLAY,
+    "gui": transform([20, 190, 0], scale=0.6),
 }
 
 KRENE_DISPLAY = {
@@ -104,29 +117,29 @@ def expected_files() -> dict[str, bytes]:
         ),
         "gothic_panel_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite",
-            {**ONE_BLOCK_DISPLAY, "gui": transform([15, 10, 0], scale=0.6)}
+            {**ONE_BLOCK_DISPLAY, "gui": transform(RELIEF_VIEW, scale=0.6)}
         ),
         "byzantine_frieze_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite",
-            {**ONE_BLOCK_DISPLAY, "gui": transform([20, 10, 0], scale=0.48)}
+            {**ONE_BLOCK_DISPLAY, "gui": transform(RELIEF_VIEW, scale=0.48)}
         ),
         "corinthian_frieze_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite",
-            {**ONE_BLOCK_DISPLAY, "gui": transform([20, 10, 0], scale=0.48)}
+            {**ONE_BLOCK_DISPLAY, "gui": transform(RELIEF_VIEW, scale=0.48)}
         ),
         "ionic_frieze_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite",
-            {**ONE_BLOCK_DISPLAY, "gui": transform([20, 10, 0], scale=0.48)}
+            {**ONE_BLOCK_DISPLAY, "gui": transform(RELIEF_VIEW, scale=0.48)}
         ),
         "gothic_frieze_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite",
-            {**ONE_BLOCK_DISPLAY, "gui": transform([20, 10, 0], scale=0.48)}
+            {**ONE_BLOCK_DISPLAY, "gui": transform(RELIEF_VIEW, scale=0.48)}
         ),
         "monopteros_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite",
             {
                 **scaled_source_display(1.0 / 6.0),
-                "gui": transform([25, 20, 0], [0, -2, 0], scale=0.14),
+                "gui": transform(OPPOSITE_VIEW, [0, -2, 0], scale=0.14),
                 "fixed": transform([0, 0, 0], [0, -2, 0], scale=1.0 / 12.0),
             },
         ),
@@ -136,7 +149,7 @@ def expected_files() -> dict[str, bytes]:
                 **scaled_source_display(1.0 / 3.0),
                 "firstperson_righthand": transform([0, 225, 0], [0, 3, 0], scale=0.4 / 3.0),
                 "firstperson_lefthand": transform([0, 45, 0], [0, 3, 0], scale=0.4 / 3.0),
-                "gui": transform([25, 20, 0], [0, 1, 0], scale=0.28),
+                "gui": transform(OPPOSITE_VIEW, [0, 1, 0], scale=0.28),
                 "fixed": transform([0, 0, 0], scale=1.0 / 6.0),
             },
         ),
@@ -146,7 +159,7 @@ def expected_files() -> dict[str, bytes]:
                 **scaled_source_display(1.0 / 3.0),
                 "firstperson_righthand": transform([0, 225, 0], [0, 3, 0], scale=0.4 / 3.0),
                 "firstperson_lefthand": transform([0, 45, 0], [0, 3, 0], scale=0.4 / 3.0),
-                "gui": transform([25, 20, 0], [0, 1, 0], scale=0.28),
+                "gui": transform(OPPOSITE_VIEW, [0, 1, 0], scale=0.28),
                 "fixed": transform([0, 0, 0], scale=1.0 / 6.0),
             },
         ),
@@ -154,12 +167,12 @@ def expected_files() -> dict[str, bytes]:
             "daedalon:block/statue_spartan_promachos_aganite",
             {
                 **scaled_source_display(1.0 / 3.0),
-                "gui": transform([25, 20, 0], scale=0.28),
+                "gui": transform(OPPOSITE_VIEW, scale=0.28),
                 "fixed": transform([0, 0, 0], scale=1.0 / 6.0),
             },
         ),
         "capital_display.json": payload(
-            "daedalon:block/aganite_block", ONE_BLOCK_DISPLAY
+            "daedalon:block/aganite_block", CARVING_DISPLAY
         ),
         "plinth_display.json": payload(
             "daedalon:block/aganite_block", two_block_source_display()
@@ -184,7 +197,7 @@ def expected_files() -> dict[str, bytes]:
         ),
         "monument_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite",
-            three_block_display([25, 190, 0]),
+            three_block_display(FREESTANDING_VIEW),
         ),
         "corbel_display.json": payload(
             "daedalon:block/statue_spartan_promachos_aganite", CORBEL_DISPLAY
@@ -215,7 +228,7 @@ def expected_files() -> dict[str, bytes]:
         "pelike", "pithos", "rhabdos", "salpinx", "stamnos",
     ):
         files[f"urn_{shape}_display.json"] = payload(
-            "daedalon:block/urn_surface/aganite_block", ONE_BLOCK_DISPLAY
+            "daedalon:block/urn_surface/aganite_block", CARVING_DISPLAY
         )
     return files
 

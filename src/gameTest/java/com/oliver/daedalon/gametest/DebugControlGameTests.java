@@ -2,6 +2,7 @@ package com.oliver.daedalon.gametest;
 
 import com.oliver.daedalon.block.*;
 import com.oliver.daedalon.item.DaedalonDebugProperties;
+import com.oliver.daedalon.options.OptionPolicy;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -35,6 +36,23 @@ public final class DebugControlGameTests {
             if (!Registries.BLOCK.getId(block).getNamespace().equals("daedalon")) continue;
             BlockState state = block.getDefaultState();
             List<String> actual = controls(state);
+            var options = OptionPolicy.controls(context.getWorld(), BlockPos.ORIGIN, state);
+            context.assertTrue(options.stream().map(p -> p.getName()).toList().equals(actual),
+                    "Options and Debug Stick disagree for " + block);
+            for (var property : options) {
+                var choices = OptionPolicy.choices(context.getWorld(), BlockPos.ORIGIN, state, property);
+                context.assertTrue(choices.contains(state) && choices.stream().distinct().count() == choices.size(),
+                        "No current choice or duplicate choices for " + block + " " + property.getName());
+                if (block instanceof StatueBlock && property == StatueBlock.FACING) {
+                    context.assertTrue(choices.size() == 8 && choices.stream()
+                            .map(choice -> OptionPolicy.label(choice, property)).distinct().count() == 8,
+                            "Eight distinct 45-degree statue poses");
+                }
+                if (property == LanternBlock.LIGHT) {
+                    context.assertTrue(choices.stream().map(LanternBlock::light).distinct().count() == 3,
+                            "A single lantern control combines lit and brightness");
+                }
+            }
             List<String> expected;
             if (block instanceof CapitalPartBlock || block instanceof FountainBasinPartBlock
                     || block instanceof MonopterosPartBlock || block instanceof ObeliskPartBlock || block instanceof LanternPartBlock

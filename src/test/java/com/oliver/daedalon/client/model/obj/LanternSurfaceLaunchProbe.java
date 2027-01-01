@@ -93,8 +93,13 @@ public final class LanternSurfaceLaunchProbe implements PreLaunchEntrypoint {
                             }
                         });
                     }
-                    assertTrue(counts[0] > 0);
-                    assertEquals(stone && level > 0 && mount != LanternBlock.Mount.WALL, counts[1] > 0);
+                    if (level == 0) {
+                        assertEquals(0, counts[0], "All unlit stone must keep the external gradient");
+                        assertTrue(counts[1] > 0);
+                    } else {
+                        assertTrue(counts[0] > 0);
+                        assertEquals(stone && mount != LanternBlock.Mount.WALL, counts[1] > 0);
+                    }
                 }
             }
         }

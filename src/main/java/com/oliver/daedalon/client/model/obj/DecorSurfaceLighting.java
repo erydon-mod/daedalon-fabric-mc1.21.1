@@ -24,8 +24,9 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
     private static final int CACHE_RADIUS = 8;
     private static final int CACHE_DIAMETER = 2 * CACHE_RADIUS;
     private static final int CACHE_VOLUME = CACHE_DIAMETER * CACHE_DIAMETER * CACHE_DIAMETER;
-    private static final int LIGHT_BITS = 8;
-    private static final int NO_BLOCK_SAMPLE = 1 << LIGHT_BITS;
+    private static final int OPAQUE_CONTACT = 1 << 8;
+    private static final int SAMPLE_BITS = 9; // packed block and sky levels, plus the contact flag
+    private static final int NO_BLOCK_SAMPLE = 1 << 8;
 
     private final int[] samples = new int[CACHE_VOLUME];
     private final BlockPos.Mutable cursor = new BlockPos.Mutable();
@@ -58,15 +59,6 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
     }
 
     public static DecorSurfaceLighting acquire(BlockRenderView world, BlockPos pos) {
-        return acquire(world, pos, false);
-    }
-
-    /** Keep local block light across joins and on metal figures extending beyond their owner. */
-    public static DecorSurfaceLighting acquirePreservingBlockLight(BlockRenderView world, BlockPos pos) {
-        return acquire(world, pos, true);
-    }
-
-    private static DecorSurfaceLighting acquire(BlockRenderView world, BlockPos pos, boolean preserveBlockLight) {
         DecorSurfaceLighting lighting = THREAD_CACHE.get();
         while (lighting.world != null) {
             if (lighting.nested == null) lighting.nested = new DecorSurfaceLighting();
@@ -75,7 +67,9 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
         var state = world.getBlockState(pos);
         lighting.world = world;
         lighting.dome = state.getBlock() instanceof MonopterosBlock ? state.get(MonopterosBlock.DIAMETER) : null;
-        lighting.start(pos, preserveBlockLight, state.getBlock() instanceof LanternBlock ? LanternBlock.lightLevel(state) : 0);
+        // Domes separate their two sides. Lanterns separately reconstruct the light outside the flame.
+        int level = state.getBlock() instanceof LanternBlock ? LanternBlock.lightLevel(state) : 0;
+        lighting.start(pos, lighting.dome == null && level == 0, level);
         return lighting;
     }
 
@@ -102,7 +96,7 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
         originY = origin.getY();
         originZ = origin.getZ();
         // Stamps let each draw reuse the array without clearing it or keeping old world light.
-        if (++stamp == (1 << (Integer.SIZE - LIGHT_BITS))) {
+        if (++stamp == (1 << (Integer.SIZE - SAMPLE_BITS))) {
             Arrays.fill(samples, 0);
             stamp = 1;
         }
@@ -122,20 +116,34 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
         var outside = lanternLevel > 0 && ShaderTerrainNormalBridge.isLanternExterior(quad.tag())
                 ? lanternExterior() : null;
         Side side = Side.ALL;
-        if ((outside != null || dome != null || preserveBlockLight) && ShaderTerrainNormalBridge.isObjQuad(quad.tag())) {
+        boolean solid = ShaderTerrainNormalBridge.isSolidObjQuad(quad.tag());
+        boolean directional = preserveBlockLight && solid;
+        if (outside != null || directional || (dome != null && solid)) {
             if (dome != null) side = MonopterosSurfaceLighting.surface(dome, quad);
             quad.tag(ShaderTerrainNormalBridge.markSampledBlockLightObjQuad(quad.tag()));
         }
         float lastX = Float.NaN, lastY = Float.NaN, lastZ = Float.NaN;
+        float lastNx = 0, lastNy = 0, lastNz = 0;
         int local = 0;
         for (int vertex = 0; vertex < 4; vertex++) {
             float x = quad.x(vertex), y = quad.y(vertex), z = quad.z(vertex);
-            // Fabric stores triangles with the final vertex repeated.
-            if (x != lastX || y != lastY || z != lastZ) {
-                local = side == Side.ALL ? lightAt(null, side, x, y, z, outside) : domeLightAt(dome, side, x, y, z);
+            boolean oriented = directional && quad.hasNormal(vertex);
+            float nx = oriented ? quad.normalX(vertex) : 0;
+            float ny = oriented ? quad.normalY(vertex) : 0;
+            float nz = oriented ? quad.normalZ(vertex) : 0;
+            // Fabric repeats the last corner of a triangle. A hard edge can also repeat a
+            // position with a different normal, which must keep its own light sample.
+            if (x != lastX || y != lastY || z != lastZ || nx != lastNx || ny != lastNy || nz != lastNz) {
+                if (oriented) local = surfaceLightAt(x, y, z, nx, ny, nz);
+                else if (side != Side.ALL) local = domeLightAt(dome, side, x, y, z);
+                else if (outside != null) local = lightAt(null, side, x, y, z, outside);
+                else local = lightAt(x, y, z);
                 lastX = x;
                 lastY = y;
                 lastZ = z;
+                lastNx = nx;
+                lastNy = ny;
+                lastNz = nz;
             }
             quad.lightmap(vertex, brighter(quad.lightmap(vertex), local));
         }
@@ -230,6 +238,20 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
                 | Math.max(nativeLight & 0xFFFF0000, localLight & 0xFFFF0000);
     }
 
+    /** Animated parts bypass the terrain lighting hooks. Keep native sky and the local block gradient. */
+    public static int withLocalBlockLight(int nativeLight, int localLight) {
+        return brighter(nativeLight & 0xFFFF0000, localLight);
+    }
+
+    /** Sample the incident side of a surface, just as a full cube uses the adjoining cell.
+     * Keep sky at the vertex. A jump larger than one light level over half a block indicates
+     * an obstruction, so a nearby wall cannot turn a lit edge black or leak a distant lamp. */
+    public int surfaceLightAt(float x, float y, float z, float nx, float ny, float nz) {
+        int local = lightAt(x, y, z);
+        int outside = lightAt(x + .5f * nx, y + .5f * ny, z + .5f * nz);
+        return local + MathHelper.clamp((outside & 255) - (local & 255), -16, 16);
+    }
+
     public static void saveBlockChannel(MutableQuadView quad) {
         if (!ShaderTerrainNormalBridge.preservesBlockLight(quad.tag())) return;
         int[] channels = SAMPLED_BLOCK_CHANNEL.get();
@@ -278,10 +300,13 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
                 for (int dz = 0; dz <= 1; dz++) {
                     float weight = xyWeight * (dz == 0 ? 1 - fz : fz);
                     if (weight == 0) continue;
-                    int light = outside == null ? sample(cellX + dx, cellY + dy, cellZ + dz)
+                    int light = outside == null ? corner(cellX + dx, cellY + dy, cellZ + dz)
                             : outside.sample(cellX + dx, cellY + dy, cellZ + dz);
-                    float weightedSky = (light >> 4) * weight;
+                    float weightedSky = ((light >> 4) & 15) * weight;
                     sky += weightedSky;
+                    // At a wall or floor, half of a surface's interpolation cells can be
+                    // inside solid stone. Keep genuinely dark air in the interpolation.
+                    if ((light & OPAQUE_CONTACT) != 0) continue;
                     if (side == Side.ALL || (side == Side.INSIDE) == MonopterosSurfaceLighting.insideSample(
                             diameter, cellX + dx, cellY + dy, cellZ + dz)) {
                         block += (light & 15) * weight;
@@ -294,30 +319,40 @@ public final class DecorSurfaceLighting implements RenderContext.QuadTransform, 
         // The roof blocks skylight too. Exclude the darker cavity from the exposed stone,
         // retaining the ordinary sky gradient under the eave and when no outside sample exists.
         if (side == Side.OUTSIDE && sideWeight > 0) sky = exteriorSky / sideWeight;
-        int blockChannel = side == Side.ALL ? Math.round(block * 16)
-                : sideWeight == 0 ? NO_BLOCK_SAMPLE : Math.round(block * 16 / sideWeight);
+        int blockChannel = sideWeight > 0 ? Math.round(block * 16 / sideWeight)
+                : side == Side.ALL ? 0 : NO_BLOCK_SAMPLE;
         return blockChannel | (Math.round(sky * 16) << 16);
     }
 
     private int sample(int x, int y, int z) {
+        return corner(x, y, z) & 255;
+    }
+
+    private int corner(int x, int y, int z) {
         int cx = x + CACHE_RADIUS, cy = y + CACHE_RADIUS, cz = z + CACHE_RADIUS;
         if ((cx | cy | cz) < 0 || (cx | cy | cz) >= CACHE_DIAMETER) return readCell(x, y, z);
         int index = (cy * CACHE_DIAMETER + cx) * CACHE_DIAMETER + cz;
         int entry = samples[index];
-        if (entry >>> LIGHT_BITS == stamp) return entry & 255;
+        if (entry >>> SAMPLE_BITS == stamp) return entry & ((1 << SAMPLE_BITS) - 1);
         int light = readCell(x, y, z);
-        samples[index] = (stamp << LIGHT_BITS) | light;
+        samples[index] = (stamp << SAMPLE_BITS) | light;
         return light;
     }
 
     private int readCell(int x, int y, int z) {
         cursor.set(originX + x, originY + y, originZ + z);
-        if (world instanceof DecorLightView snapshot) {
-            int packed = snapshot.daedalon$packedLight(cursor);
-            if (packed >= 0) return packed;
-        }
         if (world != null) {
-            return world.getLightLevel(LightType.BLOCK, cursor) | (world.getLightLevel(LightType.SKY, cursor) << 4);
+            int packed = world instanceof DecorLightView snapshot ? snapshot.daedalon$packedLight(cursor) : -1;
+            if (packed < 0) {
+                packed = world.getLightLevel(LightType.BLOCK, cursor) | (world.getLightLevel(LightType.SKY, cursor) << 4);
+            }
+            if (preserveBlockLight && (packed & 15) == 0) {
+                var state = world.getBlockState(cursor);
+                if (state.getLuminance() == 0 && state.getFluidState().isEmpty() && state.isOpaqueFullCube(world, cursor)) {
+                    packed |= OPAQUE_CONTACT;
+                }
+            }
+            return packed;
         }
         return readLight.applyAsInt(LightType.BLOCK, cursor) | (readLight.applyAsInt(LightType.SKY, cursor) << 4);
     }

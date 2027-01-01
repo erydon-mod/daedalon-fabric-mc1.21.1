@@ -123,9 +123,7 @@ def build(style, source_path=None):
     else:
         if style=="phlox": features=load_helper("finial_flame_profile").build_flame(builder,z0=.22,z1=1,max_radius=width/2)
         elif style=="balanos":
-            if source_path is None: raise ValueError("Balanos needs its original carved cup source")
-            features=load_helper("finial_balanos_relief").build_acorn_and_cup(builder,source_path,z0=.298,z1=1,max_radius=width/2)
-            bpy.ops.wm.read_factory_settings(use_empty=True)
+            load_helper("finial_balanos_relief").frozen()
         elif style=="strobilos": features=load_helper("finial_strobilos_profile").build_strobilos(builder,z0=.272,z1=1,max_radius=max(width,depth)/2)
         else: features=load_helper("finial_ornament_profiles").build_ornament(style,builder,z0=.272,z1=1,max_radius=max(width,depth)/2)
         # Clean ornament bounds keep the existing save/collision footprint. The
@@ -202,6 +200,8 @@ def inspect(obj):
 
 
 def export(obj,path):
+    if obj["style"] == "balanos":
+        load_helper("finial_balanos_relief").frozen()
     mesh=obj.data;mesh.calc_loop_triangles()
     lines=["# Measured clean finial reconstruction; Oliver-authored source\n","# Y-up; material none; authored corner normals; no UVs\n","o finial_"+obj["style"]+"\n"]
     lines += [f"v {v.co.x:.9f} {v.co.z:.9f} {-v.co.y:.9f}\n" for v in mesh.vertices]
@@ -230,6 +230,8 @@ def main():
     parser.add_argument("--source-root",type=Path,required=True);parser.add_argument("--output-dir",type=Path,required=True)
     parser.add_argument("--style",choices=list(DIMENSIONS),required=True);parser.add_argument("--blender",type=Path)
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:] if bpy and "--" in sys.argv else None)
+    if args.style == "balanos":
+        parser.error(load_helper("finial_balanos_relief").CONFLICT)
     if bpy is None:
         executable=args.blender or Path(r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe")
         return subprocess.run([str(executable),"--background","--factory-startup","--python-exit-code","1","--python",str(Path(__file__).resolve()),"--","--source-root",str(args.source_root),"--output-dir",str(args.output_dir),"--style",args.style],check=False).returncode

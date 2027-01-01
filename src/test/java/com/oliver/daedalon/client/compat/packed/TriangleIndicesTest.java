@@ -50,18 +50,19 @@ class TriangleIndicesTest {
     @Test
     void copiedMaterialRangeRequiresMatchingOriginalVertexInterval() {
         var spans = new CertifiedSpans();
+        var runs = TriangleRuns.inspect(ByteBuffer.allocate(512 * 40), 40, 0, 512);
         spans.reset(3);
-        spans.record(0, 240, 120, (byte) 1);
-        spans.record(1, 0, 120, (byte) 0);
-        spans.record(2, 400, 60, (byte) 1);
-        spans.verifySlot(0, 240, 120, 0);
-        spans.verifySlot(1, 0, 120, 0);
-        spans.verifySlot(2, 400, 60, 64);
+        spans.record(0, 1024, 768, runs);
+        spans.record(1, 0, 768, null);
+        spans.record(2, 2048, 768, runs);
+        spans.verifySlot(0, 1024, 768, 0);
+        spans.verifySlot(1, 0, 768, 0);
+        spans.verifySlot(2, 2048, 768, 64);
         spans.seal(3);
-        assertEquals(1, spans.resolve(0, false, 244, 6, 0));
-        assertEquals(0, spans.resolve(0, false, 0, 120, 0));
-        assertEquals(0, spans.resolve(0, false, 244, 120, 0));
-        assertEquals(0, spans.resolve(2, false, 400, 60, 0));
-        assertEquals(0, spans.resolve(0, true, 240, 120, 4));
+        assertEquals(0, spans.resolve(0, false, 1028, 6, 0));
+        assertEquals(-1, spans.resolve(0, false, 0, 768, 0));
+        assertEquals(-1, spans.resolve(0, false, 1028, 768, 0));
+        assertEquals(-1, spans.resolve(2, false, 2048, 768, 0));
+        assertEquals(-1, spans.resolve(0, true, 1024, 768, 4));
     }
 }

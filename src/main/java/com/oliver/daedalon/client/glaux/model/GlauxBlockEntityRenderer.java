@@ -26,6 +26,7 @@ import java.util.Optional;
 
 /** Static body is chunk geometry. Only the cached head is emitted each frame. */
 public final class GlauxBlockEntityRenderer implements BlockEntityRenderer<GlauxBlockEntity> {
+    private static final net.minecraft.util.math.Box HEAD_LIGHT_BOUNDS = GlauxBlockEntity.HEAD_RENDER_BOUNDS.expand(.5);
     private static final class Layers {
         static final RenderLayer QUADS = RenderLayer.getEntityCutoutNoCull(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE);
         static final RenderLayer TRIANGLES = matches("iris", "1.8.8+mc1.21.1") && matches("sodium", "0.6.13+mc1.21.1")
@@ -66,6 +67,7 @@ public final class GlauxBlockEntityRenderer implements BlockEntityRenderer<Glaux
     private final Matrix4f partPose = new Matrix4f();
     private final Matrix4f renderMatrix = new Matrix4f();
     private final Vector3f localVertex = new Vector3f();
+    private final Vector3f localNormal = new Vector3f();
     private final Matrix3f headNormal=new Matrix3f(),partNormal=new Matrix3f();
     public GlauxBlockEntityRenderer(BlockEntityRendererFactory.Context context) { }
     @Override public void render(GlauxBlockEntity entity,float tickDelta,MatrixStack matrices,VertexConsumerProvider buffers,int light,int overlay){
@@ -85,8 +87,8 @@ public final class GlauxBlockEntityRenderer implements BlockEntityRenderer<Glaux
             consumer = buffers.getBuffer(Layers.QUADS);
         }
         try (DecorSurfaceLighting lighting = DecorSurfaceLighting.acquire(entity.getWorld(), entity.getPos())) {
-            int uniformLight = lighting.uniformLight(GlauxBlockEntity.HEAD_RENDER_BOUNDS);
-            int fixedLight = uniformLight < 0 ? light : DecorSurfaceLighting.brighter(light, uniformLight);
+            int uniformLight = lighting.uniformLight(HEAD_LIGHT_BOUNDS);
+            int fixedLight = uniformLight < 0 ? light : DecorSurfaceLighting.withLocalBlockLight(light, uniformLight);
             for (GlauxHeadMeshes.Part part : meshes.atDistance(distance)) {
                 partPose.set(headPose);
                 partNormal.set(headNormal);
@@ -114,7 +116,9 @@ public final class GlauxBlockEntityRenderer implements BlockEntityRenderer<Glaux
             // In quad mode each OBJ triangle emits its final corner twice. Reuse that light sample.
             if (lighting != null && (x != previousX || y != previousY || z != previousZ)) {
                 partPose.transformPosition(x, y, z, localVertex);
-                light = DecorSurfaceLighting.brighter(nativeLight, lighting.lightAt(localVertex.x, localVertex.y, localVertex.z));
+                partPose.transformDirection(nx, ny, nz, localNormal);
+                light = DecorSurfaceLighting.withLocalBlockLight(nativeLight, lighting.surfaceLightAt(
+                        localVertex.x, localVertex.y, localVertex.z, localNormal.x, localNormal.y, localNormal.z));
                 previousX = x;
                 previousY = y;
                 previousZ = z;

@@ -99,7 +99,8 @@ public final class AxiomDecorBillboards {
         }
         return new Entry(x + (bounds.minX + bounds.maxX) * .5,
                 y + (bounds.minY + bounds.maxY) * .5, z + (bounds.minZ + bounds.maxZ) * .5,
-                (float) Math.max(bounds.maxY - bounds.minY, Math.max(bounds.maxX - bounds.minX, bounds.maxZ - bounds.minZ)) * 256 / 254,
+                (float) Math.max(bounds.maxY - bounds.minY, Math.max(bounds.maxX - bounds.minX, bounds.maxZ - bounds.minZ))
+                        * ObjGuiIconCache.BILLBOARD_SCALE,
                 state.getBlock().asItem().getDefaultStack(), state, preview);
     }
 

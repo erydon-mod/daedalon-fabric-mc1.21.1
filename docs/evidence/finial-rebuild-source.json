@@ -8,7 +8,8 @@
   "budget_editable_faces": 6000,
   "authoring_tool": {
     "path": "tools/rebuild_finial_meshes.py",
-    "sha256": "27604e9474608a0738a815c0ca1b4fec2369f5d996eb82daebe53196e20b4d13",
+    "balanos_rebuild_sha256": "27604e9474608a0738a815c0ca1b4fec2369f5d996eb82daebe53196e20b4d13",
+    "sha256": "53948a2a293aaa7c06dbce51b87c0476c751efe7cd62aca34e3d98a4da3b7a47",
     "blender_version": "5.2.0",
     "blender_build": "fbe6228777e7"
   },
@@ -3410,7 +3411,8 @@
     },
     {
       "path": "tools/finial_balanos_relief.py",
-      "sha256": "2be67cd7291ae43f13a7719021dea4af2ed5dab5688c8220553a36b4477d2fa4"
+      "balanos_rebuild_sha256": "2be67cd7291ae43f13a7719021dea4af2ed5dab5688c8220553a36b4477d2fa4",
+      "sha256": "8194adc6de6991eee6c29b8eaa0a67396e4c46a83920e4e47f6609f005c81356"
     },
     {
       "path": "tools/finial_base_profiles.py",

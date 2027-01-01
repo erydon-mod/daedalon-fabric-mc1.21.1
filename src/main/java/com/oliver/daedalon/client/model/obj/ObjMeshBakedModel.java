@@ -88,7 +88,6 @@ final class ObjMeshBakedModel implements BakedModel, FabricBakedModel {
     private final List<Boolean> worldPhaseMaterials;
     private final ObjGuiIconTemplate guiIconTemplate;
     private final List<Identifier> materialTextureIds;
-    private final boolean metalFinish;
     private final Identifier modelId;
     private final Identifier sourceObjId;
     private final int bakedDisplayQuads;
@@ -139,7 +138,6 @@ final class ObjMeshBakedModel implements BakedModel, FabricBakedModel {
         );
         this.guiIconTemplate = guiIconTemplate;
         this.materialTextureIds = List.copyOf(materialTextureIds);
-        this.metalFinish = this.materialTextureIds.stream().allMatch(ObjMeshModelLoadingPlugin::usesMetalTexture);
         this.lanternSurfaces = lanternParts == null ? null : new LanternSurfaceEmitter(worldPhaseMaterials,
                 materialTextureIds.indexOf(LanternGlazing.TEXTURE), materialTextureIds.indexOf(LanternFlame.TEXTURE),
                 quad -> ((TextureTransform)this.textureTransform).transformMapped(quad));
@@ -385,7 +383,9 @@ final class ObjMeshBakedModel implements BakedModel, FabricBakedModel {
             } else if (ref.normalIndex() != ObjMeshData.VertexRef.MISSING) {
                 ObjMeshData.Vec3 imported = data.normals().get(ref.normalIndex());
                 ObjMeshData.Vec3 transformed = transformNormal(imported, definition.scale());
-                if (transformed != null) {
+                // On some carved details a corner borrowed the adjoining return's normal.
+                // Keep authored curves, but light tangent or inward corners from this face.
+                if (transformed != null && normalDot(transformed, geometricNormal) >= 0.10F) {
                     normal = transformed;
                 } else {
                     counters.repairedNormalCount++;
@@ -600,10 +600,8 @@ final class ObjMeshBakedModel implements BakedModel, FabricBakedModel {
                 // The Glaux wrapper samples after its facing rotation. Model probes can omit the world.
                 emitTerrainQuads(blockView, state, pos, randomSupplier, context, null);
             } else {
-                // A torch at the plinth must not raise the whole figure to the owner's brightness.
-                try (var lighting = metalFinish && state.getBlock() instanceof StatueBlock
-                        ? DecorSurfaceLighting.acquirePreservingBlockLight(blockView, pos)
-                        : DecorSurfaceLighting.acquire(blockView, pos)) {
+                // The block containing the pivot can be much brighter than the far side of the mesh.
+                try (var lighting = DecorSurfaceLighting.acquire(blockView, pos)) {
                     // Transforms run in reverse order. Include every component after its final pose.
                     context.pushTransform(lighting);
                     try {
@@ -1055,7 +1053,7 @@ final class ObjMeshBakedModel implements BakedModel, FabricBakedModel {
         int[] count={0};preview.forEach(q->count[0]++);
         return ObjGuiIconTemplate.create(preview,
                 metadataModel.getTransformation().getTransformation(ModelTransformationMode.GUI),
-                count[0], 1.0F, 256);
+                count[0], 256);
     }
 
     ObjGuiIconTemplate guiIconTemplate() {

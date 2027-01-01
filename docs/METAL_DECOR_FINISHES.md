@@ -27,18 +27,27 @@ Stone fountain behaviour and its internal bowl models are unchanged.
 Existing bronze-only monuments, the Monopteros dome and the Anthophoros planter
 retain their existing finishes; other families are outside this addition.
 
-## Light on placed figures
+## Light on placed décor
 
-Silver and bronze statues and busts keep the block light sampled at each
-vertex after sizing, rotation and offset. This keeps a lamp beside the plinth
-from raising the brightness of the entire figure to that of its base. Indigo
-and Indium still apply their normal sky light and ambient occlusion. Stone
-finishes, item icons and material maps are unchanged.
+Stone, aged and metal décor share the same lighting path. After size, rotation
+and offset, each corner samples block light half a block out along its normal.
+Two sides of a plinth can therefore receive different light at their shared
+edge. The sample can change the local reading by up to one light level.
+Solid, unlit floor and wall cells are excluded from the block-light average.
+Dark air, slabs, glass and fluids still contribute. Sky light stays at the
+original vertex. Indigo and Indium retain ambient occlusion and sky lighting
+while preserving the local block light through their shading passes.
 
-`DecorSurfaceLightingTest` checks the brightness at three heights. For a
-visual check, place a large silver figure and a bronze one in a dark room.
-Move a lamp from floor level to head height and check that the highlights
-move with it. Repeat with the offset on and compare with a stone figure.
+The moving Glaux head uses the same calculation after animation. The dome
+keeps its separate interior and exterior samples. Lit lanterns keep their own
+flame shielding. Glass, flames and contained water keep their shader identities.
+
+`DecorSurfaceLightingTest` checks falloff and light direction. The terrain
+client probe exercises all registered finishes and extra poses on shared
+meshes. For a visual check, place Bathron on a solid floor in a dark room.
+Look diagonally at two faces, move a light from one side to the other at the
+same height and distance and check that the brighter face follows it.
+Repeat at all three sizes and with a bronze or silver statue above it.
 
 ## White, black, bronze and silver carved architecture
 

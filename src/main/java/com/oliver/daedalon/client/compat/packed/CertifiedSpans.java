@@ -8,7 +8,7 @@ import java.util.Arrays;
  */
 public final class CertifiedSpans {
     private int[] bases = new int[0], elements = new int[0];
-    private byte[] patterns = new byte[0];
+    private TriangleRuns[] runs = new TriangleRuns[0];
     private long[] order = new long[0];
     private int recorded, sorted;
     private boolean validInput, ready;
@@ -17,7 +17,7 @@ public final class CertifiedSpans {
         if (bases.length < capacity) {
             bases = new int[capacity];
             elements = new int[capacity];
-            patterns = new byte[capacity];
+            runs = new TriangleRuns[capacity];
             order = new long[capacity];
         }
         recorded = 0;
@@ -26,21 +26,21 @@ public final class CertifiedSpans {
         ready = false;
     }
 
-    public void record(int i, int base, int count, byte pattern) {
+    public void record(int i, int base, int count, TriangleRuns candidate) {
         if (!validInput || i != recorded || i >= bases.length) {
             validInput = false;
             return;
         }
         bases[i] = base;
         elements[i] = count;
-        patterns[i] = pattern;
+        runs[i] = candidate != null && candidate.quads * 6L == count ? candidate : null;
         recorded++;
     }
 
     public void verifySlot(int i, int actualBase, int actualCount, long actualPointer) {
         if (i >= recorded) return;
         if (actualPointer != 0 || bases[i] != actualBase || elements[i] != actualCount)
-            patterns[i] = 0;
+            runs[i] = null;
     }
 
     public void seal(int sourceSize) {
@@ -60,21 +60,32 @@ public final class CertifiedSpans {
         ready = true;
     }
 
-    public int resolve(int index, boolean sameBatch, int base, int count, long pointer) {
-        if (!ready || pointer != 0 || base < 0 || count <= 0 || count % 6 != 0) return 0;
+    int base(int slot) {
+        return bases[slot];
+    }
+
+    TriangleRuns runs(int slot) {
+        return runs[slot];
+    }
+
+    /** Return the verified source slot, or -1 for any unrecognised or uncertified interval. */
+    int resolve(int index, boolean sameBatch, int base, int count, long pointer) {
+        if (!ready || pointer != 0 || base < 0 || count <= 0 || count % 6 != 0) return -1;
         if (sameBatch && index < recorded && bases[index] == base && elements[index] == count)
-            return patterns[index];
+            return runs[index] != null ? index : -1;
         int lo = 0, hi = sorted;
         while (lo < hi) {
             int mid = (lo + hi) >>> 1;
             if (bases[(int) order[mid]] <= base) lo = mid + 1;
             else hi = mid;
         }
-        if (lo == 0) return 0;
+        if (lo == 0) return -1;
         int slot = (int) order[lo - 1];
         long offset = (long) base - bases[slot];
-        return offset % 4 == 0 && offset + 4L * (count / 6) <= 4L * (elements[slot] / 6)
-                ? patterns[slot]
-                : 0;
+        return runs[slot] != null
+                        && offset % 4 == 0
+                        && offset + 4L * (count / 6) <= 4L * (elements[slot] / 6)
+                ? slot
+                : -1;
     }
 }

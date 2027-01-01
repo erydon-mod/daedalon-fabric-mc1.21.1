@@ -111,12 +111,14 @@ public final class ObjMeshModelLoadingPlugin {
     }
 
     public static void register() {
-        for (MeshFamily family : activeFamilies()) {
-            PreparableModelLoadingPlugin.register(
-                    (resourceManager, executor) -> load(family, resourceManager, executor),
-                    ObjMeshModelLoadingPlugin::initialize
-            );
-        }
+        List<MeshFamily> families = activeFamilies();
+        if (families.isEmpty()) return;
+        PreparableModelLoadingPlugin.register(
+                (resourceManager, executor) -> PreparedModels.collect(families.stream()
+                        .map(family -> load(family, resourceManager, executor))
+                        .toList()),
+                ObjMeshModelLoadingPlugin::initialize
+        );
     }
 
     public static List<String> blockIds() {
@@ -729,7 +731,23 @@ public final class ObjMeshModelLoadingPlugin {
         }
     }
 
-    private record PreparedModels(List<PreparedModel> models, Map<Identifier, UnbakedModel> byModelId) {
+    record PreparedModels(List<PreparedModel> models, Map<Identifier, UnbakedModel> byModelId) {
+        // Fabric tries each resolver for every requested model. Keep the individual
+        // OBJ loads parallel, then publish just one index per resource reload.
+        static CompletableFuture<PreparedModels> collect(List<CompletableFuture<PreparedModels>> pending) {
+            return CompletableFuture.allOf(pending.toArray(CompletableFuture[]::new)).thenApply(ignored -> {
+                List<PreparedModel> models = new ArrayList<>();
+                Map<Identifier, UnbakedModel> byModelId = new LinkedHashMap<>();
+                for (var future : pending) {
+                    // allOf has completed. Preserve the first match in registration order.
+                    PreparedModels family = future.join();
+                    models.addAll(family.models);
+                    family.byModelId.forEach(byModelId::putIfAbsent);
+                }
+                return new PreparedModels(List.copyOf(models), Collections.unmodifiableMap(byModelId));
+            });
+        }
+
         private static PreparedModels create(List<PreparedModel> models) {
             Map<Identifier, UnbakedModel> byModelId = new LinkedHashMap<>();
             for (PreparedModel model : models) {
@@ -744,11 +762,11 @@ public final class ObjMeshModelLoadingPlugin {
             // Top-level inventory variants are separate ModelIdentifier records.
             return new PreparedModels(
                     List.copyOf(models),
-                    Collections.unmodifiableMap(new LinkedHashMap<>(byModelId))
+                    Collections.unmodifiableMap(byModelId)
             );
         }
 
-        private UnbakedModel resolve(Identifier modelId) {
+        UnbakedModel resolve(Identifier modelId) {
             return byModelId.get(modelId);
         }
     }
@@ -823,11 +841,7 @@ public final class ObjMeshModelLoadingPlugin {
                 guiIconTemplate = ObjGuiIconTemplate.create(
                         iconMesh,
                         guiTransformation,
-                        iconCount[0],
-                        // Keep the frieze's authored size relative to its original
-                        // 0.6 GUI scale; automatic framing otherwise cancels it.
-                        FriezeBlock.isMeshPath(sourceData.objId().getPath())
-                                ? guiTransformation.scale.x() / 0.6F : 1.0F
+                        iconCount[0]
                 );
             } catch (RuntimeException exception) {
                 guiIconTemplate = null;

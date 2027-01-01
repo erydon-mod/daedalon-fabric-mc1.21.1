@@ -62,6 +62,15 @@ class ComplementaryTriangleProofTest {
     }
 
     @Test
+    void sharedMainMarkersDoNotQualifyVoxelLighting() {
+        for (String name : List.of("voxelBlockLighting", "readSurfaceVoxelBlocklight")) {
+            String other = FRAGMENT + "vec3 " + name + ";";
+            assertEquals(UNKNOWN, TerrainProgram.classify(VERTEX, other, true));
+            assertEquals(MAIN, TerrainProgram.classify(VERTEX, FRAGMENT, true));
+        }
+    }
+
+    @Test
     void rejectsNumberingWritesAndUnknownDirectives() {
         for (String code : List.of(
                 "int ordinal = gl_VertexID;", "int index = gl_PrimitiveID;", "uint i = gl_SubgroupInvocationID;",

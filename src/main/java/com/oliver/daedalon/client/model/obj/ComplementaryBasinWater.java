@@ -10,13 +10,25 @@ public final class ComplementaryBasinWater {
 
     private ComplementaryBasinWater() { }
 
-    public static String adaptFragment(String program, String source) {
-        if (!"gbuffers_water".equals(program)
-                || !source.contains("Complementary Shaders by EminGT")
-                || !source.contains("Step 2: Water Normals")
-                || !source.contains("translucentMultCalculated")) {
-            return source;
+    private static boolean candidate(String source) {
+        return source != null && source.contains("Complementary Shaders by EminGT")
+                && source.contains("Step 2: Water Normals") && source.contains("translucentMultCalculated")
+                && !source.contains("32001") && !source.contains("voxelBlockLighting");
+    }
+
+    static boolean supports(String source) {
+        if (!candidate(source) || !source.contains("flat in int mat;")) return false;
+        // Integrated materials can already shade the entire water range.
+        String range = "if (mat < 32004) { // Water";
+        if (source.contains(range) && !source.contains(WATER_DISPATCH)) {
+            return source.indexOf(range) == source.lastIndexOf(range)
+                    && (source.contains("if (mat < 32000) {") || source.contains(RANGED_WATER));
         }
+        return adaptFragment("gbuffers_water", source) != source;
+    }
+
+    public static String adaptFragment(String program, String source) {
+        if (!"gbuffers_water".equals(program) || !candidate(source)) return source;
         int dispatch = source.indexOf(WATER_DISPATCH);
         int range = source.indexOf(RANGED_WATER);
         if (range >= 0) {
@@ -32,7 +44,8 @@ public final class ComplementaryBasinWater {
             int afterFog = fog + WATER_FOG.length();
             return source.substring(0, afterFog) + "\n            " + BASIN_FLOOR + source.substring(afterFog);
         }
-        if (dispatch < 0 || source.indexOf(WATER_DISPATCH, dispatch + WATER_DISPATCH.length()) >= 0) {
+        if (dispatch < 0 || source.contains("if (mat < 32004) { // Water")
+                || source.indexOf(WATER_DISPATCH, dispatch + WATER_DISPATCH.length()) >= 0) {
             return source;
         }
         // IPBR already handles 32001. This branch is the custom PBR dispatch.

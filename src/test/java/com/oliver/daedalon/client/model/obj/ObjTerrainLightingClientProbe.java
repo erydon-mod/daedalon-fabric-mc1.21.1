@@ -83,6 +83,7 @@ public final class ObjTerrainLightingClientProbe implements ClientModInitializer
         BlockState plinth = representatives.stream().map(Block::getDefaultState)
                 .filter(state -> state.getBlock() instanceof PlinthBlock block && block.supportsFountains())
                 .findFirst().orElseThrow().with(PlinthBlock.SIZE, PlinthBlock.Size.LARGE);
+        checkContacts(plinth);
         NbtCompound assembly = new NbtCompound();
         assembly.put("Plinth", NbtHelper.fromBlockState(plinth));
         assembly.putInt("BowlCount", FountainAssemblyLayout.maximumBowlCount());
@@ -90,7 +91,11 @@ public final class ObjTerrainLightingClientProbe implements ClientModInitializer
         int cases = 0, tallStacks = 0, emissiveFaces = 0;
         long vertices = 0;
         double highest = 0, furthest = 0;
-        for (Block block : representatives) for (BlockState state : variants(block.getDefaultState())) {
+        // Replay each finish at its default and cover the full pose matrix on shared geometry.
+        Set<Block> catalogue = new LinkedHashSet<>(ModBlocks.blocks());
+        catalogue.addAll(representatives);
+        for (Block block : catalogue) for (BlockState state : representatives.contains(block)
+                ? variants(block.getDefaultState()) : Set.of(block.getDefaultState())) {
             var model = client.getBlockRenderManager().getModel(state);
             require(!model.isVanillaAdapter(), "Missing terrain model: " + state);
             FountainBasinBlockEntity basin = null;
@@ -127,7 +132,30 @@ public final class ObjTerrainLightingClientProbe implements ClientModInitializer
         }
         System.out.printf("DAEDALON_OBJ_LIGHTING_CHECKS_OK models=%d states=%d litVertices=%d emissiveFaces=%d "
                         + "tallFountainStates=%d highest=%.3f furthest=%.3f sodiumSnapshot=%s%n",
-                representatives.size(), cases, vertices, emissiveFaces, tallStacks, highest, furthest, sodiumSnapshot);
+                catalogue.size(), cases, vertices, emissiveFaces, tallStacks, highest, furthest, sodiumSnapshot);
+    }
+
+    private static void checkContacts(BlockState plinth) {
+        for (var support : List.of(Blocks.STONE, Blocks.AIR, Blocks.GLASS, Blocks.WATER, Blocks.STONE_SLAB)) {
+            var world = (BlockRenderView) Proxy.newProxyInstance(BlockRenderView.class.getClassLoader(),
+                    new Class<?>[]{BlockRenderView.class}, (proxy, method, args) -> {
+                        BlockPos p = (BlockPos) args[args.length - 1];
+                        boolean contact = p.getY() < ORIGIN.getY() || p.getX() < ORIGIN.getX();
+                        return switch (method.getName()) {
+                            case "getBlockState" -> ORIGIN.equals(p) ? plinth
+                                    : (contact ? support : Blocks.AIR).getDefaultState();
+                            case "getLightLevel" -> contact ? 0 : args[0] == LightType.BLOCK ? 12 : 8;
+                            default -> throw new AssertionError("Unexpected contact query " + method);
+                        };
+                    });
+            try (var light = DecorSurfaceLighting.acquire(world, ORIGIN)) {
+                boolean solid = support == Blocks.STONE;
+                require(light.lightAt(.5f, 0, .5f) == ((64 << 16) | (solid ? 192 : 96)), "floor " + support);
+                require(light.lightAt(0, .5f, .5f) == ((64 << 16) | (solid ? 192 : 96)), "wall " + support);
+                require(light.lightAt(0, 0, .5f) == ((32 << 16) | (solid ? 192 : 48)), "corner " + support);
+                require(light.lightAt(.5f, -.5f, .5f) == 0, "inside support " + support);
+            }
+        }
     }
 
     private static Set<BlockState> variants(BlockState initial) {
@@ -240,8 +268,11 @@ public final class ObjTerrainLightingClientProbe implements ClientModInitializer
                 require((q.lightmap(v) & 0xffff) == 64, "D5 changed sampled block light");
                 // The exact installed merge called by both non-emissive shadeQuad branches.
                 // Its return value is the packed integer passed to Vertex.light.
-                int encoded = sodiumBrightness(q.lightmap(v), nativePacked);
-                int expected = (expectedSky << 16) | 96;
+                DecorSurfaceLighting.saveBlockChannel(q);
+                q.lightmap(v, sodiumBrightness(q.lightmap(v), nativePacked));
+                DecorSurfaceLighting.restoreBlockChannel(q);
+                int encoded = q.lightmap(v);
+                int expected = (expectedSky << 16) | (ShaderTerrainNormalBridge.isContainedWaterQuad(q.tag()) ? 96 : 64);
                 require(encoded == expected, String.format(
                         "D5 %s y=%.4f floor=%s nativeSky=%d expected=0x%08X actual=0x%08X",
                         face, y, below, nativeSky, expected, encoded));
@@ -321,6 +352,18 @@ public final class ObjTerrainLightingClientProbe implements ClientModInitializer
                     emissiveFaces++;
                     return;
                 }
+                boolean emittingLamp = state.getBlock() instanceof LanternBlock && LanternBlock.lightLevel(state) > 0;
+                if (!emittingLamp && !ShaderTerrainNormalBridge.isContainedWaterQuad(quad.tag())
+                        && !ShaderTerrainNormalBridge.isGlazingObjQuad(quad.tag())
+                        && !ShaderTerrainNormalBridge.isFlameObjQuad(quad.tag())) {
+                    if (!ShaderTerrainNormalBridge.preservesBlockLight(quad.tag())) {
+                        throw new AssertionError("Missing local block light: " + state + ", tag " + quad.tag());
+                    }
+                    // A maximally lit owner must never flatten a directional gradient on the mesh.
+                    DecorSurfaceLighting.saveBlockChannel(quad);
+                    for (int i = 0; i < 4; i++) quad.lightmap(i, DecorSurfaceLighting.brighter(quad.lightmap(i), 240));
+                    DecorSurfaceLighting.restoreBlockChannel(quad);
+                }
                 var side = MonopterosSurfaceLighting.Side.ALL;
                 if (unfilteredDomeLight != null) {
                     require(ShaderTerrainNormalBridge.preservesBlockLight(quad.tag()), "Missing dome-light marker");
@@ -330,8 +373,19 @@ public final class ObjTerrainLightingClientProbe implements ClientModInitializer
                 }
                 for (int vertex = 0; vertex < 4; vertex++) {
                     float x = quad.x(vertex), y = quad.y(vertex), z = quad.z(vertex);
+                    if (state.getBlock() instanceof PlinthBlock) {
+                        var face = quad.faceNormal();
+                        float dot = face.x * quad.normalX(vertex) + face.y * quad.normalY(vertex) + face.z * quad.normalZ(vertex);
+                        // Leave room for the renderer's packed components and tiny relief triangles.
+                        if (!quad.hasNormal(vertex) || !(dot > .06f)) {
+                            throw new AssertionError("Invalid plinth normal on " + state + " at " + x + "," + y + "," + z + ": " + dot);
+                        }
+                    }
+                    boolean directional = unfilteredDomeLight == null && quad.hasNormal(vertex)
+                            && ShaderTerrainNormalBridge.preservesBlockLight(quad.tag());
+                    float incident = directional ? .5f * (quad.normalX(vertex) + quad.normalZ(vertex)) : 0;
                     int block = switch (side) {
-                        case ALL -> Math.round((6 + x + z) * 16);
+                        case ALL -> Math.round((6 + x + z + incident) * 16);
                         case INSIDE -> 12 * 16;
                         case OUTSIDE -> 3 * 16;
                     };

@@ -43,6 +43,11 @@ public final class ShaderTerrainNormalBridge {
                 || signature == SAMPLED_BLOCK_LIGHT_OBJ_TAG_SIGNATURE || signature == LANTERN_SURFACE_SIGNATURE;
     }
 
+    static boolean isSolidObjQuad(int tag) {
+        int signature = tag & OBJ_TAG_SIGNATURE_MASK;
+        return signature == OBJ_TAG_SIGNATURE || signature == LANTERN_SURFACE_SIGNATURE;
+    }
+
     // Shared meshes carry the chart orientation separately from the native
     // lighting face. Exterior stone also carries its visibility through clipping.
     static int lanternSurfaceTag(int material, Direction projection, boolean exterior) {

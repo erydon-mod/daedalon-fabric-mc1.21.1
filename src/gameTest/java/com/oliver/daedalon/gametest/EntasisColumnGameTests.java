@@ -131,6 +131,66 @@ public final class EntasisColumnGameTests {
         context.complete();
     }
 
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void editorPasteReprofilesAcrossSectionsAndAfterUndo(TestContext context) {
+        BlockPos bottom = context.getAbsolutePos(new BlockPos(2, 2, 2));
+        BlockState one = column(COLUMN_ID).getDefaultState();
+        // Axiom may write in any order. Every incoming state here has a foot.
+        for (int y = 18; y >= 0; y--) setSection(context, bottom.up(y), one);
+        context.assertTrue(context.getWorld().getBlockState(bottom.up(10)).get(EntasisColumnBlock.BASE),
+                "Fixture must bypass the normal placement callback");
+        context.runAtTick(3, () -> {
+            assertStack(context, bottom, 19, COLUMN_ID);
+            setSection(context, bottom.up(9), Blocks.AIR.getDefaultState());
+            setSection(context, bottom.up(5), one);
+        });
+        context.runAtTick(6, () -> {
+            assertStack(context, bottom, 9, COLUMN_ID);
+            assertStack(context, bottom.up(10), 9, COLUMN_ID);
+            // Pasting the cut piece back joins both stacks.
+            setSection(context, bottom.up(9), one);
+        });
+        context.runAtTick(9, () -> {
+            assertStack(context, bottom, 19, COLUMN_ID);
+            context.complete();
+        });
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void editorReplacementKeepsFinishesSeparateAndRefreshesBothNeighbours(TestContext context) {
+        String agedId = "daedalon:aganite_aged_entasis_column";
+        BlockPos bottom = context.getAbsolutePos(new BlockPos(2, 2, 2));
+        BlockState one = column(COLUMN_ID).getDefaultState();
+        BlockState aged = column(agedId).getDefaultState();
+        for (int y = 0; y < 8; y++) setSection(context, bottom.up(y), one);
+        context.runAtTick(3, () -> {
+            assertStack(context, bottom, 8, COLUMN_ID);
+            setSection(context, bottom.up(2), aged);
+            setSection(context, bottom.up(3), one);
+            setSection(context, bottom.up(3), aged);
+            setSection(context, bottom.up(7), Blocks.STONE.getDefaultState());
+        });
+        context.runAtTick(6, () -> {
+            assertStack(context, bottom, 2, COLUMN_ID);
+            assertStack(context, bottom.up(2), 2, agedId);
+            assertStack(context, bottom.up(4), 3, COLUMN_ID);
+            context.assertTrue(context.getWorld().getBlockState(bottom.up(7)).isOf(Blocks.STONE),
+                    "Refresh must never replace a non-column block");
+            setSection(context, bottom.up(4), one.with(EntasisColumnBlock.BASE, false));
+        });
+        context.runAtTick(9, () -> {
+            assertStack(context, bottom.up(4), 3, COLUMN_ID);
+            context.complete();
+        });
+    }
+
+    // The no-neighbour-update and block-buffer paths in Axiom 6.2.1 use this overload.
+    private static void setSection(TestContext context, BlockPos pos, BlockState state) {
+        var world = context.getWorld();
+        var section = world.getChunk(pos).getSection(world.getSectionIndex(pos.getY()));
+        section.setBlockState(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15, state, true);
+    }
+
     private static EntasisColumnBlock column(String blockId) {
         return (EntasisColumnBlock) Registries.BLOCK.get(Identifier.of(blockId));
     }

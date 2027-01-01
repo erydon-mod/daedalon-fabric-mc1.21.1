@@ -11,10 +11,9 @@ import java.util.WeakHashMap;
  * uploaded.
  */
 public final class SectionTriangles {
-    private static final int MINIMUM_QUADS = 128;
     private static final ThreadLocal<SectionTriangles> LOCAL =
             ThreadLocal.withInitial(SectionTriangles::new);
-    private static final WeakHashMap<int[], int[]> UPLOADS = new WeakHashMap<>();
+    private static final WeakHashMap<int[], TriangleRuns[]> UPLOADS = new WeakHashMap<>();
     private static boolean reported;
     private boolean building, hasModel;
 
@@ -47,14 +46,15 @@ public final class SectionTriangles {
         if (vertices == 0 || bytes.remaining() % vertices != 0 || bytes.position() != 0) return;
         int stride = bytes.remaining() / vertices;
         if (stride < 20 || stride > 36 || (stride & 3) != 0) return;
-        int[] certified = null;
+        TriangleRuns[] certified = null;
         int first = 0;
         // Sodium 0.6 packs facing slices consecutively and passes the same counts to storage.
         for (int i = 0; i < counts.length; i++) {
             int count = counts[i];
-            if (count >= 4 * MINIMUM_QUADS && TriangleIndices.canKeepFirst(bytes, stride, first, count)) {
-                if (certified == null) certified = new int[counts.length];
-                certified[i] = count / 4;
+            var runs = TriangleRuns.inspect(bytes, stride, first, count);
+            if (runs != null) {
+                if (certified == null) certified = new TriangleRuns[counts.length];
+                certified[i] = runs;
             }
             first += count;
         }
@@ -69,7 +69,7 @@ public final class SectionTriangles {
             }
     }
 
-    public static int[] uploaded(int[] counts) {
+    public static TriangleRuns[] uploaded(int[] counts) {
         synchronized (UPLOADS) {
             return UPLOADS.remove(counts);
         }

@@ -1,7 +1,7 @@
 package com.oliver.daedalon.mixin.client.iris;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.oliver.daedalon.client.model.obj.ContainedWaterShaderIds;
+import com.oliver.daedalon.client.model.obj.ShaderSurfaceProfile;
 import com.oliver.daedalon.client.model.obj.LanternFlame;
 import com.oliver.daedalon.client.model.obj.LanternGlazing;
 import com.oliver.daedalon.client.model.obj.ShaderTerrainNormalBridge;
@@ -68,7 +68,7 @@ abstract class XHFPTerrainVertexMixin {
         if (ShaderTerrainNormalBridge.isClaimedContainedWater()) {
             int water = ids == null ? -1 : ids.getOrDefault(Fluids.WATER.getDefaultState().getBlockState(), -1);
             if (ids != null && ShaderTerrainNormalBridge.isClaimedStationaryWater()) {
-                water = ContainedWaterShaderIds.stationaryWater(water,
+                water = ShaderSurfaceProfile.of(WorldRenderingSettings.INSTANCE).waterId(water,
                         ids.getOrDefault(Blocks.WATER_CAULDRON.getDefaultState(), -1));
             }
             return ((water + 1) << 1) | 1;

@@ -57,6 +57,15 @@ final class ObjGuiMetalLighting {
         return form * 0.45F + reflected * 0.55F;
     }
 
+    // Pure black panels have zero diffuse response. A neutral light on the
+    // bevels reveals their carving even at slot size. Reuse the stored studio
+    // lighting, with no metallic tint or lift across the unlit background.
+    static float carvingHighlight(int reflection, float formShade) {
+        float direct = Math.max(0.0F, formShade - ObjGuiRasterizer.AMBIENT_LIGHT);
+        float softbox = (reflection >>> 8 & 255) * (RADIANCE_RANGE / 255.0F);
+        return 0.7F * direct * direct * direct + 0.065F * Math.max(0.0F, softbox - 0.125F);
+    }
+
     private static float softbox(float distance, float inner, float outer) {
         return 1.0F - smoothstep(inner, outer, Math.abs(distance));
     }

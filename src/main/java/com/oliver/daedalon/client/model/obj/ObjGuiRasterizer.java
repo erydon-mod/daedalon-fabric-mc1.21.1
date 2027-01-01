@@ -14,7 +14,7 @@ final class ObjGuiRasterizer {
     // icon therefore reads like a normal vanilla item rather than a separately
     // graded thumbnail.
     private static final float LIGHT_POWER = 0.6F;
-    private static final float AMBIENT_LIGHT = 0.4F;
+    static final float AMBIENT_LIGHT = 0.4F;
     private static final float KEY_LIGHT_LENGTH_INVERSE =
             (float) (1.0D / Math.sqrt(0.2D * 0.2D + 1.0D + 0.7D * 0.7D));
     private static final float KEY_LIGHT_X = 0.2F * KEY_LIGHT_LENGTH_INVERSE;

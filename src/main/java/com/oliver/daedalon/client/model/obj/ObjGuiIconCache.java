@@ -52,6 +52,8 @@ import java.util.concurrent.Executors;
  * Unavailable OBJ icons use a flat material sprite rather than a full mesh.
  */
 public final class ObjGuiIconCache {
+    // The image border must not shrink a copied object's measured extent in Axiom.
+    public static final float BILLBOARD_SCALE = 1.0F / ObjGuiIconTemplate.FRAME_FILL;
     private static final float UV_EPSILON = 1.0E-5F;
     private static final float[] SRGB_TO_LINEAR = createSrgbToLinearTable();
     private static final int[] LINEAR_TO_SRGB = createLinearToSrgbTable();
@@ -470,14 +472,19 @@ public final class ObjGuiIconCache {
             int[] pixels = new int[image.getWidth() * image.getHeight()];
             for (int y = 0; y < image.getHeight(); y++) {
                 for (int x = 0; x < image.getWidth(); x++) {
-                    if (!transparentSource && (image.getOpacity(x, y) & 0xFF) != 0xFF) {
-                        throw new IOException("transparent texture " + logicalTextureId);
-                    }
-                    pixels[y * image.getWidth() + x] = image.getColor(x, y);
+                    int pixel = image.getColor(x, y);
+                    pixels[y * image.getWidth() + x] = transparentSource ? pixel : opaqueTexel(pixel, logicalTextureId);
                 }
             }
             return new SourceTexture(image.getWidth(), image.getHeight(), pixels);
         }
+    }
+
+    static int opaqueTexel(int pixel, Identifier texture) throws IOException {
+        // Laurentium's stone and urn sheets have a handful of 254/255 alpha samples.
+        // Round the one-step export error in the icon only. Keep rejecting cutouts.
+        if ((pixel >>> 24) < 254) throw new IOException("transparent texture " + texture);
+        return pixel | 0xFF000000;
     }
 
     static boolean allowsTransparentSource(Identifier texture) {
@@ -524,6 +531,8 @@ public final class ObjGuiIconCache {
         for (int material = 0; material < metallic.length; material++) {
             metallic[material] = ObjGuiMetalLighting.isMetalTexture(model.materialTextureIds().get(material));
         }
+        String path = model.modelId().getPath();
+        boolean carving = path.endsWith("_wall_panel") || path.endsWith("_frieze");
         int writtenPixels = 0;
         for (int iconY = 0; iconY < template.resolution(); iconY++) {
             for (int iconX = 0; iconX < template.resolution(); iconX++) {
@@ -561,9 +570,13 @@ public final class ObjGuiIconCache {
                             greenPremultiplied += ObjGuiMetalLighting.channel(SRGB_TO_LINEAR[green], reflection, 8, shade) * alpha;
                             bluePremultiplied += ObjGuiMetalLighting.channel(SRGB_TO_LINEAR[blue], reflection, 16, shade) * alpha;
                         } else {
-                            redPremultiplied += Math.min(1.0F, SRGB_TO_LINEAR[red] * shade) * alpha;
-                            greenPremultiplied += Math.min(1.0F, SRGB_TO_LINEAR[green] * shade) * alpha;
-                            bluePremultiplied += Math.min(1.0F, SRGB_TO_LINEAR[blue] * shade) * alpha;
+                            float highlight = carving
+                                    ? ObjGuiMetalLighting.carvingHighlight(template.reflectionAt(sampleIndex), shade)
+                                    : 0.0F;
+                            shade *= 1.0F - highlight;
+                            redPremultiplied += (SRGB_TO_LINEAR[red] * shade + highlight) * alpha;
+                            greenPremultiplied += (SRGB_TO_LINEAR[green] * shade + highlight) * alpha;
+                            bluePremultiplied += (SRGB_TO_LINEAR[blue] * shade + highlight) * alpha;
                         }
                     }
                 }

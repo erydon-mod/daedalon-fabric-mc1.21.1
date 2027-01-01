@@ -1,6 +1,7 @@
 package com.oliver.daedalon;
 
 import com.oliver.daedalon.compat.FamilyReleaseCompatibility;
+import com.oliver.daedalon.block.EntasisSectionUpdates;
 import com.oliver.daedalon.block.FinialRaycast;
 import com.oliver.daedalon.block.LouterionChunkRepair;
 import com.oliver.daedalon.block.MonopterosLightUpgrade;
@@ -32,7 +33,9 @@ public final class Daedalon implements ModInitializer {
         ModItems.register();
         ModItemGroups.register();
         ModParticles.register();
+        com.oliver.daedalon.options.OptionPolicy.registerPrimary();
         FinialRaycast.registerServer();
+        EntasisSectionUpdates.register();
         LouterionChunkRepair.register();
         MonopterosLightUpgrade.register();
     }

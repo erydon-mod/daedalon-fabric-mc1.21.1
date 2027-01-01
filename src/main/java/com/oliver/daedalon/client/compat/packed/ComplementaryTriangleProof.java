@@ -53,6 +53,9 @@ final class ComplementaryTriangleProof {
                         || vertex.contains("mat = int(mc_Entity.x + 0.5f);"))
                 || !vertex.contains("gl_Position =") || !vertex.contains("GetLightMapCoordinates();")
                 || !fragment.contains("void main() {") || !fragment.contains("shadowMapBias")) return Pass.UNKNOWN;
+        // Rethinking Voxels shares the CU main-pass markers after patchSodium.
+        // Its voxel-lighting pipeline has no compact-draw equivalence proof.
+        if (fragment.contains("voxelBlockLighting") || fragment.contains("readSurfaceVoxelBlocklight")) return Pass.UNKNOWN;
         boolean shadow = vertex.contains(SHADOW_POSITION);
         if (shadow != fragment.contains("void DoNaturalShadowCalculation(")) return Pass.UNKNOWN;
         if (!shadow) return fragment.contains("void DoFoliageColorTweaks(") && pure(vertex) ? Pass.MAIN : Pass.UNKNOWN;

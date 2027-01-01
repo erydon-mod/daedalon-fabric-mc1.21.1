@@ -53,7 +53,7 @@ public final class GlauxObjBridge {
             if(kind.equals("item")&&itemIcon==null){
                 itemIcon=ObjGuiIconTemplate.create(geometry.mesh(),
                         metadata.getTransformation().getTransformation(ModelTransformationMode.GUI),
-                        geometry.emittedQuadCount(),1.0F);
+                        geometry.emittedQuadCount());
             }
             Sprite sprite=getter.apply(new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE,BRONZE));
             List<Sprite> sprites=geometry.materialNames().stream().map(ignored->sprite).toList();

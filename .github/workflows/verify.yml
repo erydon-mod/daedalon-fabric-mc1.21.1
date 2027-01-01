@@ -32,6 +32,9 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
 
+      - name: Verify Balanos preservation and item rendering
+        run: PYTHONPATH=tools:tools/tests python -m unittest tools/tests/test_balanos_freeze.py tools/tests/test_model_gui_item_performance_safety.py
+
       - name: Run compilation, tests, and source audits
         run: |
           chmod +x gradlew

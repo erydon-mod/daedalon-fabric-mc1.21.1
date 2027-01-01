@@ -15,6 +15,18 @@ final class ObjGuiMetalLightingTest {
         assertFalse(ObjGuiMetalLighting.isMetalTexture(Identifier.of("other", "block/silver")));
     }
 
+    @Test void blackCarvingsKeepDarkRecessesAndReadableLitBevels() {
+        int dark = ObjGuiMetalLighting.reflection(0, -1, 0);
+        int lit = ObjGuiMetalLighting.reflection(-0.2F, 0.2F, 1);
+        float shadow = ObjGuiMetalLighting.carvingHighlight(dark, ObjGuiRasterizer.AMBIENT_LIGHT);
+        float flat = ObjGuiMetalLighting.carvingHighlight(dark, 0.6F);
+        float bevel = ObjGuiMetalLighting.carvingHighlight(lit, 1);
+        assertTrue(shadow < 0.001F);
+        assertTrue(flat > shadow && flat < 0.01F);
+        assertTrue(bevel > 0.2F && bevel < 0.4F);
+        assertTrue(ObjGuiMetalLighting.carvingHighlight(lit, 0.6F) > flat);
+    }
+
     @Test void reflectionsFollowSurfaceDirectionAndRemainBoundedAcrossTheHemisphere() {
         float darkest = 1, brightest = 0;
         for (int latitude = 0; latitude <= 90; latitude++) {

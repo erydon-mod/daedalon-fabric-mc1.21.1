@@ -119,7 +119,9 @@ class GuiItemPerformanceSafetyTests(unittest.TestCase):
     def test_each_family_template_rasterizes_every_baked_quad(self) -> None:
         self.assertIn("mesh.forEach(quad ->", self.template)
         self.assertIn("ProjectionBounds.measure", self.template)
-        self.assertIn("FRAME_PADDING = SUPERSAMPLE", self.template)
+        self.assertIn("FRAME_FILL = 14.0F / 16.0F", self.template)
+        self.assertIn("sampleResolution * FRAME_FILL", self.template)
+        self.assertNotIn("guiTransformation.scale.x() / 0.6F", self.plugin)
         self.assertIn("visitedQuads[0] != expectedQuadCount", self.template)
         self.assertIn("int sourceQuadCount()", self.template)
         self.assertIn(
@@ -254,7 +256,8 @@ class GuiItemPerformanceSafetyTests(unittest.TestCase):
         self.assertIn("texture.setFilter(true, false)", self.cache)
         self.assertNotIn("OUTLINE", self.cache)
         self.assertNotIn("gradeIconChannel", self.cache)
-        self.assertIn("pixels[y * image.getWidth() + x] = image.getColor(x, y)", self.cache)
+        self.assertIn("int pixel = image.getColor(x, y)", self.cache)
+        self.assertIn("transparentSource ? pixel : opaqueTexel(pixel, logicalTextureId)", self.cache)
         self.assertIn("return pixels[y * width + x]", self.cache)
         self.assertIn("LINEAR_TO_SRGB[index]", self.cache)
         # Explicit blur/clamp/mipmap/close upload flags preserve linear filtering,
@@ -275,10 +278,16 @@ class GuiItemPerformanceSafetyTests(unittest.TestCase):
                 self.assertEqual(10, display["gui"]["rotation"][1])
                 self.assertEqual(0.125, display["thirdperson_righthand"]["scale"][0])
                 self.assertEqual(0.13, display["firstperson_righthand"]["scale"][0])
-            elif path.name.startswith("urn_") or path.name in {
-                "capital_display.json", "plinth_display.json",
-            }:
-                self.assertEqual(190, display["gui"]["rotation"][1])
+            elif path.name.startswith("urn_") or path.name == "capital_display.json":
+                self.assertEqual([20, 190, 0], display["gui"]["rotation"])
+            elif path.name in {"plinth_display.json", "finial_display.json", "decor_display.json",
+                               "monument_display.json", "fountain_basin_display.json", "fountain_bowl_display.json"}:
+                self.assertEqual([30, 225, 0], display["gui"]["rotation"])
+            elif path.name in {"hedra_display.json", "exedra_display.json", "anthophoros_display.json",
+                               "monopteros_display.json"}:
+                self.assertEqual([30, 45, 0], display["gui"]["rotation"])
+            elif path.name.endswith(("_frieze_display.json", "_panel_display.json")):
+                self.assertEqual([15, 10, 0], display["gui"]["rotation"])
             elif path.name == "krene_display.json":
                 self.assertEqual(10, display["gui"]["rotation"][1])
             if path.name in {"finial_display.json", "plinth_display.json"}:
@@ -289,7 +298,7 @@ class GuiItemPerformanceSafetyTests(unittest.TestCase):
         self.assertIn("manager.getResource(pngId)", self.cache)
         self.assertIn('"textures/" + path + ".png"', self.cache)
         self.assertIn('pngId.getPath() + ".mcmeta"', self.cache)
-        self.assertIn("image.getOpacity(x, y)", self.cache)
+        self.assertIn("(pixel >>> 24) < 254", self.cache)
         self.assertIn("u < -UV_EPSILON", self.cache)
         self.assertIn("v > 1.0F + UV_EPSILON", self.cache)
         self.assertIn("ResourceReloadListenerKeys.TEXTURES", self.cache)

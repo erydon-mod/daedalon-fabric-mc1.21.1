@@ -964,9 +964,17 @@ def generate_models_and_loot(
                 check,
                 changed,
             )
+            item_model = {"parent": parent}
+            if family == ENTASIS_COLUMN:
+                # The square foot extends below the tapered shaft's projected
+                # centre. Keep the standard block camera and centre the item only.
+                item_model["display"] = {"gui": {
+                    "rotation": [30, 225, 0], "translation": [0, 0.75, 0],
+                    "scale": [0.625, 0.625, 0.625],
+                }}
             write(
                 RESOURCES / f"assets/{NAMESPACE}/models/item/{block_id}.json",
-                json_bytes({"parent": parent}),
+                json_bytes(item_model),
                 check,
                 changed,
             )

@@ -29,14 +29,23 @@ final class ObjGuiPreviewResolutionTest {
                     return null;
                 });
         Transformation transform = new Transformation(new Vector3f(), new Vector3f(), new Vector3f(1));
-        var inventory = ObjGuiIconTemplate.create(mesh, transform, 1, 1);
-        var preview = ObjGuiIconTemplate.create(mesh, transform, 1, 1, 256);
+        var inventory = ObjGuiIconTemplate.create(mesh, transform, 1);
+        var preview = ObjGuiIconTemplate.create(mesh, transform, 1, 256);
         assertEquals(128, inventory.resolution());
         assertEquals(256, preview.resolution());
         assertTrue(preview.coveredSampleCount() > inventory.coveredSampleCount() * 3);
         assertFalse(preview.isCovered(0));
         assertTrue(preview.isCovered(128 * 256 + 128));
-        assertTrue(preview.isCovered(240 * 256 + 240), "High-resolution raster must extend past the old 64px corner");
-        assertThrows(IllegalArgumentException.class, () -> ObjGuiIconTemplate.create(mesh, transform, 1, 1, 1024));
+        for (var icon : new ObjGuiIconTemplate[] {inventory, preview,
+                ObjGuiIconTemplate.create(mesh, transform, 1, 16), ObjGuiIconTemplate.create(mesh, transform, 1, 32)}) {
+            int size = icon.resolution(), border = size / 16, visible = size - border * 2;
+            assertEquals(visible * visible, icon.coveredSampleCount());
+            assertEquals(size, visible * ObjGuiIconCache.BILLBOARD_SCALE, 1e-4F);
+            assertTrue(icon.isCovered(border * size + border));
+            assertTrue(icon.isCovered((size - border - 1) * size + size - border - 1));
+            assertFalse(icon.isCovered(border * size + border - 1));
+            assertFalse(icon.isCovered((size - border) * size + border));
+        }
+        assertThrows(IllegalArgumentException.class, () -> ObjGuiIconTemplate.create(mesh, transform, 1, 1024));
     }
 }

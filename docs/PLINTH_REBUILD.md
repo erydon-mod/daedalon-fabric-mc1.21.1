@@ -50,7 +50,12 @@ original mesh. Existing footprint profiles, facing, offset, waterlogging and
 fountain attachment behaviour remain in place.
 
 Prepared corner normals preserve crisp planes and smooth intended curves;
-`smooth_normals=false` keeps those authored normals in the renderer. The single
+`smooth_normals=false` keeps those authored normals in the renderer. A corner
+whose imported normal points into or almost parallel to its triangle
+(unit dot product below 0.10) uses the face normal during baking. This prevents
+carved returns from taking light from the wrong side. The mesh, UVs and
+winding are unchanged. See [light on placed décor](METAL_DECOR_FINISHES.md#light-on-placed-décor).
+The single
 `none` material, span 6 and shared repeat sheets preserve one texture tile per
 metre at every size. Kion uses radial side projection around its flutes.
 Astragalos uses normal-based box projection for its base. Bathron, Stephanos

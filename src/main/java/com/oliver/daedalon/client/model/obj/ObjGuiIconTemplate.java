@@ -20,7 +20,8 @@ final class ObjGuiIconTemplate {
     static final int ICON_RESOLUTION = 128;
     static final int SUPERSAMPLE = 1;
     static final int SAMPLE_RESOLUTION = ICON_RESOLUTION * SUPERSAMPLE;
-    static final int FRAME_PADDING = SUPERSAMPLE;
+    // One logical pixel of clear space on each side at every GUI and Axiom scale.
+    static final float FRAME_FILL = 14.0F / 16.0F;
 
     private final ObjGuiRasterizer rasterizer;
     private final int sourceQuadCount;
@@ -34,13 +35,12 @@ final class ObjGuiIconTemplate {
 
     static ObjGuiIconTemplate create(Mesh mesh,
                                      Transformation guiTransformation,
-                                     int expectedQuadCount,
-                                     float frameScale) {
-        return create(mesh, guiTransformation, expectedQuadCount, frameScale, ICON_RESOLUTION);
+                                     int expectedQuadCount) {
+        return create(mesh, guiTransformation, expectedQuadCount, ICON_RESOLUTION);
     }
 
     static ObjGuiIconTemplate create(Mesh mesh, Transformation guiTransformation,
-                                     int expectedQuadCount, float frameScale, int resolution) {
+                                     int expectedQuadCount, int resolution) {
         if (resolution < 16 || resolution > 256) throw new IllegalArgumentException("Icon resolution out of bounds");
         MatrixStack matrices = new MatrixStack();
         guiTransformation.apply(false, matrices);
@@ -54,7 +54,7 @@ final class ObjGuiIconTemplate {
         ObjGuiRasterizer.Vertex d = new ObjGuiRasterizer.Vertex();
         Vector3f positionScratch = new Vector3f();
         Vector3f normalScratch = new Vector3f();
-        ProjectionBounds bounds = ProjectionBounds.measure(mesh, positionMatrix, positionScratch, frameScale, resolution * SUPERSAMPLE);
+        ProjectionBounds bounds = ProjectionBounds.measure(mesh, positionMatrix, positionScratch, resolution * SUPERSAMPLE);
         int[] visitedQuads = {0};
 
         mesh.forEach(quad -> {
@@ -149,7 +149,7 @@ final class ObjGuiIconTemplate {
 
     /** Auto-frames the projected full mesh so narrow decor does not get lost in a slot. */
     private record ProjectionBounds(float centerX, float centerY, float scale, int sampleResolution) {
-        private static ProjectionBounds measure(Mesh mesh, Matrix4f matrix, Vector3f scratch, float frameScale, int sampleResolution) {
+        private static ProjectionBounds measure(Mesh mesh, Matrix4f matrix, Vector3f scratch, int sampleResolution) {
             float[] values = {
                     Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY,
                     Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY
@@ -172,11 +172,11 @@ final class ObjGuiIconTemplate {
                     || width <= 1.0E-6F || height <= 1.0E-6F) {
                 throw new IllegalStateException("Full OBJ GUI projection has no finite two-dimensional bounds");
             }
-            float available = sampleResolution - FRAME_PADDING * 2.0F;
+            float available = sampleResolution * FRAME_FILL;
             return new ProjectionBounds(
                     (values[0] + values[2]) * 0.5F,
                     (values[1] + values[3]) * 0.5F,
-                    Math.min(available / width, available / height) * frameScale,
+                    available / Math.max(width, height),
                     sampleResolution
             );
         }

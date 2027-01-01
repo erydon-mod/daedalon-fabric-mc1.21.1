@@ -188,11 +188,13 @@ public final class DecorOverhangGameTests {
         player.networkHandler.onTeleportConfirm(new net.minecraft.network.packet.c2s.play.TeleportConfirmC2SPacket(1));
         player.refreshPositionAndAngles(eyes.x,eyes.y-player.getStandingEyeHeight(),eyes.z,0,90);
         context.assertTrue(player.getEyePos().squaredDistanceTo(eyes)<1e-6,"Mock player's eye must be over the tested rim");
-        context.assertTrue(player.getEyePos().squaredDistanceTo(Vec3d.ofCenter(owner))>reach*reach,"Must exercise extended server reach");
+        context.assertFalse(player.canInteractWithBlockAt(owner,1.0),"Must exercise extended server reach beyond the vanilla block box");
         var missing=owner.west().up();
         var section=world.getWorldChunk(missing).getSection(world.getSectionIndex(missing.getY()));
         section.setBlockState(missing.getX()&15,missing.getY()&15,missing.getZ()&15,Blocks.AIR.getDefaultState());
-        player.setStackInHand(net.minecraft.util.Hand.MAIN_HAND,net.minecraft.item.ItemStack.EMPTY);
+        // Empty-hand use now cycles the basin size. A bucket leaves that control alone,
+        // so this packet exercises the large basin's own helper repair on the visible rim.
+        player.setStackInHand(net.minecraft.util.Hand.MAIN_HAND,net.minecraft.item.Items.BUCKET.getDefaultStack());
         player.networkHandler.onPlayerInteractBlock(new net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket(
                 net.minecraft.util.Hand.MAIN_HAND,selected,1));
         context.assertTrue(world.getBlockState(missing).getBlock() instanceof FountainBasinPartBlock,

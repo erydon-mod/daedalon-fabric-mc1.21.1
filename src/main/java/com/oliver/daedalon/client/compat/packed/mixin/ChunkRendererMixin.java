@@ -83,13 +83,18 @@ abstract class ChunkRendererMixin {
     @WrapMethod(method = "executeDrawBatch")
     private static void daedalon$selectIndices(
             CommandList cmd, GlTessellation tess, MultiDrawBatch batch, Operation<Void> original) {
-        boolean edited = TriangleDraws.apply(tess, batch);
+        var submission = TriangleDraws.compact(tess, batch);
         try {
-            original.call(cmd, tess, batch);
-            if (edited) TriangleDraws.submitted();
+            original.call(cmd, tess, submission);
+            if (submission != batch) TriangleDraws.submitted(submission.size > batch.size);
         } finally {
-            if (edited) TriangleDraws.restore(batch);
+            if (submission != batch) TriangleDraws.finished();
         }
+    }
+
+    @Inject(method = "delete", at = @At("HEAD"))
+    private void daedalon$deleteBatch(CommandList commands, CallbackInfo ci) {
+        TriangleDraws.delete();
     }
 
     @Inject(method = "render", at = @At("RETURN"))

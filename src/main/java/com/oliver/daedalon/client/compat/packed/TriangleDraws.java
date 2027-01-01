@@ -20,12 +20,13 @@ public final class TriangleDraws {
     private static SharedQuadIndexBuffer indices;
     private static RenderRegion region;
     private static TriangleStorage storage;
-    private static MultiDrawBatch source, editing;
+    private static final TriangleBatch COMPACT = new TriangleBatch();
+    private static MultiDrawBatch source;
+    private static boolean submitting;
     private static GlTessellation tessellation;
-    private static int[] selected, changedSlots = new int[0], originalCounts = new int[0];
-    private static int changes;
+    private static TriangleRuns[] selected;
     private static boolean solid, shadow, requested;
-    private static boolean mainReported, shadowReported;
+    private static boolean mainReported, shadowReported, mixedMainReported, mixedShadowReported;
 
     private TriangleDraws() {}
 
@@ -60,7 +61,7 @@ public final class TriangleDraws {
         return storage != null && storage == candidate;
     }
 
-    public static void select(int[] faces) {
+    public static void select(TriangleRuns[] faces) {
         selected = faces;
     }
 
@@ -85,17 +86,13 @@ public final class TriangleDraws {
         for (int i = 0; i < 7; i++) {
             if ((mask & 1 << i) == 0) continue;
             int count = (int) SectionRenderDataUnsafe.getElementCount(section, i);
-            byte certified =
-                    (byte)
-                            (selected != null && selected[i] > 0 && 6L * selected[i] == count
-                                    ? 1
-                                    : 0);
+            TriangleRuns certified = selected != null && i < selected.length ? selected[i] : null;
             RANGES.record(
                     slot++,
                     (int) SectionRenderDataUnsafe.getVertexOffset(section, i),
                     count,
                     certified);
-            if (certified != 0) requested = true;
+            if (certified != null && 6L * certified.quads == count) requested = true;
         }
         selected = null;
     }
@@ -117,39 +114,22 @@ public final class TriangleDraws {
         if (requested && region == prepared) tessellation = value;
     }
 
-    public static boolean apply(GlTessellation actual, MultiDrawBatch batch) {
-        if (!requested
-                || editing != null
-                || tessellation != actual
-                || !TerrainProgram.permits(shadow)) return false;
+    public static MultiDrawBatch compact(GlTessellation actual, MultiDrawBatch batch) {
+        if (!requested || submitting || tessellation != actual || !TerrainProgram.permits(shadow))
+            return batch;
         long offset = ((CompactIndexBuffer) indices).daedalon$triangleOffset();
-        if (offset <= 0) return false;
-        long capacity = offset / (6 * Integer.BYTES);
-        if (changedSlots.length < batch.size) {
-            changedSlots = new int[batch.size];
-            originalCounts = new int[batch.size];
-        }
-        changes = 0;
-        for (int i = 0; i < batch.size; i++) {
-            long ptr = batch.pElementPointer + (long) Pointer.POINTER_SIZE * i;
-            int base = MemoryUtil.memGetInt(batch.pBaseVertex + 4L * i);
-            int count = MemoryUtil.memGetInt(batch.pElementCount + 4L * i);
-            if (count / 6 > capacity
-                    || (shadow && (base & 3) != 0)
-                    || RANGES.resolve(
-                                    i, batch == source, base, count, MemoryUtil.memGetAddress(ptr))
-                            == 0) continue;
-            changedSlots[changes] = i;
-            originalCounts[changes++] = count;
-            MemoryUtil.memPutInt(batch.pElementCount + 4L * i, count / 2);
-            MemoryUtil.memPutAddress(ptr, offset);
-        }
-        if (changes == 0) return false;
-        editing = batch;
-        return true;
+        var result = COMPACT.compact(batch, batch == source, RANGES, offset, shadow);
+        submitting = result != batch;
+        return result;
     }
 
-    public static void submitted() {
+    public static void submitted(boolean mixed) {
+        if (mixed && !(shadow ? mixedShadowReported : mixedMainReported)) {
+            if (shadow) mixedShadowReported = true;
+            else mixedMainReported = true;
+            LoggerFactory.getLogger("Daedalon/PackedTerrain")
+                    .info("Compact terrain subranges active in the {} solid pass", shadow ? "shadow" : "main");
+        }
         if (shadow ? shadowReported : mainReported) return;
         if (shadow) shadowReported = true;
         else mainReported = true;
@@ -157,14 +137,11 @@ public final class TriangleDraws {
                 .info("Compact terrain indices active in the {} solid pass", shadow ? "shadow" : "main");
     }
 
-    public static void restore(MultiDrawBatch batch) {
-        if (editing != batch) return;
-        for (int j = 0; j < changes; j++) {
-            int i = changedSlots[j];
-            MemoryUtil.memPutInt(batch.pElementCount + 4L * i, originalCounts[j]);
-            MemoryUtil.memPutAddress(batch.pElementPointer + (long) Pointer.POINTER_SIZE * i, 0);
-        }
-        editing = null;
-        changes = 0;
+    public static void finished() {
+        submitting = false;
+    }
+
+    public static void delete() {
+        COMPACT.delete();
     }
 }

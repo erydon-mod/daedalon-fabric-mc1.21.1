@@ -96,7 +96,7 @@ public final class EntasisBakedModel implements BakedModel, FabricBakedModel {
         }
         int column = Math.floorMod(pos.getX() + pos.getZ(), REPEAT);
         int row = Math.floorMod(-pos.getY(), REPEAT);
-        try (var lighting = DecorSurfaceLighting.acquirePreservingBlockLight(world, pos)) {
+        try (var lighting = DecorSurfaceLighting.acquire(world, pos)) {
             context.pushTransform(lighting);
             try {
                 cache.emit(variant, column, row, context);

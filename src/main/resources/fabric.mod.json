@@ -16,10 +16,12 @@
       "com.oliver.daedalon.client.config.DaedalonModMenuIntegration"
     ],
     "main": [
+      "com.oliver.daedalon.options.Options",
       "com.oliver.daedalon.Daedalon",
       "com.oliver.daedalon.glaux.GlauxMod"
     ],
     "client": [
+      "com.oliver.daedalon.options.OptionsClient",
       "com.oliver.daedalon.DaedalonClient",
       "com.oliver.daedalon.client.glaux.GlauxClient"
     ],

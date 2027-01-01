@@ -74,15 +74,29 @@ public final class EntasisColumnBlock extends Block {
     }
 
     private void refreshRun(World world, BlockPos seed, int editedY) {
-        if (!world.getBlockState(seed).isOf(this)) return;
+        if (world.getBlockState(seed).isOf(this)) refreshRun(world, seed, editedY, editedY, true);
+    }
 
-        // An edit affects only cells within one taper length. Reading one more
-        // taper length beyond that range resolves any short run touching it.
-        int displacement = seed.getY() - editedY;
-        int bottom = runEnd(world, seed, Direction.DOWN, 2 * TAPER_LIMIT + displacement);
-        int top = runEnd(world, seed, Direction.UP, 2 * TAPER_LIMIT - displacement);
-        int first = Math.max(bottom, editedY - TAPER_LIMIT);
-        int last = Math.min(top, editedY + TAPER_LIMIT);
+    static void refreshEditedRange(World world, BlockPos start, int length) {
+        // Include both surviving ends of a split. A paste can contain air, or several finishes.
+        int low = start.getY();
+        int high = low + length - 1;
+        BlockPos.Mutable seed = start.mutableCopy();
+        for (int y = low - 1; y <= high + 1; y++) {
+            seed.setY(y);
+            if (world.getBlockState(seed).getBlock() instanceof EntasisColumnBlock column) {
+                y = column.refreshRun(world, seed, low, high, false);
+            }
+        }
+    }
+
+    private int refreshRun(World world, BlockPos seed, int low, int high, boolean placement) {
+        // Only the nearest eight cells on each side can change. Read a further eight
+        // to decide where a short taper starts, regardless of the full shaft height.
+        int bottom = runEnd(world, seed, Direction.DOWN, 2 * TAPER_LIMIT + seed.getY() - low);
+        int top = runEnd(world, seed, Direction.UP, 2 * TAPER_LIMIT + high - seed.getY());
+        int first = Math.max(bottom, low - TAPER_LIMIT);
+        int last = Math.min(top, high + TAPER_LIMIT);
         BlockPos.Mutable cursor = seed.mutableCopy();
         for (int y = first; y <= last; y++) {
             cursor.setY(y);
@@ -92,9 +106,10 @@ public final class EntasisColumnBlock extends Block {
             if (resolved == state) continue;
             // Preserve normal notifications at the placement itself. The other
             // changes are derived states and update the mesh without cascading.
-            int flags = y == editedY ? Block.NOTIFY_ALL : Block.NOTIFY_LISTENERS | Block.FORCE_STATE;
+            int flags = placement && y == low ? Block.NOTIFY_ALL : Block.NOTIFY_LISTENERS | Block.FORCE_STATE;
             world.setBlockState(cursor.toImmutable(), resolved, flags);
         }
+        return top;
     }
 
     private int runEnd(BlockView world, BlockPos start, Direction direction, int distance) {

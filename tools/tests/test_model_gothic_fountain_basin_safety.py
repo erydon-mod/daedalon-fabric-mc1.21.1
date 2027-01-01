@@ -283,7 +283,13 @@ class GothicFountainBasinSafetyTests(unittest.TestCase):
         self.assertIn("Fluids.WATER.getDefaultState().getBlockState()", iris_mixin)
         # Iris 1.8 packs the fluid bit in the low bit of the block ID field.
         self.assertIn("return ((water + 1) << 1) | 1;", iris_mixin)
-        self.assertIn("ContainedWaterShaderIds.stationaryWater", iris_mixin)
+        # Iris resolves each pack's stationary ID through the qualified material table.
+        profile = (JAVA_ROOT / "client/model/obj/ShaderSurfaceProfile.java").read_text(encoding="utf-8")
+        self.assertIn("ShaderTerrainNormalBridge.isClaimedStationaryWater()", iris_mixin)
+        self.assertIn("ShaderSurfaceProfile.of(WorldRenderingSettings.INSTANCE).waterId(water,", iris_mixin)
+        self.assertIn("Blocks.WATER_CAULDRON.getDefaultState()", iris_mixin)
+        self.assertIn("stationaryId == BslStationaryWater.ID && water == 20000 && cauldron == 20400", profile)
+        self.assertIn("stationaryId == 32001 ? ContainedWaterShaderIds.stationaryWater(water, cauldron) : water", profile)
         self.assertEqual(2, iris_mixin.count("isClaimedContainedWater()"))
         self.assertIn("BasinTransform.forState(state)", baked)
         self.assertIn("size.renderScale()", baked)
